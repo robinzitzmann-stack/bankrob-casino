@@ -44,7 +44,7 @@ table{width:100%;border-collapse:collapse;min-width:550px}
 th,td{padding:13px 10px;text-align:left;border-bottom:1px solid #28513a;font-size:13px}
 th{color:#48d98a;font-weight:bold}
 td{color:#d7e9dd}
-.empty-message{color:#9eb9a8;padding:15px 0;font-size:14px}
+.empty-message{color:#9eb9a8;padding:15px 0;font-size:14px;line-height:1.5}
 .form-label{display:block;color:#a9d8bb;font-size:13px;margin-bottom:8px}
 .positive{color:#48d98a;font-weight:bold}
 .negative{color:#ff8585;font-weight:bold}
@@ -53,10 +53,66 @@ td{color:#d7e9dd}
 .status-used{color:#ffbd75;font-weight:bold}
 .voucher-code{font-family:monospace;font-size:14px;letter-spacing:1px;white-space:nowrap}
 footer{text-align:center;color:#587565;padding:25px;font-size:12px}
+
+/* ROULETTE */
+
+.roulette-panel{background:#0b1c13;border:1px solid #286044;border-radius:15px;padding:22px;margin-bottom:22px}
+.roulette-panel h2{color:#48d98a;margin-bottom:10px}
+.roulette-intro{color:#a9c5b2;font-size:13px;line-height:1.5;margin-bottom:20px}
+.roulette-layout{display:grid;grid-template-columns: minmax(0,1.3fr) minmax(260px,.7fr);gap:22px;align-items:start}
+.wheel-area{display:flex;justify-content:center;align-items:center;padding:12px 0 24px}
+.wheel-frame{width:min(100%,310px);aspect-ratio:1;position:relative;border-radius:50%;background:#c5a45e;padding:12px;box-shadow:0 8px 25px #0009}
+.wheel-disc{width:100%;height:100%;border-radius:50%;position:relative;border:5px solid #e0c17c;transition:transform 4.5s cubic-bezier(.12,.72,.08,1);background:#173d2b}
+.wheel-disc:after{content:"";position:absolute;inset:38%;border-radius:50%;background:radial-gradient(circle,#d8bd7d,#80602c 75%);border:4px solid #e5ca8d;box-shadow:0 0 8px #0009}
+.wheel-label{position:absolute;left:50%;top:50%;width:25px;height:20px;margin-left:-12.5px;margin-top:-10px;text-align:center;font-size:10px;font-weight:bold;color:white;text-shadow:0 1px 3px #000;transform-origin:50% 50%;z-index:2}
+.wheel-pointer{position:absolute;z-index:5;top:-2px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:25px solid #f4d58b;filter:drop-shadow(0 2px 3px #000)}
+.ball-orbit{position:absolute;inset:15px;border-radius:50%;z-index:4;pointer-events:none}
+.ball{position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 5px #fff,0 1px 3px #000}
+.wheel-center{position:absolute;z-index:3;inset:42%;display:flex;align-items:center;justify-content:center;color:#183522;font-size:12px;font-weight:bold;pointer-events:none}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.chip{border:2px solid #c8a75e;background:#193b2a;color:white;border-radius:50%;width:49px;height:49px;font-weight:bold;font-size:12px}
+.chip.selected{background:#c49a43;color:#182016;outline:2px solid white;outline-offset:2px}
+.roulette-table{display:grid;grid-template-columns:48px repeat(3,minmax(0,1fr));gap:4px;background:#0a281a;border:2px solid #c4a25a;border-radius:8px;padding:7px}
+.number-cell{min-height:42px;border:1px solid #d5bd85;border-radius:4px;color:white;font-weight:bold;font-size:13px}
+.number-cell.red{background:#a5262c}
+.number-cell.black{background:#171b1a}
+.number-cell.green{background:#16864b}
+.zero-cell{grid-row:span 3;background:#16864b;border:1px solid #d5bd85;border-radius:4px;color:white;font-weight:bold;font-size:13px}
+.outside-bets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:5px}
+.bet-target{background:#17452e;border:1px solid #b89a5c;color:white;border-radius:4px;padding:10px 3px;font-size:11px;font-weight:bold;min-height:39px}
+.bet-target.red{background:#98252b}
+.bet-target.black{background:#171b1a}
+.bet-target:hover,.number-cell:hover,.zero-cell:hover{filter:brightness(1.35)}
+.dozen-row{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:5px}
+.column-row{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:5px}
+.bet-slip{background:#10251b;border:1px solid #28583d;border-radius:10px;padding:16px}
+.bet-slip h3{color:#48d98a;margin-bottom:12px}
+.bet-line{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #28513a;padding:9px 0;font-size:13px}
+.bet-line button{background:#542b2b;border:0;color:white;border-radius:5px;padding:5px 8px}
+.bet-total{display:flex;justify-content:space-between;font-weight:bold;margin:16px 0;color:#a9d8bb}
+.spin-button{width:100%;padding:15px;border:0;border-radius:8px;background:#c39b4a;color:#142015;font-size:17px;font-weight:bold;margin-top:10px}
+.spin-button:hover{background:#e0bb6c}
+.rebet-button{width:100%;padding:12px;border:1px solid #b99b5d;border-radius:8px;background:#193b2a;color:white;margin-top:8px;font-weight:bold}
+.result-box{margin-top:18px;padding:15px;background:#0a1a11;border:1px solid #326348;border-radius:8px;text-align:center}
+.result-number{font-size:35px;font-weight:bold;margin:6px}
+.result-detail{color:#a9d8bb;font-size:13px;line-height:1.5}
+.result-red{color:#ff7777}
+.result-black{color:white}
+.result-green{color:#48d98a}
+.history-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.history-number{width:35px;height:35px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;border:1px solid #ffffff44}
+.history-number.red{background:#a5262c}
+.history-number.black{background:#171b1a}
+.history-number.green{background:#16864b}
+.roulette-note{color:#89a997;font-size:12px;line-height:1.5;margin-top:15px}
+@media(max-width:800px){.roulette-layout{grid-template-columns:1fr}}
 @media(max-width:600px){
 header{padding:18px 5%}
-.container,.panel{padding:22px}
+.container,.panel,.roulette-panel{padding:18px}
 .balance-value{font-size:29px}
+.outside-bets{grid-template-columns:repeat(3,minmax(0,1fr))}
+.number-cell{min-height:38px}
+.wheel-frame{width:min(85vw,300px)}
 }
 </style>
 </head>
@@ -71,8 +127,6 @@ header{padding:18px 5%}
 </header>
 
 <main>
-
-<!-- ANMELDUNG -->
 
 <div class="container" id="authArea">
     <h1>BANKROB CASINO</h1>
@@ -100,8 +154,6 @@ header{padding:18px 5%}
 </div>
 
 
-<!-- DASHBOARD -->
-
 <div id="dashboardArea" class="hidden">
     <h1 class="dashboard-title">Mein Konto</h1>
     <p class="dashboard-subtitle">Willkommen bei BANKROB CASINO.</p>
@@ -114,173 +166,244 @@ header{padding:18px 5%}
 
     <div id="playerMessage" class="message"></div>
 
-
-    <!-- GUTSCHEIN EINLÖSEN: FÜR ALLE SPIELER -->
+    <!-- GUTSCHEIN EINLÖSEN -->
 
     <div class="panel">
         <h2>Gutscheincode einlösen</h2>
         <p class="empty-message">
-            Du hast einen Gutscheincode? Löse ihn hier ein und erhalte 1.000 € virtuelles Spielgeld.
+            Löse deinen Gutscheincode ein und erhalte 1.000 € virtuelles Spielgeld.
             Jeder Code kann nur einmal verwendet werden.
         </p>
 
         <label class="form-label" for="voucherInput">Dein Gutscheincode</label>
-        <input
-            id="voucherInput"
-            type="text"
-            maxlength="30"
-            placeholder="Zum Beispiel BANK-AB12-CD34"
-            autocomplete="off"
-        >
+        <input id="voucherInput" type="text" maxlength="30"
+               placeholder="Zum Beispiel BANK-AB12-CD34" autocomplete="off">
 
         <button id="redeemButton" class="action-button" onclick="redeemVoucher()">
             Gutschein einlösen
         </button>
-
         <div id="voucherMessage" class="message"></div>
     </div>
 
 
-    <!-- ADMINBEREICH: NUR FÜR ADMIN -->
+    <!-- ROULETTE -->
+
+    <div class="roulette-panel" id="rouletteArea">
+        <h2>Amerikanisches Roulette</h2>
+        <p class="roulette-intro">
+            38 Felder: 1–36, 0 und 00. Wähle einen Chipwert und klicke auf die gewünschten Felder.
+            Der Gesamteinsatz pro Runde muss zwischen 10 € und 1.000 € liegen.
+        </p>
+
+        <div class="roulette-layout">
+            <div>
+                <div class="wheel-area">
+                    <div class="wheel-frame">
+                        <div class="wheel-pointer"></div>
+                        <div class="wheel-disc" id="wheelDisc"></div>
+                        <div class="ball-orbit" id="ballOrbit">
+                            <div class="ball"></div>
+                        </div>
+                        <div class="wheel-center">BANKROB</div>
+                    </div>
+                </div>
+
+                <div class="form-label">Chipwert auswählen</div>
+                <div class="chip-row" id="chipRow">
+                    <button class="chip selected" data-chip="10" onclick="selectChip(10)">10 €</button>
+                    <button class="chip" data-chip="25" onclick="selectChip(25)">25 €</button>
+                    <button class="chip" data-chip="50" onclick="selectChip(50)">50 €</button>
+                    <button class="chip" data-chip="100" onclick="selectChip(100)">100 €</button>
+                    <button class="chip" data-chip="250" onclick="selectChip(250)">250 €</button>
+                    <button class="chip" data-chip="500" onclick="selectChip(500)">500 €</button>
+                </div>
+
+                <div class="form-label">Zahlen auswählen</div>
+                <div class="roulette-table" id="rouletteTable">
+                    <button class="zero-cell" data-bet-type="number" data-bet-value="0">0</button>
+                    <button class="number-cell red" data-bet-type="number" data-bet-value="3">3</button>
+                    <button class="number-cell black" data-bet-type="number" data-bet-value="6">6</button>
+                    <button class="number-cell red" data-bet-type="number" data-bet-value="9">9</button>
+                    <button class="number-cell black" data-bet-type="number" data-bet-value="2">2</button>
+                    <button class="number-cell red" data-bet-type="number" data-bet-value="5">5</button>
+                    <button class="number-cell black" data-bet-type="number" data-bet-value="8">8</button>
+                    <button class="number-cell red" data-bet-type="number" data-bet-value="1">1</button>
+                    <button class="number-cell black" data-bet-type="number" data-bet-value="4">4</button>
+                    <button class="number-cell red" data-bet-type="number" data-bet-value="7">7</button>
+                    <button class="number-cell black" data-bet-type="number" data-bet-value="10">10</button>
+                    <button class="number-cell black" data-bet-type="number" data-bet-value="11">11</button>
+                    <button class="number-cell red" data-bet-type="number" data-bet-value="12">12</button>
+                    <button class="number-cell black" data-bet-type="number" data-bet-value="13">13</button>
+                    <button class="number-cell red" data-bet-type="number" data-bet-value="14">14</button>
+                    <button class="number-cell black" data-bet-type="number" data-bet-value="15">15</button>
+                    <button class="number-cell red" data-bet-type="number" data-bet-value="16">16</button>
+                    <button class="number-cell red" data-bet-type="number" data-bet-value="18">18</button>
+                    <button class="number-cell black" data-bet-type="number" data-bet-value="17">17</button>
+                    <button class="number-cell red" data-bet-type="number" data-bet-value="19">19</button>
+                    <button class="number-cell black" data-bet-type="number" data-bet-value="20">20</button>
+                    <button class="number-cell red" data-bet-type="number" data-bet-value="21">21</button>
+                    <button class="number-cell black" data-bet-type="number" data-bet-value="22">22</button>
+                    <button class="number-cell red" data-bet-type="number" data-bet-value="23">23</button>
+                    <button class="number-cell black" data-bet-type="number" data-bet-value="24">24</button>
+                    <button class="number-cell red" data-bet-type="number" data-bet-value="25">25</button>
+                    <button class="number-cell black" data-bet-type="number" data-bet-value="26">26</button>
+                    <button class="number-cell red" data-bet-type="number" data-bet-value="27">27</button>
+                    <button class="number-cell black" data-bet-type="number" data-bet-value="28">28</button>
+                    <button class="number-cell black" data-bet-type="number" data-bet-value="29">29</button>
+                    <button class="number-cell red" data-bet-type="number" data-bet-value="30">30</button>
+                    <button class="number-cell black" data-bet-type="number" data-bet-value="31">31</button>
+                    <button class="number-cell red" data-bet-type="number" data-bet-value="32">32</button>
+                    <button class="number-cell black" data-bet-type="number" data-bet-value="33">33</button>
+                    <button class="number-cell red" data-bet-type="number" data-bet-value="34">34</button>
+                    <button class="number-cell black" data-bet-type="number" data-bet-value="35">35</button>
+                    <button class="number-cell red" data-bet-type="number" data-bet-value="36">36</button>
+                    <button class="zero-cell" data-bet-type="number" data-bet-value="37">00</button>
+                </div>
+
+                <div class="outside-bets">
+                    <button class="bet-target" data-bet-type="low">1–18</button>
+                    <button class="bet-target" data-bet-type="even">GERADE</button>
+                    <button class="bet-target red" data-bet-type="red">ROT</button>
+                    <button class="bet-target black" data-bet-type="black">SCHWARZ</button>
+                    <button class="bet-target" data-bet-type="odd">UNGERADE</button>
+                    <button class="bet-target" data-bet-type="high">19–36</button>
+                </div>
+
+                <div class="dozen-row">
+                    <button class="bet-target" data-bet-type="dozen1">1. 12er</button>
+                    <button class="bet-target" data-bet-type="dozen2">2. 12er</button>
+                    <button class="bet-target" data-bet-type="dozen3">3. 12er</button>
+                </div>
+
+                <div class="column-row">
+                    <button class="bet-target" data-bet-type="column1">1. Spalte</button>
+                    <button class="bet-target" data-bet-type="column2">2. Spalte</button>
+                    <button class="bet-target" data-bet-type="column3">3. Spalte</button>
+                </div>
+            </div>
+
+            <div>
+                <div class="bet-slip">
+                    <h3>Deine Einsätze</h3>
+                    <div id="betList">
+                        <p class="empty-message">Noch keine Einsätze gesetzt.</p>
+                    </div>
+
+                    <div class="bet-total">
+                        <span>Gesamteinsatz</span>
+                        <span id="betTotal">0 €</span>
+                    </div>
+
+                    <button class="secondary-button" style="width:100%" onclick="clearBets()">
+                        Einsätze löschen
+                    </button>
+
+                    <button class="spin-button" id="spinButton" onclick="spinRoulette()">
+                        SPIN
+                    </button>
+
+                    <button class="rebet-button" id="rebetButton" onclick="repeatBets()" disabled>
+                        NOCHMAL SETZEN
+                    </button>
+
+                    <div id="rouletteMessage" class="message"></div>
+
+                    <div class="result-box" id="resultBox">
+                        <div class="result-detail">Letztes Ergebnis</div>
+                        <div class="result-number">–</div>
+                        <div class="result-detail">Noch keine Runde gespielt.</div>
+                    </div>
+                </div>
+
+                <div class="panel" style="margin-top:18px;margin-bottom:0">
+                    <h2 style="font-size:16px">Letzte Ergebnisse</h2>
+                    <div id="recentResults" class="history-list">
+                        <span class="empty-message">Noch keine Ergebnisse.</span>
+                    </div>
+                    <p class="roulette-note">
+                        Jedes Drehen ist ein neues Zufallsexperiment. Frühere Ergebnisse
+                        verändern die Wahrscheinlichkeit der nächsten Runde nicht.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ADMINBEREICH -->
 
     <div id="adminArea" class="hidden">
         <div class="admin-label">ADMINISTRATOR</div>
 
-        <!-- SPIELERVERWALTUNG -->
-
         <div class="panel">
             <h2>Spielerverwaltung</h2>
             <p class="empty-message">Hier siehst du alle registrierten Spieler und ihre Kontostände.</p>
-
             <button class="action-button" onclick="loadPlayers()">Spielerliste aktualisieren</button>
-
             <div class="table-wrapper" style="margin-top:20px">
                 <table>
-                    <thead>
-                        <tr>
-                            <th>Benutzername</th>
-                            <th>Kontostand</th>
-                            <th>Spieler-ID</th>
-                        </tr>
-                    </thead>
+                    <thead><tr><th>Benutzername</th><th>Kontostand</th><th>Spieler-ID</th></tr></thead>
                     <tbody id="playersTable"></tbody>
                 </table>
             </div>
-
             <div id="playersMessage" class="message"></div>
         </div>
 
-
-        <!-- SPIELGELD GUTSCHREIBEN -->
-
         <div class="panel">
             <h2>Spielgeld gutschreiben</h2>
-
             <label class="form-label" for="playerSelect">Spieler auswählen</label>
-            <select id="playerSelect">
-                <option value="">Spieler auswählen ...</option>
-            </select>
-
+            <select id="playerSelect"><option value="">Spieler auswählen ...</option></select>
             <label class="form-label" for="creditAmount">Betrag</label>
             <input id="creditAmount" type="number" min="1" max="1000000" step="1" placeholder="Zum Beispiel 500">
-
             <label class="form-label" for="creditReason">Begründung</label>
             <input id="creditReason" type="text" maxlength="150" placeholder="Zum Beispiel Startguthaben">
-
             <button class="action-button" onclick="addBalance()">Spielgeld gutschreiben</button>
             <div id="creditMessage" class="message"></div>
         </div>
 
-
-        <!-- SPIELGELD ABZIEHEN -->
-
         <div class="panel">
             <h2>Spielgeld abziehen</h2>
-
             <label class="form-label" for="debitPlayerSelect">Spieler auswählen</label>
-            <select id="debitPlayerSelect">
-                <option value="">Spieler auswählen ...</option>
-            </select>
-
+            <select id="debitPlayerSelect"><option value="">Spieler auswählen ...</option></select>
             <label class="form-label" for="debitAmount">Betrag</label>
             <input id="debitAmount" type="number" min="1" max="1000000" step="1" placeholder="Zum Beispiel 500">
-
             <label class="form-label" for="debitReason">Begründung</label>
             <input id="debitReason" type="text" maxlength="150" placeholder="Zum Beispiel Korrektur">
-
             <button class="action-button" onclick="removeBalance()">Spielgeld abziehen</button>
             <div id="debitMessage" class="message"></div>
         </div>
 
-
-        <!-- GUTSCHEINE ERSTELLEN UND VERWALTEN -->
-
         <div class="panel">
             <h2>Gutscheinverwaltung</h2>
-
             <p class="empty-message">
                 Hier kannst du einmalig bis zu 200 Gutscheine erstellen.
                 Jeder Gutschein enthält 1.000 € virtuelles Spielgeld.
             </p>
-
             <button id="createVouchersButton" class="action-button" onclick="createVouchers()">
                 200 Gutscheine erstellen
             </button>
-
             <div id="createVouchersMessage" class="message"></div>
-
             <div style="margin-top:25px">
-                <button class="secondary-button" onclick="loadVouchers()">
-                    Gutscheine aktualisieren
-                </button>
+                <button class="secondary-button" onclick="loadVouchers()">Gutscheine aktualisieren</button>
             </div>
-
             <div class="table-wrapper" style="margin-top:20px">
                 <table>
-                    <thead>
-                        <tr>
-                            <th>Gutscheincode</th>
-                            <th>Wert</th>
-                            <th>Status</th>
-                            <th>Eingelöst von</th>
-                            <th>Datum</th>
-                        </tr>
-                    </thead>
+                    <thead><tr><th>Gutscheincode</th><th>Wert</th><th>Status</th><th>Eingelöst von</th><th>Datum</th></tr></thead>
                     <tbody id="vouchersTable"></tbody>
                 </table>
             </div>
-
             <div id="vouchersMessage" class="message"></div>
         </div>
 
-
-        <!-- TRANSAKTIONSHISTORIE -->
-
         <div class="panel">
             <h2>Transaktionshistorie</h2>
-            <p class="empty-message">
-                Die letzten 200 Buchungen aller Spieler.
-            </p>
-
-            <button class="action-button" onclick="loadTransactions()">
-                Transaktionen aktualisieren
-            </button>
-
+            <p class="empty-message">Die letzten 200 Buchungen aller Spieler.</p>
+            <button class="action-button" onclick="loadTransactions()">Transaktionen aktualisieren</button>
             <div class="table-wrapper" style="margin-top:20px">
                 <table>
-                    <thead>
-                        <tr>
-                            <th>Datum</th>
-                            <th>Spieler</th>
-                            <th>Betrag</th>
-                            <th>Typ</th>
-                            <th>Beschreibung</th>
-                        </tr>
-                    </thead>
+                    <thead><tr><th>Datum</th><th>Spieler</th><th>Betrag</th><th>Typ</th><th>Beschreibung</th></tr></thead>
                     <tbody id="transactionsTable"></tbody>
                 </table>
             </div>
-
             <div id="transactionsMessage" class="message"></div>
         </div>
     </div>
@@ -294,7 +417,6 @@ BANKROB CASINO · SCHULPROJEKT · NUR VIRTUELLES SPIELGELD
 
 
 <script>
-
 // ======================================
 // SUPABASE
 // ======================================
@@ -302,14 +424,11 @@ BANKROB CASINO · SCHULPROJEKT · NUR VIRTUELLES SPIELGELD
 const SUPABASE_URL = "https://cbhaebztkxtupfwqpvzn.supabase.co";
 const SUPABASE_KEY = "sb_publishable_7lmh9eHejN44_BXLA36ueA_1JEKQlGN";
 
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 
 // ======================================
-// HILFSFUNKTIONEN
+// ALLGEMEINE HILFSFUNKTIONEN
 // ======================================
 
 function showAuthMessage(text) {
@@ -336,7 +455,6 @@ function formatMoney(value) {
 
 function formatDate(value) {
     if (!value) return "–";
-
     return new Date(value).toLocaleString("de-DE", {
         dateStyle: "short",
         timeStyle: "short"
@@ -365,9 +483,7 @@ document.getElementById("registerForm").addEventListener("submit", async functio
     const { error } = await supabaseClient.auth.signUp({
         email,
         password,
-        options: {
-            data: { username }
-        }
+        options: { data: { username } }
     });
 
     if (error) {
@@ -415,8 +531,6 @@ async function loadDashboard(session) {
     document.getElementById("authArea").classList.add("hidden");
     document.getElementById("dashboardArea").classList.remove("hidden");
     document.getElementById("logoutButton").classList.remove("hidden");
-
-    // Adminbereich zunächst ausblenden
     document.getElementById("adminArea").classList.add("hidden");
 
     showPlayerMessage("Kontodaten werden geladen ...");
@@ -440,16 +554,17 @@ async function loadDashboard(session) {
 
     if (profile.role === "admin") {
         document.getElementById("adminArea").classList.remove("hidden");
-
         await loadPlayers();
         await loadTransactions();
         await loadVouchers();
     }
+
+    await loadRouletteHistory();
 }
 
 
 // ======================================
-// SPIELERLISTE
+// SPIELERVERWALTUNG
 // ======================================
 
 async function loadPlayers() {
@@ -517,15 +632,13 @@ async function loadPlayers() {
 
 
 // ======================================
-// GUTSCHRIFT
+// SPIELGELD GUTSCHREIBEN
 // ======================================
 
 async function addBalance() {
     const playerId = document.getElementById("playerSelect").value;
     const amount = Number(document.getElementById("creditAmount").value);
-    const reason = document.getElementById("creditReason").value.trim()
-        || "Admin-Gutschrift";
-
+    const reason = document.getElementById("creditReason").value.trim() || "Admin-Gutschrift";
     const message = document.getElementById("creditMessage");
 
     if (!playerId) {
@@ -552,7 +665,6 @@ async function addBalance() {
     }
 
     message.textContent = formatMoney(amount) + " wurden erfolgreich gutgeschrieben.";
-
     document.getElementById("creditAmount").value = "";
     document.getElementById("creditReason").value = "";
 
@@ -560,10 +672,7 @@ async function addBalance() {
     await loadTransactions();
 
     const { data: sessionData } = await supabaseClient.auth.getSession();
-
-    if (sessionData.session) {
-        await loadDashboard(sessionData.session);
-    }
+    if (sessionData.session) await loadDashboard(sessionData.session);
 }
 
 
@@ -574,9 +683,7 @@ async function addBalance() {
 async function removeBalance() {
     const playerId = document.getElementById("debitPlayerSelect").value;
     const amount = Number(document.getElementById("debitAmount").value);
-    const reason = document.getElementById("debitReason").value.trim()
-        || "Admin-Abzug";
-
+    const reason = document.getElementById("debitReason").value.trim() || "Admin-Abzug";
     const message = document.getElementById("debitMessage");
 
     if (!playerId) {
@@ -603,7 +710,6 @@ async function removeBalance() {
     }
 
     message.textContent = formatMoney(amount) + " wurden erfolgreich abgezogen.";
-
     document.getElementById("debitAmount").value = "";
     document.getElementById("debitReason").value = "";
 
@@ -611,10 +717,7 @@ async function removeBalance() {
     await loadTransactions();
 
     const { data: sessionData } = await supabaseClient.auth.getSession();
-
-    if (sessionData.session) {
-        await loadDashboard(sessionData.session);
-    }
+    if (sessionData.session) await loadDashboard(sessionData.session);
 }
 
 
@@ -626,7 +729,6 @@ async function redeemVoucher() {
     const input = document.getElementById("voucherInput");
     const button = document.getElementById("redeemButton");
     const message = document.getElementById("voucherMessage");
-
     const code = input.value.trim().toUpperCase();
 
     if (!code) {
@@ -649,13 +751,9 @@ async function redeemVoucher() {
     }
 
     input.value = "";
-
-    // Neues Guthaben direkt anzeigen
     document.getElementById("balanceValue").textContent = formatMoney(data);
-
     message.textContent = "Erfolgreich! 1.000 € virtuelles Spielgeld wurden gutgeschrieben.";
 
-    // Transaktionen und Adminübersicht aktualisieren
     const { data: sessionData } = await supabaseClient.auth.getSession();
 
     if (sessionData.session) {
@@ -707,13 +805,11 @@ async function createVouchers() {
         (data ? data.length : 0) + " Gutscheine wurden erfolgreich erstellt.";
 
     await loadVouchers();
-
-    // Die erzeugten Codes werden auch in der Tabelle angezeigt.
 }
 
 
 // ======================================
-// GUTSCHEINLISTE LADEN
+// GUTSCHEINLISTE
 // ======================================
 
 async function loadVouchers() {
@@ -747,9 +843,7 @@ async function loadVouchers() {
 
         const statusCell = document.createElement("td");
         statusCell.textContent = voucher.redeemed ? "Eingelöst" : "Verfügbar";
-        statusCell.className = voucher.redeemed
-            ? "status-used"
-            : "status-available";
+        statusCell.className = voucher.redeemed ? "status-used" : "status-available";
 
         const usernameCell = document.createElement("td");
         usernameCell.textContent = voucher.redeemed_by_username || "–";
@@ -757,14 +851,7 @@ async function loadVouchers() {
         const dateCell = document.createElement("td");
         dateCell.textContent = formatDate(voucher.redeemed_at);
 
-        row.append(
-            codeCell,
-            amountCell,
-            statusCell,
-            usernameCell,
-            dateCell
-        );
-
+        row.append(codeCell, amountCell, statusCell, usernameCell, dateCell);
         table.appendChild(row);
     });
 
@@ -812,8 +899,7 @@ async function loadTransactions() {
 
         const amountCell = document.createElement("td");
         amountCell.textContent = formatMoney(transaction.amount);
-        amountCell.className =
-            Number(transaction.amount) < 0 ? "negative" : "positive";
+        amountCell.className = Number(transaction.amount) < 0 ? "negative" : "positive";
 
         const typeCell = document.createElement("td");
         typeCell.textContent = transaction.type;
@@ -822,18 +908,522 @@ async function loadTransactions() {
         const descriptionCell = document.createElement("td");
         descriptionCell.textContent = transaction.description || "–";
 
-        row.append(
-            dateCell,
-            usernameCell,
-            amountCell,
-            typeCell,
-            descriptionCell
-        );
-
+        row.append(dateCell, usernameCell, amountCell, typeCell, descriptionCell);
         table.appendChild(row);
     });
 
     message.textContent = data.length + " Transaktionen geladen.";
+}
+
+
+// ======================================
+// ROULETTE - SPIELZUSTAND
+// ======================================
+
+let selectedChip = 10;
+let currentBets = [];
+let previousBets = [];
+let rouletteBusy = false;
+let recentNumbers = [];
+
+const wheelOrder = [
+    0,28,9,26,30,11,7,20,32,17,5,22,34,15,3,24,36,13,1,
+    37,27,10,25,29,12,8,19,31,18,6,21,33,16,4,23,35,14,2
+];
+
+const redNumbers = [
+    1,3,5,7,9,12,14,16,18,
+    19,21,23,25,27,30,32,34,36
+];
+
+function numberLabel(number) {
+    return number === 37 ? "00" : String(number);
+}
+
+function numberColor(number) {
+    if (number === 0 || number === 37) return "green";
+    return redNumbers.includes(number) ? "red" : "black";
+}
+
+function betName(bet) {
+    if (bet.bet_type === "number") return "Zahl " + numberLabel(bet.bet_value);
+
+    const names = {
+        red:"Rot",
+        black:"Schwarz",
+        even:"Gerade",
+        odd:"Ungerade",
+        low:"1–18",
+        high:"19–36",
+        dozen1:"1. Dutzend",
+        dozen2:"2. Dutzend",
+        dozen3:"3. Dutzend",
+        column1:"1. Spalte",
+        column2:"2. Spalte",
+        column3:"3. Spalte"
+    };
+
+    return names[bet.bet_type] || bet.bet_type;
+}
+
+function totalBets() {
+    return currentBets.reduce((sum, bet) => sum + bet.amount, 0);
+}
+
+
+// ======================================
+// ROULETTE - RAD AUFBAUEN
+// ======================================
+
+function buildWheel() {
+    const wheel = document.getElementById("wheelDisc");
+    const segment = 360 / wheelOrder.length;
+
+    const gradientParts = wheelOrder.map(function(number, index) {
+        const color = numberColor(number);
+        const cssColor = color === "red" ? "#a5262c" :
+                         color === "green" ? "#16864b" : "#171b1a";
+
+        const start = index * segment;
+        const end = (index + 1) * segment;
+
+        return cssColor + " " + start + "deg " + end + "deg";
+    });
+
+    wheel.style.background =
+        "conic-gradient(from " + (-segment / 2) + "deg, " +
+        gradientParts.join(",") + ")";
+
+    wheelOrder.forEach(function(number, index) {
+        const label = document.createElement("div");
+        label.className = "wheel-label";
+        label.textContent = numberLabel(number);
+
+        const angle = index * segment;
+        label.style.transform =
+            "rotate(" + angle + "deg) translateY(-" +
+            (wheel.clientWidth * 0.405) + "px) rotate(" +
+            (-angle) + "deg)";
+
+        wheel.appendChild(label);
+    });
+}
+
+
+// ======================================
+// ROULETTE - CHIPS UND EINSÄTZE
+// ======================================
+
+function selectChip(value) {
+    if (rouletteBusy) return;
+
+    selectedChip = value;
+
+    document.querySelectorAll(".chip").forEach(function(button) {
+        button.classList.toggle(
+            "selected",
+            Number(button.dataset.chip) === value
+        );
+    });
+}
+
+function addBet(type, value = null) {
+    if (rouletteBusy) return;
+
+    const existing = currentBets.find(function(bet) {
+        return bet.bet_type === type && bet.bet_value === value;
+    });
+
+    if (existing) {
+        existing.amount += selectedChip;
+    } else {
+        currentBets.push({
+            bet_type: type,
+            bet_value: value,
+            amount: selectedChip
+        });
+    }
+
+    if (totalBets() > 1000) {
+        if (existing) existing.amount -= selectedChip;
+        else currentBets.pop();
+
+        showRouletteMessage("Der Gesamteinsatz darf maximal 1.000 € betragen.");
+        renderBets();
+        return;
+    }
+
+    showRouletteMessage("");
+    renderBets();
+}
+
+function removeBet(index) {
+    if (rouletteBusy) return;
+    currentBets.splice(index, 1);
+    renderBets();
+}
+
+function clearBets() {
+    if (rouletteBusy) return;
+    currentBets = [];
+    renderBets();
+    showRouletteMessage("");
+}
+
+function renderBets() {
+    const list = document.getElementById("betList");
+    const total = totalBets();
+
+    list.replaceChildren();
+
+    if (currentBets.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty-message";
+        empty.textContent = "Noch keine Einsätze gesetzt.";
+        list.appendChild(empty);
+    } else {
+        currentBets.forEach(function(bet, index) {
+            const line = document.createElement("div");
+            line.className = "bet-line";
+
+            const name = document.createElement("span");
+            name.textContent = betName(bet);
+
+            const amount = document.createElement("strong");
+            amount.textContent = formatMoney(bet.amount);
+
+            const remove = document.createElement("button");
+            remove.textContent = "×";
+            remove.title = "Einsatz entfernen";
+            remove.onclick = function() { removeBet(index); };
+
+            line.append(name, amount, remove);
+            list.appendChild(line);
+        });
+    }
+
+    document.getElementById("betTotal").textContent = formatMoney(total);
+}
+
+function showRouletteMessage(text) {
+    document.getElementById("rouletteMessage").textContent = text;
+}
+
+
+// ======================================
+// ROULETTE - TISCH KLICKS
+// ======================================
+
+document.getElementById("rouletteTable").addEventListener("click", function(event) {
+    const button = event.target.closest("[data-bet-type]");
+    if (!button) return;
+
+    const type = button.dataset.betType;
+    const value = type === "number" ? Number(button.dataset.betValue) : null;
+
+    addBet(type, value);
+});
+
+document.querySelectorAll(".outside-bets button, .dozen-row button, .column-row button")
+.forEach(function(button) {
+    button.addEventListener("click", function() {
+        addBet(button.dataset.betType, null);
+    });
+});
+
+
+// ======================================
+// ROULETTE - GEWINNPRÜFUNG
+// ======================================
+
+function betWins(bet, result) {
+    if (result === 0 || result === 37) {
+        return bet.bet_type === "number" && bet.bet_value === result;
+    }
+
+    switch (bet.bet_type) {
+        case "number":
+            return bet.bet_value === result;
+        case "red":
+            return redNumbers.includes(result);
+        case "black":
+            return !redNumbers.includes(result);
+        case "even":
+            return result % 2 === 0;
+        case "odd":
+            return result % 2 === 1;
+        case "low":
+            return result >= 1 && result <= 18;
+        case "high":
+            return result >= 19 && result <= 36;
+        case "dozen1":
+            return result >= 1 && result <= 12;
+        case "dozen2":
+            return result >= 13 && result <= 24;
+        case "dozen3":
+            return result >= 25 && result <= 36;
+        case "column1":
+            return result % 3 === 1;
+        case "column2":
+            return result % 3 === 2;
+        case "column3":
+            return result % 3 === 0;
+        default:
+            return false;
+    }
+}
+
+function showRouletteResult(result, totalBet, totalPayout, netResult) {
+    const box = document.getElementById("resultBox");
+    const color = numberColor(result);
+    const colorText = color === "red" ? "Rot" :
+                      color === "black" ? "Schwarz" : "Grün";
+
+    const resultClass = color === "red" ? "result-red" :
+                        color === "black" ? "result-black" : "result-green";
+
+    box.innerHTML = "";
+
+    const title = document.createElement("div");
+    title.className = "result-detail";
+    title.textContent = "Ergebnis";
+
+    const number = document.createElement("div");
+    number.className = "result-number " + resultClass;
+    number.textContent = numberLabel(result);
+
+    const detail = document.createElement("div");
+    detail.className = "result-detail";
+    detail.textContent =
+        colorText + " · Einsatz: " + formatMoney(totalBet) +
+        " · Auszahlung: " + formatMoney(totalPayout);
+
+    const net = document.createElement("div");
+    net.className = netResult >= 0 ? "positive" : "negative";
+    net.style.marginTop = "9px";
+    net.textContent =
+        (netResult >= 0 ? "Gewinn: " : "Verlust: ") +
+        formatMoney(Math.abs(netResult));
+
+    box.append(title, number, detail, net);
+}
+
+
+// ======================================
+// ROULETTE - RAD DREHEN
+// ======================================
+
+function animateWheel(result) {
+    return new Promise(function(resolve) {
+        const wheel = document.getElementById("wheelDisc");
+        const orbit = document.getElementById("ballOrbit");
+
+        const index = wheelOrder.indexOf(result);
+        const segment = 360 / wheelOrder.length;
+
+        const currentRotation = Number(
+            wheel.dataset.rotation || 0
+        );
+
+        const normalizedCurrent = currentRotation % 360;
+        const targetOffset = (360 - (index * segment)) % 360;
+
+        let extraRotation = 360 * 8;
+        let finalRotation = currentRotation +
+            extraRotation +
+            ((targetOffset - normalizedCurrent + 360) % 360);
+
+        wheel.style.transform = "rotate(" + finalRotation + "deg)";
+        wheel.dataset.rotation = String(finalRotation);
+
+        orbit.animate(
+            [
+                { transform: "rotate(0deg)" },
+                { transform: "rotate(1500deg)" }
+            ],
+            {
+                duration: 4500,
+                easing: "cubic-bezier(.12,.72,.08,1)"
+            }
+        );
+
+        setTimeout(resolve, 4600);
+    });
+}
+
+
+// ======================================
+// ROULETTE - RUNDE SPIELEN
+// ======================================
+
+async function spinRoulette() {
+    if (rouletteBusy) return;
+
+    const total = totalBets();
+
+    if (currentBets.length === 0) {
+        showRouletteMessage("Bitte setze zuerst deine Einsätze.");
+        return;
+    }
+
+    if (total < 10 || total > 1000) {
+        showRouletteMessage("Der Gesamteinsatz muss zwischen 10 € und 1.000 € liegen.");
+        return;
+    }
+
+    rouletteBusy = true;
+    document.getElementById("spinButton").disabled = true;
+    document.getElementById("rebetButton").disabled = true;
+    showRouletteMessage("Einsätze werden geprüft und die Runde wird gestartet ...");
+
+    const betsToPlay = currentBets.map(function(bet) {
+        return {
+            bet_type: bet.bet_type,
+            bet_value: bet.bet_value,
+            amount: bet.amount
+        };
+    });
+
+    // Das Ergebnis wird serverseitig durch play_roulette bestimmt.
+    const { data, error } = await supabaseClient.rpc("play_roulette", {
+        p_bets: betsToPlay
+    });
+
+    if (error) {
+        rouletteBusy = false;
+        document.getElementById("spinButton").disabled = false;
+        document.getElementById("rebetButton").disabled = previousBets.length === 0;
+        showRouletteMessage("Runde fehlgeschlagen: " + error.message);
+        return;
+    }
+
+    if (!data || typeof data.result !== "number") {
+        rouletteBusy = false;
+        document.getElementById("spinButton").disabled = false;
+        showRouletteMessage("Die Antwort des Servers war unvollständig. Bitte Kontostand prüfen.");
+        return;
+    }
+
+    previousBets = betsToPlay.map(bet => ({...bet}));
+    currentBets = [];
+    renderBets();
+
+    showRouletteMessage("Das Rad dreht sich ...");
+
+    await animateWheel(data.result);
+
+    document.getElementById("balanceValue").textContent = formatMoney(data.balance);
+
+    showRouletteResult(
+        data.result,
+        data.total_bet,
+        data.total_payout,
+        data.net_result
+    );
+
+    recentNumbers.unshift(data.result);
+    recentNumbers = recentNumbers.slice(0, 20);
+    renderRecentResults();
+
+    showRouletteMessage("Runde abgeschlossen.");
+
+    document.getElementById("spinButton").disabled = false;
+    document.getElementById("rebetButton").disabled = false;
+    rouletteBusy = false;
+
+    await loadRouletteHistory();
+
+    const { data: sessionData } = await supabaseClient.auth.getSession();
+
+    if (sessionData.session) {
+        const { data: profile } = await supabaseClient
+            .from("profiles")
+            .select("role")
+            .eq("id", sessionData.session.user.id)
+            .single();
+
+        if (profile && profile.role === "admin") {
+            await loadTransactions();
+            await loadPlayers();
+        }
+    }
+}
+
+
+// ======================================
+// ROULETTE - NOCHMAL SETZEN
+// ======================================
+
+function repeatBets() {
+    if (rouletteBusy) return;
+
+    if (!previousBets.length) {
+        showRouletteMessage("Es gibt noch keine vorherigen Einsätze.");
+        return;
+    }
+
+    currentBets = previousBets.map(function(bet) {
+        return {...bet};
+    });
+
+    if (totalBets() > 1000) {
+        currentBets = [];
+        showRouletteMessage("Die vorherigen Einsätze überschreiten das Rundenlimit.");
+        renderBets();
+        return;
+    }
+
+    renderBets();
+    showRouletteMessage("Die vorherigen Einsätze wurden wieder gesetzt. Bitte Kontostand beachten.");
+}
+
+
+// ======================================
+// ROULETTE - LETZTE ERGEBNISSE
+// ======================================
+
+function renderRecentResults() {
+    const container = document.getElementById("recentResults");
+    container.replaceChildren();
+
+    if (recentNumbers.length === 0) {
+        const empty = document.createElement("span");
+        empty.className = "empty-message";
+        empty.textContent = "Noch keine Ergebnisse.";
+        container.appendChild(empty);
+        return;
+    }
+
+    recentNumbers.forEach(function(number) {
+        const item = document.createElement("div");
+        item.className = "history-number " + numberColor(number);
+        item.textContent = numberLabel(number);
+        item.title = "Ergebnis " + numberLabel(number);
+        container.appendChild(item);
+    });
+}
+
+
+// ======================================
+// ROULETTE - EIGENE RUNDE LADEN
+// ======================================
+
+async function loadRouletteHistory() {
+    const { data, error } = await supabaseClient
+        .from("roulette_rounds")
+        .select("result_number,created_at")
+        .order("created_at", { ascending: false })
+        .limit(20);
+
+    if (error) {
+        console.warn("Roulette-Verlauf konnte nicht geladen werden:", error.message);
+        return;
+    }
+
+    if (data) {
+        recentNumbers = data.map(round => round.result_number);
+        renderRecentResults();
+    }
 }
 
 
@@ -858,6 +1448,12 @@ async function logout() {
     document.getElementById("registerForm").reset();
     document.getElementById("voucherInput").value = "";
 
+    currentBets = [];
+    previousBets = [];
+    recentNumbers = [];
+    renderBets();
+    renderRecentResults();
+
     showTab("login");
     showAuthMessage("Du wurdest abgemeldet.");
 }
@@ -880,6 +1476,9 @@ supabaseClient.auth.onAuthStateChange(function(event, session) {
     }
 });
 
+buildWheel();
+renderBets();
+
 (async function() {
     const { data, error } = await supabaseClient.auth.getSession();
 
@@ -892,7 +1491,6 @@ supabaseClient.auth.onAuthStateChange(function(event, session) {
         await loadDashboard(data.session);
     }
 })();
-
 </script>
 
 </body>
