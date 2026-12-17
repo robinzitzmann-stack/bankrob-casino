@@ -5,347 +5,97 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BANKROB CASINO</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    background: #07120e;
-    color: white;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-}
-
-header {
-    padding: 22px 8%;
-    border-bottom: 1px solid #183d2d;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.logo {
-    color: #37c879;
-    font-size: 27px;
-    font-weight: bold;
-    letter-spacing: 3px;
-}
-
-.logo span {
-    display: block;
-    font-size: 10px;
-    letter-spacing: 5px;
-    color: white;
-    text-align: center;
-}
-
-.header-right {
-    color: #75a58a;
-    font-size: 13px;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-main {
-    padding: 35px 15px;
-    max-width: 1150px;
-    margin: auto;
-}
-
-.container {
-    background: #10251b;
-    border: 1px solid #24583d;
-    border-radius: 16px;
-    padding: 35px;
-    width: 100%;
-    max-width: 430px;
-    margin: 35px auto;
-    box-shadow: 0 15px 50px #00000055;
-}
-
-h1 {
-    text-align: center;
-    color: #48d98a;
-    margin-bottom: 10px;
-}
-
-.subtitle {
-    text-align: center;
-    color: #9eb9a8;
-    margin-bottom: 30px;
-}
-
-.tabs {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 25px;
-}
-
-.tabs button {
-    flex: 1;
-    background: #193b2a;
-    border: 1px solid #285a3e;
-    color: white;
-    padding: 12px;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.tabs button.active {
-    background: #237b4b;
-}
-
-input, select {
-    width: 100%;
-    padding: 13px;
-    margin-bottom: 15px;
-    border-radius: 8px;
-    border: 1px solid #326348;
-    background: #091810;
-    color: white;
-    outline: none;
-}
-
-input:focus, select:focus {
-    border-color: #48d98a;
-}
-
-button {
-    cursor: pointer;
-}
-
-.submit, .action-button {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 8px;
-    background: #2da665;
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-}
-
-.submit:hover, .action-button:hover {
-    background: #38c77a;
-}
-
-.secondary-button {
-    background: #193b2a;
-    border: 1px solid #326348;
-    color: white;
-    padding: 10px 15px;
-    border-radius: 8px;
-}
-
-.secondary-button:hover {
-    background: #285a3e;
-}
-
-.message {
-    margin-top: 18px;
-    text-align: center;
-    font-size: 14px;
-    color: #a9d8bb;
-    line-height: 1.5;
-}
-
-.hidden {
-    display: none !important;
-}
-
-.dashboard-title {
-    color: #48d98a;
-    font-size: 27px;
-    margin-bottom: 8px;
-}
-
-.dashboard-subtitle {
-    color: #9eb9a8;
-    margin-bottom: 25px;
-}
-
-.panel {
-    background: #10251b;
-    border: 1px solid #24583d;
-    border-radius: 14px;
-    padding: 25px;
-    margin-bottom: 22px;
-}
-
-.panel h2 {
-    color: #48d98a;
-    font-size: 19px;
-    margin-bottom: 18px;
-}
-
-.balance-card {
-    background: linear-gradient(135deg, #17452e, #10251b);
-    border: 1px solid #34764f;
-    border-radius: 14px;
-    padding: 25px;
-    margin-bottom: 22px;
-}
-
-.balance-label {
-    color: #a9d8bb;
-    font-size: 14px;
-}
-
-.balance-value {
-    color: #48d98a;
-    font-size: 35px;
-    font-weight: bold;
-    margin-top: 10px;
-}
-
-.admin-label {
-    display: inline-block;
-    background: #24583d;
-    color: #70e9a1;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    margin-bottom: 20px;
-}
-
-.table-wrapper {
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 550px;
-}
-
-th, td {
-    padding: 13px 10px;
-    text-align: left;
-    border-bottom: 1px solid #28513a;
-    font-size: 13px;
-}
-
-th {
-    color: #48d98a;
-    font-weight: bold;
-}
-
-td {
-    color: #d7e9dd;
-}
-
-.empty-message {
-    color: #9eb9a8;
-    padding: 15px 0;
-    font-size: 14px;
-}
-
-.form-label {
-    display: block;
-    color: #a9d8bb;
-    font-size: 13px;
-    margin-bottom: 8px;
-}
-
-footer {
-    text-align: center;
-    color: #587565;
-    padding: 25px;
-    font-size: 12px;
-}
-
-@media (max-width: 600px) {
-    header {
-        padding: 18px 5%;
-    }
-
-    .container, .panel {
-        padding: 22px;
-    }
-
-    .balance-value {
-        font-size: 29px;
-    }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#07120e;color:white;font-family:Arial,sans-serif;min-height:100vh}
+header{padding:22px 8%;border-bottom:1px solid #183d2d;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{color:#37c879;font-size:27px;font-weight:bold;letter-spacing:3px}
+.logo span{display:block;font-size:10px;letter-spacing:5px;color:white;text-align:center}
+.header-right{color:#75a58a;font-size:13px;display:flex;align-items:center;gap:15px}
+main{padding:35px 15px;max-width:1150px;margin:auto}
+.container{background:#10251b;border:1px solid #24583d;border-radius:16px;padding:35px;width:100%;max-width:430px;margin:35px auto;box-shadow:0 15px 50px #00000055}
+h1{text-align:center;color:#48d98a;margin-bottom:10px}
+.subtitle{text-align:center;color:#9eb9a8;margin-bottom:30px}
+.tabs{display:flex;gap:10px;margin-bottom:25px}
+.tabs button{flex:1;background:#193b2a;border:1px solid #285a3e;color:white;padding:12px;border-radius:8px;cursor:pointer}
+.tabs button.active{background:#237b4b}
+input,select{width:100%;padding:13px;margin-bottom:15px;border-radius:8px;border:1px solid #326348;background:#091810;color:white;outline:none}
+input:focus,select:focus{border-color:#48d98a}
+button{cursor:pointer}
+.submit,.action-button{width:100%;padding:14px;border:none;border-radius:8px;background:#2da665;color:white;font-size:15px;font-weight:bold}
+.submit:hover,.action-button:hover{background:#38c77a}
+.secondary-button{background:#193b2a;border:1px solid #326348;color:white;padding:10px 15px;border-radius:8px}
+.secondary-button:hover{background:#285a3e}
+.message{margin-top:18px;text-align:center;font-size:14px;color:#a9d8bb;line-height:1.5}
+.hidden{display:none!important}
+.dashboard-title{color:#48d98a;font-size:27px;margin-bottom:8px}
+.dashboard-subtitle{color:#9eb9a8;margin-bottom:25px}
+.panel{background:#10251b;border:1px solid #24583d;border-radius:14px;padding:25px;margin-bottom:22px}
+.panel h2{color:#48d98a;font-size:19px;margin-bottom:18px}
+.balance-card{background:linear-gradient(135deg,#17452e,#10251b);border:1px solid #34764f;border-radius:14px;padding:25px;margin-bottom:22px}
+.balance-label{color:#a9d8bb;font-size:14px}
+.balance-value{color:#48d98a;font-size:35px;font-weight:bold;margin-top:10px}
+.admin-label{display:inline-block;background:#24583d;color:#70e9a1;padding:6px 12px;border-radius:20px;font-size:12px;margin-bottom:20px}
+.table-wrapper{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{padding:13px 10px;text-align:left;border-bottom:1px solid #28513a;font-size:13px}
+th{color:#48d98a;font-weight:bold}
+td{color:#d7e9dd}
+.empty-message{color:#9eb9a8;padding:15px 0;font-size:14px}
+.form-label{display:block;color:#a9d8bb;font-size:13px;margin-bottom:8px}
+.positive{color:#48d98a;font-weight:bold}
+.negative{color:#ff8585;font-weight:bold}
+.type-label{background:#193b2a;padding:5px 8px;border-radius:5px;white-space:nowrap}
+footer{text-align:center;color:#587565;padding:25px;font-size:12px}
+@media(max-width:600px){
+header{padding:18px 5%}
+.container,.panel{padding:22px}
+.balance-value{font-size:29px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-    <div class="logo">
-        BANKROB
-        <span>CASINO</span>
-    </div>
-
+    <div class="logo">BANKROB<span>CASINO</span></div>
     <div class="header-right">
         <span>VIRTUELLES SPIELGELD</span>
-        <button id="logoutButton" class="secondary-button hidden"
-            onclick="logout()">Abmelden</button>
+        <button id="logoutButton" class="secondary-button hidden" onclick="logout()">Abmelden</button>
     </div>
 </header>
 
 <main>
 
-<!-- ANMELDEBEREICH -->
 <div class="container" id="authArea">
-
     <h1>BANKROB CASINO</h1>
     <p class="subtitle">Willkommen an der virtuellen Bank</p>
 
     <div class="tabs">
-        <button id="loginTab" class="active"
-            onclick="showTab('login')">Anmelden</button>
-
-        <button id="registerTab"
-            onclick="showTab('register')">Registrieren</button>
+        <button id="loginTab" class="active" onclick="showTab('login')">Anmelden</button>
+        <button id="registerTab" onclick="showTab('register')">Registrieren</button>
     </div>
 
     <form id="loginForm">
-        <input id="loginEmail" type="email"
-            placeholder="E-Mail-Adresse" required>
-
-        <input id="loginPassword" type="password"
-            placeholder="Passwort" required>
-
+        <input id="loginEmail" type="email" placeholder="E-Mail-Adresse" required>
+        <input id="loginPassword" type="password" placeholder="Passwort" required>
         <button class="submit" type="submit">Anmelden</button>
     </form>
 
     <form id="registerForm" class="hidden">
-        <input id="registerUsername" type="text"
-            placeholder="Benutzername" minlength="3"
-            maxlength="20" required>
-
-        <input id="registerEmail" type="email"
-            placeholder="E-Mail-Adresse" required>
-
-        <input id="registerPassword" type="password"
-            placeholder="Passwort (mindestens 8 Zeichen)"
-            minlength="8" required>
-
+        <input id="registerUsername" type="text" placeholder="Benutzername" minlength="3" maxlength="20" required>
+        <input id="registerEmail" type="email" placeholder="E-Mail-Adresse" required>
+        <input id="registerPassword" type="password" placeholder="Passwort (mindestens 8 Zeichen)" minlength="8" required>
         <button class="submit" type="submit">Konto erstellen</button>
     </form>
 
     <div id="authMessage" class="message"></div>
 </div>
 
-
-<!-- ANGEMELDETER BEREICH -->
 <div id="dashboardArea" class="hidden">
-
     <h1 class="dashboard-title">Mein Konto</h1>
-    <p class="dashboard-subtitle">
-        Willkommen bei BANKROB CASINO.
-    </p>
+    <p class="dashboard-subtitle">Willkommen bei BANKROB CASINO.</p>
 
     <div class="balance-card">
         <div class="balance-label">Dein aktueller Kontostand</div>
@@ -355,92 +105,90 @@ footer {
 
     <div id="playerMessage" class="message"></div>
 
-    <!-- ADMIN BEREICH -->
     <div id="adminArea" class="hidden">
-
         <div class="admin-label">ADMINISTRATOR</div>
 
         <div class="panel">
             <h2>Spielerverwaltung</h2>
-            <p class="empty-message">
-                Hier siehst du alle registrierten Spieler und ihre Kontostände.
-            </p>
+            <p class="empty-message">Hier siehst du alle registrierten Spieler und ihre Kontostände.</p>
 
-            <button class="action-button" onclick="loadPlayers()">
-                Spielerliste aktualisieren
-            </button>
+            <button class="action-button" onclick="loadPlayers()">Spielerliste aktualisieren</button>
 
             <div class="table-wrapper" style="margin-top:20px">
                 <table>
                     <thead>
-                        <tr>
-                            <th>Benutzername</th>
-                            <th>Kontostand</th>
-                            <th>Spieler-ID</th>
-                        </tr>
+                        <tr><th>Benutzername</th><th>Kontostand</th><th>Spieler-ID</th></tr>
                     </thead>
-                    <tbody id="playersTable">
-                    </tbody>
+                    <tbody id="playersTable"></tbody>
                 </table>
             </div>
-
             <div id="playersMessage" class="message"></div>
         </div>
 
         <div class="panel">
             <h2>Spielgeld gutschreiben</h2>
 
-            <label class="form-label" for="playerSelect">
-                Spieler auswählen
-            </label>
+            <label class="form-label" for="playerSelect">Spieler auswählen</label>
             <select id="playerSelect">
                 <option value="">Spieler auswählen ...</option>
             </select>
 
-            <label class="form-label" for="creditAmount">
-                Betrag
-            </label>
-            <input id="creditAmount" type="number"
-                min="1" max="1000000" step="1"
-                placeholder="Zum Beispiel 500">
+            <label class="form-label" for="creditAmount">Betrag</label>
+            <input id="creditAmount" type="number" min="1" max="1000000" step="1" placeholder="Zum Beispiel 500">
 
-            <label class="form-label" for="creditReason">
-                Begründung
-            </label>
-            <input id="creditReason" type="text"
-                maxlength="150"
-                placeholder="Zum Beispiel Startguthaben">
+            <label class="form-label" for="creditReason">Begründung</label>
+            <input id="creditReason" type="text" maxlength="150" placeholder="Zum Beispiel Startguthaben">
 
-            <button class="action-button" onclick="addBalance()">
-                Spielgeld gutschreiben
-            </button>
-
+            <button class="action-button" onclick="addBalance()">Spielgeld gutschreiben</button>
             <div id="creditMessage" class="message"></div>
         </div>
 
-    </div>
+        <!-- TRANSAKTIONSHISTORIE -->
+        <div class="panel">
+            <h2>Transaktionshistorie</h2>
+            <p class="empty-message">
+                Die letzten 200 Buchungen aller Spieler.
+            </p>
 
+            <button class="action-button" onclick="loadTransactions()">
+                Transaktionen aktualisieren
+            </button>
+
+            <div class="table-wrapper" style="margin-top:20px">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Datum</th>
+                            <th>Spieler</th>
+                            <th>Betrag</th>
+                            <th>Typ</th>
+                            <th>Beschreibung</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsTable"></tbody>
+                </table>
+            </div>
+
+            <div id="transactionsMessage" class="message"></div>
+        </div>
+    </div>
 </div>
 
 </main>
 
 <footer>
-    BANKROB CASINO · SCHULPROJEKT · NUR VIRTUELLES SPIELGELD
+BANKROB CASINO · SCHULPROJEKT · NUR VIRTUELLES SPIELGELD
 </footer>
-
 
 <script>
 // ======================================
-// SUPABASE VERBINDUNG
+// SUPABASE
 // ======================================
 
 const SUPABASE_URL = "https://cbhaebztkxtupfwqpvzn.supabase.co";
 const SUPABASE_KEY = "sb_publishable_7lmh9eHejN44_BXLA36ueA_1JEKQlGN";
 
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 
 // ======================================
@@ -456,18 +204,10 @@ function showPlayerMessage(text) {
 }
 
 function showTab(tab) {
-    document.getElementById("loginForm")
-        .classList.toggle("hidden", tab !== "login");
-
-    document.getElementById("registerForm")
-        .classList.toggle("hidden", tab !== "register");
-
-    document.getElementById("loginTab")
-        .classList.toggle("active", tab === "login");
-
-    document.getElementById("registerTab")
-        .classList.toggle("active", tab === "register");
-
+    document.getElementById("loginForm").classList.toggle("hidden", tab !== "login");
+    document.getElementById("registerForm").classList.toggle("hidden", tab !== "register");
+    document.getElementById("loginTab").classList.toggle("active", tab === "login");
+    document.getElementById("registerTab").classList.toggle("active", tab === "register");
     showAuthMessage("");
 }
 
@@ -475,42 +215,36 @@ function formatMoney(value) {
     return Number(value).toLocaleString("de-DE") + " €";
 }
 
+function formatDate(value) {
+    return new Date(value).toLocaleString("de-DE", {
+        dateStyle: "short",
+        timeStyle: "short"
+    });
+}
+
 
 // ======================================
 // REGISTRIERUNG
 // ======================================
 
-document.getElementById("registerForm")
-.addEventListener("submit", async function(event) {
-
+document.getElementById("registerForm").addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const username = document.getElementById("registerUsername")
-        .value.trim();
-
-    const email = document.getElementById("registerEmail")
-        .value.trim();
-
-    const password = document.getElementById("registerPassword")
-        .value;
+    const username = document.getElementById("registerUsername").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
 
     if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
-        showAuthMessage(
-            "Benutzername: 3–20 Zeichen, nur Buchstaben, Zahlen und _."
-        );
+        showAuthMessage("Benutzername: 3–20 Zeichen, nur Buchstaben, Zahlen und _.");
         return;
     }
 
     showAuthMessage("Konto wird erstellt ...");
 
     const { error } = await supabaseClient.auth.signUp({
-        email: email,
-        password: password,
-        options: {
-            data: {
-                username: username
-            }
-        }
+        email,
+        password,
+        options: { data: { username } }
     });
 
     if (error) {
@@ -518,9 +252,7 @@ document.getElementById("registerForm")
         return;
     }
 
-    showAuthMessage(
-        "Registrierung erfolgreich! Bitte prüfe deine E-Mails zur Bestätigung."
-    );
+    showAuthMessage("Registrierung erfolgreich! Bitte prüfe deine E-Mails zur Bestätigung.");
 });
 
 
@@ -528,9 +260,7 @@ document.getElementById("registerForm")
 // ANMELDUNG
 // ======================================
 
-document.getElementById("loginForm")
-.addEventListener("submit", async function(event) {
-
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const email = document.getElementById("loginEmail").value.trim();
@@ -539,8 +269,8 @@ document.getElementById("loginForm")
     showAuthMessage("Anmeldung läuft ...");
 
     const { data, error } = await supabaseClient.auth.signInWithPassword({
-        email: email,
-        password: password
+        email,
+        password
     });
 
     if (error) {
@@ -553,11 +283,10 @@ document.getElementById("loginForm")
 
 
 // ======================================
-// DASHBOARD LADEN
+// DASHBOARD
 // ======================================
 
 async function loadDashboard(session) {
-
     if (!session) return;
 
     document.getElementById("authArea").classList.add("hidden");
@@ -577,17 +306,14 @@ async function loadDashboard(session) {
         return;
     }
 
-    document.getElementById("balanceValue").textContent =
-        formatMoney(profile.balance);
-
-    document.getElementById("usernameDisplay").textContent =
-        "Angemeldet als: " + profile.username;
-
+    document.getElementById("balanceValue").textContent = formatMoney(profile.balance);
+    document.getElementById("usernameDisplay").textContent = "Angemeldet als: " + profile.username;
     showPlayerMessage("");
 
     if (profile.role === "admin") {
         document.getElementById("adminArea").classList.remove("hidden");
         await loadPlayers();
+        await loadTransactions();
     } else {
         document.getElementById("adminArea").classList.add("hidden");
     }
@@ -595,11 +321,10 @@ async function loadDashboard(session) {
 
 
 // ======================================
-// SPIELERLISTE LADEN
+// SPIELERLISTE
 // ======================================
 
 async function loadPlayers() {
-
     const table = document.getElementById("playersTable");
     const select = document.getElementById("playerSelect");
     const message = document.getElementById("playersMessage");
@@ -614,9 +339,7 @@ async function loadPlayers() {
 
     message.textContent = "Spieler werden geladen ...";
 
-    const { data, error } = await supabaseClient.rpc(
-        "admin_get_players"
-    );
+    const { data, error } = await supabaseClient.rpc("admin_get_players");
 
     if (error) {
         message.textContent = "Fehler: " + error.message;
@@ -629,8 +352,6 @@ async function loadPlayers() {
     }
 
     data.forEach(function(player) {
-
-        // Tabelle erstellen
         const row = document.createElement("tr");
 
         const usernameCell = document.createElement("td");
@@ -645,12 +366,9 @@ async function loadPlayers() {
         row.append(usernameCell, balanceCell, idCell);
         table.appendChild(row);
 
-        // Auswahlfeld erstellen
         const option = document.createElement("option");
         option.value = player.id;
-        option.textContent = player.username + " – " +
-            formatMoney(player.balance);
-
+        option.textContent = player.username + " – " + formatMoney(player.balance);
         select.appendChild(option);
     });
 
@@ -659,20 +377,13 @@ async function loadPlayers() {
 
 
 // ======================================
-// SPIELGELD GUTSCHREIBEN
+// GUTSCHRIFT
 // ======================================
 
 async function addBalance() {
-
     const playerId = document.getElementById("playerSelect").value;
-
-    const amount = Number(
-        document.getElementById("creditAmount").value
-    );
-
-    const reason = document.getElementById("creditReason")
-        .value.trim() || "Admin-Gutschrift";
-
+    const amount = Number(document.getElementById("creditAmount").value);
+    const reason = document.getElementById("creditReason").value.trim() || "Admin-Gutschrift";
     const message = document.getElementById("creditMessage");
 
     if (!playerId) {
@@ -681,41 +392,98 @@ async function addBalance() {
     }
 
     if (!Number.isSafeInteger(amount) || amount <= 0 || amount > 1000000) {
-        message.textContent =
-            "Bitte einen gültigen Betrag zwischen 1 und 1.000.000 eingeben.";
+        message.textContent = "Bitte einen gültigen Betrag zwischen 1 und 1.000.000 eingeben.";
         return;
     }
 
     message.textContent = "Gutschrift wird verarbeitet ...";
 
-    const { error } = await supabaseClient.rpc(
-        "admin_add_balance",
-        {
-            target_user_id: playerId,
-            amount: amount,
-            reason: reason
-        }
-    );
+    const { error } = await supabaseClient.rpc("admin_add_balance", {
+        target_user_id: playerId,
+        amount,
+        reason
+    });
 
     if (error) {
         message.textContent = "Fehler: " + error.message;
         return;
     }
 
-    message.textContent =
-        formatMoney(amount) + " wurden erfolgreich gutgeschrieben.";
+    message.textContent = formatMoney(amount) + " wurden erfolgreich gutgeschrieben.";
 
     document.getElementById("creditAmount").value = "";
     document.getElementById("creditReason").value = "";
 
     await loadPlayers();
 
-    const { data: sessionData } =
-        await supabaseClient.auth.getSession();
-
+    const { data: sessionData } = await supabaseClient.auth.getSession();
     if (sessionData.session) {
         await loadDashboard(sessionData.session);
     }
+}
+
+
+// ======================================
+// TRANSAKTIONSHISTORIE
+// ======================================
+
+async function loadTransactions() {
+    const table = document.getElementById("transactionsTable");
+    const message = document.getElementById("transactionsMessage");
+
+    table.replaceChildren();
+    message.textContent = "Transaktionen werden geladen ...";
+
+    const { data, error } = await supabaseClient.rpc("admin_get_transactions");
+
+    if (error) {
+        message.textContent = "Fehler: " + error.message;
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        message.textContent = "Es sind noch keine Transaktionen vorhanden.";
+        return;
+    }
+
+    data.forEach(function(transaction) {
+        const row = document.createElement("tr");
+
+        const dateCell = document.createElement("td");
+        dateCell.textContent = formatDate(transaction.created_at);
+
+        const usernameCell = document.createElement("td");
+        usernameCell.textContent = transaction.username || "Unbekannt";
+
+        const amountCell = document.createElement("td");
+        amountCell.textContent = formatMoney(transaction.amount);
+
+        if (transaction.type === "admin_debit" ||
+            Number(transaction.amount) < 0) {
+            amountCell.className = "negative";
+        } else {
+            amountCell.className = "positive";
+        }
+
+        const typeCell = document.createElement("td");
+        typeCell.textContent = transaction.type;
+        typeCell.className = "type-label";
+
+        const descriptionCell = document.createElement("td");
+        descriptionCell.textContent = transaction.description || "–";
+
+        row.append(
+            dateCell,
+            usernameCell,
+            amountCell,
+            typeCell,
+            descriptionCell
+        );
+
+        table.appendChild(row);
+    });
+
+    message.textContent = data.length + " Transaktionen geladen.";
 }
 
 
@@ -724,7 +492,6 @@ async function addBalance() {
 // ======================================
 
 async function logout() {
-
     const { error } = await supabaseClient.auth.signOut();
 
     if (error) {
@@ -745,11 +512,10 @@ async function logout() {
 
 
 // ======================================
-// BESTEHENDE ANMELDUNG WIEDERHERSTELLEN
+// SITZUNG WIEDERHERSTELLEN
 // ======================================
 
 supabaseClient.auth.onAuthStateChange(function(event, session) {
-
     if (session) {
         Promise.resolve().then(function() {
             loadDashboard(session);
@@ -762,7 +528,6 @@ supabaseClient.auth.onAuthStateChange(function(event, session) {
 });
 
 (async function() {
-
     const { data, error } = await supabaseClient.auth.getSession();
 
     if (error) {
@@ -773,9 +538,7 @@ supabaseClient.auth.onAuthStateChange(function(event, session) {
     if (data.session) {
         await loadDashboard(data.session);
     }
-
 })();
-
 </script>
 
 </body>
