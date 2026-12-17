@@ -26,6 +26,7 @@ input:focus,select:focus{border-color:#48d98a}
 button{cursor:pointer}
 .submit,.action-button{width:100%;padding:14px;border:none;border-radius:8px;background:#2da665;color:white;font-size:15px;font-weight:bold}
 .submit:hover,.action-button:hover{background:#38c77a}
+button:disabled{opacity:.55;cursor:not-allowed}
 .secondary-button{background:#193b2a;border:1px solid #326348;color:white;padding:10px 15px;border-radius:8px}
 .secondary-button:hover{background:#285a3e}
 .message{margin-top:18px;text-align:center;font-size:14px;color:#a9d8bb;line-height:1.5}
@@ -48,6 +49,9 @@ td{color:#d7e9dd}
 .positive{color:#48d98a;font-weight:bold}
 .negative{color:#ff8585;font-weight:bold}
 .type-label{background:#193b2a;padding:5px 8px;border-radius:5px;white-space:nowrap}
+.status-available{color:#48d98a;font-weight:bold}
+.status-used{color:#ffbd75;font-weight:bold}
+.voucher-code{font-family:monospace;font-size:14px;letter-spacing:1px;white-space:nowrap}
 footer{text-align:center;color:#587565;padding:25px;font-size:12px}
 @media(max-width:600px){
 header{padding:18px 5%}
@@ -67,6 +71,8 @@ header{padding:18px 5%}
 </header>
 
 <main>
+
+<!-- ANMELDUNG -->
 
 <div class="container" id="authArea">
     <h1>BANKROB CASINO</h1>
@@ -93,6 +99,9 @@ header{padding:18px 5%}
     <div id="authMessage" class="message"></div>
 </div>
 
+
+<!-- DASHBOARD -->
+
 <div id="dashboardArea" class="hidden">
     <h1 class="dashboard-title">Mein Konto</h1>
     <p class="dashboard-subtitle">Willkommen bei BANKROB CASINO.</p>
@@ -105,8 +114,39 @@ header{padding:18px 5%}
 
     <div id="playerMessage" class="message"></div>
 
+
+    <!-- GUTSCHEIN EINLÖSEN: FÜR ALLE SPIELER -->
+
+    <div class="panel">
+        <h2>Gutscheincode einlösen</h2>
+        <p class="empty-message">
+            Du hast einen Gutscheincode? Löse ihn hier ein und erhalte 1.000 € virtuelles Spielgeld.
+            Jeder Code kann nur einmal verwendet werden.
+        </p>
+
+        <label class="form-label" for="voucherInput">Dein Gutscheincode</label>
+        <input
+            id="voucherInput"
+            type="text"
+            maxlength="30"
+            placeholder="Zum Beispiel BANK-AB12-CD34"
+            autocomplete="off"
+        >
+
+        <button id="redeemButton" class="action-button" onclick="redeemVoucher()">
+            Gutschein einlösen
+        </button>
+
+        <div id="voucherMessage" class="message"></div>
+    </div>
+
+
+    <!-- ADMINBEREICH: NUR FÜR ADMIN -->
+
     <div id="adminArea" class="hidden">
         <div class="admin-label">ADMINISTRATOR</div>
+
+        <!-- SPIELERVERWALTUNG -->
 
         <div class="panel">
             <h2>Spielerverwaltung</h2>
@@ -117,13 +157,21 @@ header{padding:18px 5%}
             <div class="table-wrapper" style="margin-top:20px">
                 <table>
                     <thead>
-                        <tr><th>Benutzername</th><th>Kontostand</th><th>Spieler-ID</th></tr>
+                        <tr>
+                            <th>Benutzername</th>
+                            <th>Kontostand</th>
+                            <th>Spieler-ID</th>
+                        </tr>
                     </thead>
                     <tbody id="playersTable"></tbody>
                 </table>
             </div>
+
             <div id="playersMessage" class="message"></div>
         </div>
+
+
+        <!-- SPIELGELD GUTSCHREIBEN -->
 
         <div class="panel">
             <h2>Spielgeld gutschreiben</h2>
@@ -143,6 +191,9 @@ header{padding:18px 5%}
             <div id="creditMessage" class="message"></div>
         </div>
 
+
+        <!-- SPIELGELD ABZIEHEN -->
+
         <div class="panel">
             <h2>Spielgeld abziehen</h2>
 
@@ -160,6 +211,50 @@ header{padding:18px 5%}
             <button class="action-button" onclick="removeBalance()">Spielgeld abziehen</button>
             <div id="debitMessage" class="message"></div>
         </div>
+
+
+        <!-- GUTSCHEINE ERSTELLEN UND VERWALTEN -->
+
+        <div class="panel">
+            <h2>Gutscheinverwaltung</h2>
+
+            <p class="empty-message">
+                Hier kannst du einmalig bis zu 200 Gutscheine erstellen.
+                Jeder Gutschein enthält 1.000 € virtuelles Spielgeld.
+            </p>
+
+            <button id="createVouchersButton" class="action-button" onclick="createVouchers()">
+                200 Gutscheine erstellen
+            </button>
+
+            <div id="createVouchersMessage" class="message"></div>
+
+            <div style="margin-top:25px">
+                <button class="secondary-button" onclick="loadVouchers()">
+                    Gutscheine aktualisieren
+                </button>
+            </div>
+
+            <div class="table-wrapper" style="margin-top:20px">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Gutscheincode</th>
+                            <th>Wert</th>
+                            <th>Status</th>
+                            <th>Eingelöst von</th>
+                            <th>Datum</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vouchersTable"></tbody>
+                </table>
+            </div>
+
+            <div id="vouchersMessage" class="message"></div>
+        </div>
+
+
+        <!-- TRANSAKTIONSHISTORIE -->
 
         <div class="panel">
             <h2>Transaktionshistorie</h2>
@@ -197,7 +292,9 @@ header{padding:18px 5%}
 BANKROB CASINO · SCHULPROJEKT · NUR VIRTUELLES SPIELGELD
 </footer>
 
+
 <script>
+
 // ======================================
 // SUPABASE
 // ======================================
@@ -205,7 +302,10 @@ BANKROB CASINO · SCHULPROJEKT · NUR VIRTUELLES SPIELGELD
 const SUPABASE_URL = "https://cbhaebztkxtupfwqpvzn.supabase.co";
 const SUPABASE_KEY = "sb_publishable_7lmh9eHejN44_BXLA36ueA_1JEKQlGN";
 
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 
 
 // ======================================
@@ -235,6 +335,8 @@ function formatMoney(value) {
 }
 
 function formatDate(value) {
+    if (!value) return "–";
+
     return new Date(value).toLocaleString("de-DE", {
         dateStyle: "short",
         timeStyle: "short"
@@ -263,7 +365,9 @@ document.getElementById("registerForm").addEventListener("submit", async functio
     const { error } = await supabaseClient.auth.signUp({
         email,
         password,
-        options: { data: { username } }
+        options: {
+            data: { username }
+        }
     });
 
     if (error) {
@@ -312,6 +416,9 @@ async function loadDashboard(session) {
     document.getElementById("dashboardArea").classList.remove("hidden");
     document.getElementById("logoutButton").classList.remove("hidden");
 
+    // Adminbereich zunächst ausblenden
+    document.getElementById("adminArea").classList.add("hidden");
+
     showPlayerMessage("Kontodaten werden geladen ...");
 
     const { data: profile, error } = await supabaseClient
@@ -326,15 +433,17 @@ async function loadDashboard(session) {
     }
 
     document.getElementById("balanceValue").textContent = formatMoney(profile.balance);
-    document.getElementById("usernameDisplay").textContent = "Angemeldet als: " + profile.username;
+    document.getElementById("usernameDisplay").textContent =
+        "Angemeldet als: " + profile.username;
+
     showPlayerMessage("");
 
     if (profile.role === "admin") {
         document.getElementById("adminArea").classList.remove("hidden");
+
         await loadPlayers();
         await loadTransactions();
-    } else {
-        document.getElementById("adminArea").classList.add("hidden");
+        await loadVouchers();
     }
 }
 
@@ -414,7 +523,9 @@ async function loadPlayers() {
 async function addBalance() {
     const playerId = document.getElementById("playerSelect").value;
     const amount = Number(document.getElementById("creditAmount").value);
-    const reason = document.getElementById("creditReason").value.trim() || "Admin-Gutschrift";
+    const reason = document.getElementById("creditReason").value.trim()
+        || "Admin-Gutschrift";
+
     const message = document.getElementById("creditMessage");
 
     if (!playerId) {
@@ -449,6 +560,7 @@ async function addBalance() {
     await loadTransactions();
 
     const { data: sessionData } = await supabaseClient.auth.getSession();
+
     if (sessionData.session) {
         await loadDashboard(sessionData.session);
     }
@@ -499,9 +611,170 @@ async function removeBalance() {
     await loadTransactions();
 
     const { data: sessionData } = await supabaseClient.auth.getSession();
+
     if (sessionData.session) {
         await loadDashboard(sessionData.session);
     }
+}
+
+
+// ======================================
+// GUTSCHEIN EINLÖSEN
+// ======================================
+
+async function redeemVoucher() {
+    const input = document.getElementById("voucherInput");
+    const button = document.getElementById("redeemButton");
+    const message = document.getElementById("voucherMessage");
+
+    const code = input.value.trim().toUpperCase();
+
+    if (!code) {
+        message.textContent = "Bitte gib einen Gutscheincode ein.";
+        return;
+    }
+
+    button.disabled = true;
+    message.textContent = "Gutschein wird überprüft ...";
+
+    const { data, error } = await supabaseClient.rpc("redeem_voucher", {
+        p_code: code
+    });
+
+    button.disabled = false;
+
+    if (error) {
+        message.textContent = "Gutschein konnte nicht eingelöst werden: " + error.message;
+        return;
+    }
+
+    input.value = "";
+
+    // Neues Guthaben direkt anzeigen
+    document.getElementById("balanceValue").textContent = formatMoney(data);
+
+    message.textContent = "Erfolgreich! 1.000 € virtuelles Spielgeld wurden gutgeschrieben.";
+
+    // Transaktionen und Adminübersicht aktualisieren
+    const { data: sessionData } = await supabaseClient.auth.getSession();
+
+    if (sessionData.session) {
+        const { data: profile } = await supabaseClient
+            .from("profiles")
+            .select("role")
+            .eq("id", sessionData.session.user.id)
+            .single();
+
+        if (profile && profile.role === "admin") {
+            await loadTransactions();
+            await loadVouchers();
+            await loadPlayers();
+        }
+    }
+}
+
+
+// ======================================
+// GUTSCHEINE ERSTELLEN
+// ======================================
+
+async function createVouchers() {
+    const button = document.getElementById("createVouchersButton");
+    const message = document.getElementById("createVouchersMessage");
+
+    const confirmed = confirm(
+        "Möchtest du wirklich 200 Gutscheine mit jeweils 1.000 € erstellen? " +
+        "Diese Aktion kann nicht rückgängig gemacht werden."
+    );
+
+    if (!confirmed) return;
+
+    button.disabled = true;
+    message.textContent = "Gutscheine werden erstellt ...";
+
+    const { data, error } = await supabaseClient.rpc("admin_create_vouchers", {
+        p_count: 200
+    });
+
+    button.disabled = false;
+
+    if (error) {
+        message.textContent = "Fehler: " + error.message;
+        return;
+    }
+
+    message.textContent =
+        (data ? data.length : 0) + " Gutscheine wurden erfolgreich erstellt.";
+
+    await loadVouchers();
+
+    // Die erzeugten Codes werden auch in der Tabelle angezeigt.
+}
+
+
+// ======================================
+// GUTSCHEINLISTE LADEN
+// ======================================
+
+async function loadVouchers() {
+    const table = document.getElementById("vouchersTable");
+    const message = document.getElementById("vouchersMessage");
+
+    table.replaceChildren();
+    message.textContent = "Gutscheine werden geladen ...";
+
+    const { data, error } = await supabaseClient.rpc("admin_get_vouchers");
+
+    if (error) {
+        message.textContent = "Fehler: " + error.message;
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        message.textContent = "Es wurden noch keine Gutscheine erstellt.";
+        return;
+    }
+
+    data.forEach(function(voucher) {
+        const row = document.createElement("tr");
+
+        const codeCell = document.createElement("td");
+        codeCell.textContent = voucher.code;
+        codeCell.className = "voucher-code";
+
+        const amountCell = document.createElement("td");
+        amountCell.textContent = formatMoney(voucher.amount);
+
+        const statusCell = document.createElement("td");
+        statusCell.textContent = voucher.redeemed ? "Eingelöst" : "Verfügbar";
+        statusCell.className = voucher.redeemed
+            ? "status-used"
+            : "status-available";
+
+        const usernameCell = document.createElement("td");
+        usernameCell.textContent = voucher.redeemed_by_username || "–";
+
+        const dateCell = document.createElement("td");
+        dateCell.textContent = formatDate(voucher.redeemed_at);
+
+        row.append(
+            codeCell,
+            amountCell,
+            statusCell,
+            usernameCell,
+            dateCell
+        );
+
+        table.appendChild(row);
+    });
+
+    const redeemedCount = data.filter(v => v.redeemed).length;
+    const availableCount = data.length - redeemedCount;
+
+    message.textContent =
+        data.length + " Gutscheine insgesamt · " +
+        availableCount + " verfügbar · " +
+        redeemedCount + " eingelöst.";
 }
 
 
@@ -539,12 +812,8 @@ async function loadTransactions() {
 
         const amountCell = document.createElement("td");
         amountCell.textContent = formatMoney(transaction.amount);
-
-        if (Number(transaction.amount) < 0) {
-            amountCell.className = "negative";
-        } else {
-            amountCell.className = "positive";
-        }
+        amountCell.className =
+            Number(transaction.amount) < 0 ? "negative" : "positive";
 
         const typeCell = document.createElement("td");
         typeCell.textContent = transaction.type;
@@ -583,9 +852,11 @@ async function logout() {
     document.getElementById("dashboardArea").classList.add("hidden");
     document.getElementById("authArea").classList.remove("hidden");
     document.getElementById("logoutButton").classList.add("hidden");
+    document.getElementById("adminArea").classList.add("hidden");
 
     document.getElementById("loginForm").reset();
     document.getElementById("registerForm").reset();
+    document.getElementById("voucherInput").value = "";
 
     showTab("login");
     showAuthMessage("Du wurdest abgemeldet.");
@@ -605,6 +876,7 @@ supabaseClient.auth.onAuthStateChange(function(event, session) {
         document.getElementById("dashboardArea").classList.add("hidden");
         document.getElementById("authArea").classList.remove("hidden");
         document.getElementById("logoutButton").classList.add("hidden");
+        document.getElementById("adminArea").classList.add("hidden");
     }
 });
 
@@ -620,6 +892,7 @@ supabaseClient.auth.onAuthStateChange(function(event, session) {
         await loadDashboard(data.session);
     }
 })();
+
 </script>
 
 </body>
