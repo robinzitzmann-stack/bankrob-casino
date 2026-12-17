@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BANKROB CASINO</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #07120e;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    padding: 25px 8%;
+    border-bottom: 1px solid #183d2d;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #37c879;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #ffffff;
+    text-align: center;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 30px 15px;
+}
+
+.container {
+    background: #10251b;
+    border: 1px solid #24583d;
+    border-radius: 16px;
+    padding: 35px;
+    width: 100%;
+    max-width: 430px;
+    box-shadow: 0 15px 50px #00000055;
+}
+
+h1 {
+    text-align: center;
+    color: #48d98a;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #9eb9a8;
+    margin-bottom: 30px;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.tabs button {
+    flex: 1;
+    background: #193b2a;
+    border: 1px solid #285a3e;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.tabs button.active {
+    background: #237b4b;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #326348;
+    background: #091810;
+    color: white;
+    outline: none;
+}
+
+input:focus {
+    border-color: #48d98a;
+}
+
+.submit {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #2da665;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit:hover {
+    background: #38c77a;
+}
+
+.message {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 14px;
+    color: #a9d8bb;
+    line-height: 1.5;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    color: #587565;
+    padding: 25px;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        BANKROB
+        <span>CASINO</span>
+    </div>
+    <div style="color:#75a58a;font-size:13px">
+        VIRTUELLES SPIELGELD
+    </div>
+</header>
+
+<main>
+    <div class="container">
+
+        <h1>BANKROB CASINO</h1>
+        <p class="subtitle">Willkommen an der virtuellen Bank</p>
+
+        <div class="tabs">
+            <button id="loginTab" class="active"
+                onclick="showTab('login')">Anmelden</button>
+
+            <button id="registerTab"
+                onclick="showTab('register')">Registrieren</button>
+        </div>
+
+        <form id="loginForm">
+            <input id="loginEmail" type="email"
+                placeholder="E-Mail-Adresse" required>
+
+            <input id="loginPassword" type="password"
+                placeholder="Passwort" required>
+
+            <button class="submit" type="submit">
+                Anmelden
+            </button>
+        </form>
+
+        <form id="registerForm" class="hidden">
+            <input id="registerUsername" type="text"
+                placeholder="Benutzername" minlength="3"
+                maxlength="20" required>
+
+            <input id="registerEmail" type="email"
+                placeholder="E-Mail-Adresse" required>
+
+            <input id="registerPassword" type="password"
+                placeholder="Passwort (mindestens 8 Zeichen)"
+                minlength="8" required>
+
+            <button class="submit" type="submit">
+                Konto erstellen
+            </button>
+        </form>
+
+        <div id="message" class="message"></div>
+
+    </div>
+</main>
+
+<footer>
+    BANKROB CASINO · SCHULPROJEKT · NUR VIRTUELLES SPIELGELD
+</footer>
+
+<script>
+// ======================================
+// SUPABASE VERBINDUNG
+// ======================================
+
+const SUPABASE_URL = "https://cbhaebztkxtupfwqpvzn.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_7lmh9eHejN44_BXLA36ueA_1JEKQlGN";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+// ======================================
+// ANZEIGE
+// ======================================
+
+function showTab(tab) {
+
+    document.getElementById("loginForm")
+        .classList.toggle("hidden", tab !== "login");
+
+    document.getElementById("registerForm")
+        .classList.toggle("hidden", tab !== "register");
+
+    document.getElementById("loginTab")
+        .classList.toggle("active", tab === "login");
+
+    document.getElementById("registerTab")
+        .classList.toggle("active", tab === "register");
+
+    document.getElementById("message").textContent = "";
+}
+
+function showMessage(text) {
+    document.getElementById("message").textContent = text;
+}
+
+// ======================================
+// REGISTRIERUNG
+// ======================================
+
+document.getElementById("registerForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const username = document.getElementById("registerUsername")
+        .value.trim();
+
+    const email = document.getElementById("registerEmail")
+        .value.trim();
+
+    const password = document.getElementById("registerPassword")
+        .value;
+
+    if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+        showMessage("Benutzername: 3–20 Zeichen, nur Buchstaben, Zahlen und _.");
+        return;
+    }
+
+    showMessage("Konto wird erstellt ...");
+
+    const { data, error } = await supabaseClient.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+            data: {
+                username: username
+            }
+        }
+    });
+
+    if (error) {
+        showMessage("Fehler: " + error.message);
+        return;
+    }
+
+    showMessage(
+        "Registrierung erfolgreich! " +
+        "Bitte prüfe deine E-Mails zur Bestätigung."
+    );
+
+});
+
+// ======================================
+// ANMELDUNG
+// ======================================
+
+document.getElementById("loginForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    showMessage("Anmeldung läuft ...");
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        showMessage("Anmeldung fehlgeschlagen: " + error.message);
+        return;
+    }
+
+    showMessage("Erfolgreich angemeldet! Willkommen bei BANKROB.");
+});
+
+</script>
+
+</body>
+</html>
