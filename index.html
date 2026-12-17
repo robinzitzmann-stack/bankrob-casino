@@ -143,7 +143,24 @@ header{padding:18px 5%}
             <div id="creditMessage" class="message"></div>
         </div>
 
-        <!-- TRANSAKTIONSHISTORIE -->
+        <div class="panel">
+            <h2>Spielgeld abziehen</h2>
+
+            <label class="form-label" for="debitPlayerSelect">Spieler auswählen</label>
+            <select id="debitPlayerSelect">
+                <option value="">Spieler auswählen ...</option>
+            </select>
+
+            <label class="form-label" for="debitAmount">Betrag</label>
+            <input id="debitAmount" type="number" min="1" max="1000000" step="1" placeholder="Zum Beispiel 500">
+
+            <label class="form-label" for="debitReason">Begründung</label>
+            <input id="debitReason" type="text" maxlength="150" placeholder="Zum Beispiel Korrektur">
+
+            <button class="action-button" onclick="removeBalance()">Spielgeld abziehen</button>
+            <div id="debitMessage" class="message"></div>
+        </div>
+
         <div class="panel">
             <h2>Transaktionshistorie</h2>
             <p class="empty-message">
@@ -212,7 +229,9 @@ function showTab(tab) {
 }
 
 function formatMoney(value) {
-    return Number(value).toLocaleString("de-DE") + " €";
+    const number = Number(value);
+    const prefix = number < 0 ? "-" : "";
+    return prefix + Math.abs(number).toLocaleString("de-DE") + " €";
 }
 
 function formatDate(value) {
@@ -327,15 +346,22 @@ async function loadDashboard(session) {
 async function loadPlayers() {
     const table = document.getElementById("playersTable");
     const select = document.getElementById("playerSelect");
+    const debitSelect = document.getElementById("debitPlayerSelect");
     const message = document.getElementById("playersMessage");
 
     table.replaceChildren();
     select.replaceChildren();
+    debitSelect.replaceChildren();
 
     const defaultOption = document.createElement("option");
     defaultOption.value = "";
     defaultOption.textContent = "Spieler auswählen ...";
     select.appendChild(defaultOption);
+
+    const debitDefaultOption = document.createElement("option");
+    debitDefaultOption.value = "";
+    debitDefaultOption.textContent = "Spieler auswählen ...";
+    debitSelect.appendChild(debitDefaultOption);
 
     message.textContent = "Spieler werden geladen ...";
 
@@ -370,6 +396,11 @@ async function loadPlayers() {
         option.value = player.id;
         option.textContent = player.username + " – " + formatMoney(player.balance);
         select.appendChild(option);
+
+        const debitOption = document.createElement("option");
+        debitOption.value = player.id;
+        debitOption.textContent = player.username + " – " + formatMoney(player.balance);
+        debitSelect.appendChild(debitOption);
     });
 
     message.textContent = data.length + " Spieler geladen.";
@@ -415,6 +446,57 @@ async function addBalance() {
     document.getElementById("creditReason").value = "";
 
     await loadPlayers();
+    await loadTransactions();
+
+    const { data: sessionData } = await supabaseClient.auth.getSession();
+    if (sessionData.session) {
+        await loadDashboard(sessionData.session);
+    }
+}
+
+
+// ======================================
+// SPIELGELD ABZIEHEN
+// ======================================
+
+async function removeBalance() {
+    const playerId = document.getElementById("debitPlayerSelect").value;
+    const amount = Number(document.getElementById("debitAmount").value);
+    const reason = document.getElementById("debitReason").value.trim()
+        || "Admin-Abzug";
+
+    const message = document.getElementById("debitMessage");
+
+    if (!playerId) {
+        message.textContent = "Bitte zuerst einen Spieler auswählen.";
+        return;
+    }
+
+    if (!Number.isSafeInteger(amount) || amount <= 0 || amount > 1000000) {
+        message.textContent = "Bitte einen gültigen Betrag zwischen 1 und 1.000.000 eingeben.";
+        return;
+    }
+
+    message.textContent = "Abzug wird verarbeitet ...";
+
+    const { error } = await supabaseClient.rpc("admin_remove_balance", {
+        p_target_user_id: playerId,
+        p_amount: amount,
+        p_reason: reason
+    });
+
+    if (error) {
+        message.textContent = "Fehler: " + error.message;
+        return;
+    }
+
+    message.textContent = formatMoney(amount) + " wurden erfolgreich abgezogen.";
+
+    document.getElementById("debitAmount").value = "";
+    document.getElementById("debitReason").value = "";
+
+    await loadPlayers();
+    await loadTransactions();
 
     const { data: sessionData } = await supabaseClient.auth.getSession();
     if (sessionData.session) {
@@ -458,8 +540,7 @@ async function loadTransactions() {
         const amountCell = document.createElement("td");
         amountCell.textContent = formatMoney(transaction.amount);
 
-        if (transaction.type === "admin_debit" ||
-            Number(transaction.amount) < 0) {
+        if (Number(transaction.amount) < 0) {
             amountCell.className = "negative";
         } else {
             amountCell.className = "positive";
