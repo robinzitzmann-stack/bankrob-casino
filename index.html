@@ -18,6 +18,7 @@
 body{background:var(--bg);color:var(--text);font-family:Georgia,serif;min-height:100vh}
 button,input,select{font:inherit}
 button{cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
 .hidden{display:none!important}
 header{
  height:72px;background:#111b13;border-bottom:1px solid var(--gold);
@@ -197,7 +198,7 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 .chip-500{background:#7628a8;border-color:#e0b5ff}
 .chip.selected{outline:3px solid var(--goldlight);outline-offset:3px;filter:brightness(1.2)}
 
-/* Größere Chips mittig auf den Einsatzfeldern */
+/* Große Chips mittig auf den Einsatzfeldern */
 .board-chip-stack{
  position:absolute;left:50%;top:50%;
  transform:translate(-50%,-50%);
@@ -206,17 +207,17 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 }
 .board-chip-marker{
  position:relative;
- width:34px;height:34px;min-width:34px;
+ width:38px;height:38px;min-width:38px;
  border-radius:50%;border:3px dashed white;
  display:flex;align-items:center;justify-content:center;
- font:bold 9px Arial;color:white;text-shadow:0 1px 2px #000;
+ font:bold 10px Arial;color:white;text-shadow:0 1px 2px #000;
  box-shadow:0 2px 5px #000c;
 }
 .board-chip-marker.chip-10{background:#1768c4;border-color:#a9d3ff}
 .board-chip-marker.chip-25{background:#218b45;border-color:#a5efb7}
 .board-chip-marker.chip-100{background:#101010;border-color:#d7d7d7}
 .board-chip-marker.chip-500{background:#7628a8;border-color:#e0b5ff}
-.board-chip-marker+.board-chip-marker{margin-left:-13px}
+.board-chip-marker+.board-chip-marker{margin-left:-14px}
 .board-chip-count{
  position:absolute;top:-9px;right:-10px;background:#f1d58d;
  color:#171b13;border:1px solid white;border-radius:10px;
@@ -237,6 +238,48 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 .history-number{width:33px;height:33px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:bold 11px Arial;border:1px solid #ffffff55}
 .history-number.red{background:#a5262c}.history-number.black{background:#171b1a}.history-number.green{background:#16864b}
 
+/* GEWINN- UND VERLUSTANIMATION */
+.outcome-overlay{
+ position:fixed;inset:0;z-index:1000;
+ display:flex;align-items:center;justify-content:center;
+ padding:20px;background:#000c;
+ animation:overlayFade .35s ease both;
+}
+.outcome-card{
+ width:min(440px,100%);padding:35px 25px;
+ text-align:center;border-radius:14px;
+ background:linear-gradient(145deg,#203b27,#101b13);
+ border:2px solid var(--gold);
+ box-shadow:0 0 45px #000b,0 0 25px #c6a45e55;
+ animation:outcomePop .5s cubic-bezier(.2,.8,.2,1) both;
+}
+.outcome-card.win{border-color:#72d88c;box-shadow:0 0 45px #000b,0 0 30px #46c96b66}
+.outcome-card.loss{border-color:#d56a6a;box-shadow:0 0 45px #000b,0 0 30px #c94b4b55}
+.outcome-card.even{border-color:var(--gold)}
+.outcome-symbol{font-size:48px;margin-bottom:12px}
+.outcome-heading{
+ font:bold 34px Arial;letter-spacing:2px;margin-bottom:12px;
+ color:var(--goldlight);
+}
+.outcome-card.win .outcome-heading{color:#80e69a}
+.outcome-card.loss .outcome-heading{color:#ff8585}
+.outcome-amount{font:bold 30px Arial;margin:14px 0}
+.outcome-description{font:13px Arial;color:#c2cbbd;line-height:1.7}
+.outcome-close{
+ margin-top:23px;width:100%;padding:13px;
+ border:1px solid var(--goldlight);border-radius:6px;
+ background:linear-gradient(#d8bd7d,#ad8844);
+ color:#1b2117;font:bold 14px Arial;
+}
+.outcome-note{font:10px Arial;color:#9eaa99;margin-top:15px}
+@keyframes overlayFade{
+ from{opacity:0}to{opacity:1}
+}
+@keyframes outcomePop{
+ from{opacity:0;transform:scale(.75) translateY(25px)}
+ to{opacity:1;transform:scale(1) translateY(0)}
+}
+
 @media(max-width:850px){
  .sidebar{width:250px}
  .r-controls{grid-template-columns:1fr}
@@ -249,6 +292,7 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
  .page-title{font-size:22px}
  .roulette-wrap{padding:10px}
  .outside-row{grid-template-columns:repeat(3,1fr)}
+ .outcome-heading{font-size:28px}
 }
 </style>
 </head>
@@ -376,6 +420,7 @@ let rouletteBusy=false;
 let recentNumbers=[];
 let wheelRotation=0;
 let ballRotation=0;
+let outcomeTimeout=null;
 
 function money(value){
  const n=Number(value)||0;
@@ -993,6 +1038,12 @@ function renderBets(){
  const rebet=document.getElementById("rebetButton");
  if(rebet)rebet.disabled=rouletteBusy||!previousBets.length;
 
+ const spin=document.getElementById("spinButton");
+ if(spin)spin.disabled=rouletteBusy;
+
+ const clear=document.getElementById("clearBets");
+ if(clear)clear.disabled=rouletteBusy;
+
  renderBoardChips();
 }
 
@@ -1017,7 +1068,7 @@ function repeatBets(){
 }
 
 /* Rad und Kugel drehen in entgegengesetzte Richtungen.
-   Das Serverergebnis wird anschließend unter der Kugel positioniert. */
+   Das Serverergebnis wird am Ende oben unter der Kugel positioniert. */
 function animateWheel(result){
  return new Promise(resolve=>{
   const wheel=document.getElementById("wheelDisc");
@@ -1035,8 +1086,6 @@ function animateWheel(result){
   }
 
   const seg=360/wheelOrder.length;
-
-  // Die Gewinnzahl wird am Ende oben im Rad positioniert.
   const target=(360-index*seg)%360;
   const current=((wheelRotation%360)+360)%360;
   const delta=(target-current+360)%360;
@@ -1045,14 +1094,12 @@ function animateWheel(result){
   wheelRotation+=360*8+delta;
 
   // Kugel entgegen dem Uhrzeigersinn.
-  // Ganze Umdrehungen lassen sie am Ende wieder oben ankommen.
   ballRotation-=360*11;
 
   wheel.style.transform=`rotate(${wheelRotation}deg)`;
   ball.style.transform=`rotate(${ballRotation}deg)`;
 
   setTimeout(resolve,4700);
- });
 }
 
 function showResult(result,totalBet,totalPayout,net){
@@ -1074,10 +1121,72 @@ function showResult(result,totalBet,totalPayout,net){
 
  const netText=document.createElement("div");
  netText.style.marginTop="8px";
- netText.className=net>=0?"positive":"negative";
- netText.textContent=(net>=0?"Gewinn: ":"Verlust: ")+money(Math.abs(net));
+ netText.className=net>0?"positive":net<0?"negative":"";
+ netText.textContent=(net>0?"Netto-Gewinn: ":net<0?"Netto-Verlust: ":"Ausgeglichen: ")+money(Math.abs(net));
 
  box.replaceChildren(title,number,details,netText);
+}
+
+/* Große Ergebnisanimation */
+function showOutcomeAnimation(net,result,totalBet,totalPayout){
+ const old=document.getElementById("outcomeOverlay");
+ if(old)old.remove();
+ if(outcomeTimeout)clearTimeout(outcomeTimeout);
+
+ const overlay=document.createElement("div");
+ overlay.className="outcome-overlay";
+ overlay.id="outcomeOverlay";
+
+ const card=document.createElement("div");
+ card.className="outcome-card "+(net>0?"win":net<0?"loss":"even");
+
+ const symbol=document.createElement("div");
+ symbol.className="outcome-symbol";
+ symbol.textContent=net>0?"★":net<0?"×":"◇";
+
+ const heading=document.createElement("div");
+ heading.className="outcome-heading";
+ heading.textContent=net>0?"GEWONNEN!":net<0?"VERLOREN":"AUSGEGLICHEN";
+
+ const amount=document.createElement("div");
+ amount.className="outcome-amount";
+ amount.textContent=money(Math.abs(net));
+ amount.style.color=net>0?"#80e69a":net<0?"#ff8585":"var(--goldlight)";
+
+ const details=document.createElement("div");
+ details.className="outcome-description";
+ details.textContent=
+  "Ergebnis: "+labelNumber(result)+
+  " · Einsatz: "+money(totalBet)+
+  " · Auszahlung: "+money(totalPayout);
+
+ const close=document.createElement("button");
+ close.className="outcome-close";
+ close.textContent="WEITER";
+ close.onclick=closeOutcomeAnimation;
+
+ const note=document.createElement("div");
+ note.className="outcome-note";
+ note.textContent="BANKROB CASINO · AUSSCHLIESSLICH VIRTUELLES SPIELGELD";
+
+ card.append(symbol,heading,amount,details,close,note);
+ overlay.appendChild(card);
+ document.body.appendChild(overlay);
+
+ overlay.addEventListener("click",event=>{
+  if(event.target===overlay)closeOutcomeAnimation();
+ });
+
+ outcomeTimeout=setTimeout(closeOutcomeAnimation,5000);
+}
+
+function closeOutcomeAnimation(){
+ const overlay=document.getElementById("outcomeOverlay");
+ if(overlay)overlay.remove();
+ if(outcomeTimeout){
+  clearTimeout(outcomeTimeout);
+  outcomeTimeout=null;
+ }
 }
 
 async function spinRoulette(){
@@ -1098,11 +1207,13 @@ async function spinRoulette(){
 
  const spin=document.getElementById("spinButton");
  const rebet=document.getElementById("rebetButton");
+ const clear=document.getElementById("clearBets");
+
  spin.disabled=true;
  rebet.disabled=true;
+ clear.disabled=true;
 
- message("rouletteMessage","Runde wird verarbeitet ...");
-
+ // Einsätze sichern, aber NICHT vom Tisch entfernen.
  const previousSnapshot=currentBets.map(b=>({
   ...b,
   chips:[...(b.chips||[b.amount])]
@@ -1114,11 +1225,14 @@ async function spinRoulette(){
   amount:b.amount
  }));
 
+ message("rouletteMessage","Runde wird verarbeitet ...");
+
  const {data,error}=await supabaseClient.rpc("play_roulette",{p_bets:bets});
 
  if(error){
   rouletteBusy=false;
   spin.disabled=false;
+  clear.disabled=false;
   rebet.disabled=!previousBets.length;
   message("rouletteMessage","Fehler: "+error.message);
   return;
@@ -1127,18 +1241,22 @@ async function spinRoulette(){
  if(!data||typeof data.result!=="number"){
   rouletteBusy=false;
   spin.disabled=false;
+  clear.disabled=false;
   rebet.disabled=!previousBets.length;
   message("rouletteMessage","Ungültige Serverantwort. Bitte Kontostand prüfen.");
   return;
  }
 
  previousBets=previousSnapshot;
- currentBets=[];
- renderBets();
 
  message("rouletteMessage","Das Rad und die Kugel drehen sich ...");
 
+ // Chips bleiben während der gesamten Animation auf dem Tisch.
  await animateWheel(data.result);
+
+ // Erst nach Ende der Animation werden die Chips entfernt.
+ currentBets=[];
+ renderBets();
 
  document.getElementById("balanceValue").textContent=money(data.balance);
  if(currentProfile)currentProfile.balance=data.balance;
@@ -1151,9 +1269,18 @@ async function spinRoulette(){
 
  rouletteBusy=false;
  spin.disabled=false;
+ clear.disabled=false;
  rebet.disabled=false;
 
  message("rouletteMessage","Runde abgeschlossen.");
+
+ // Große Gewinn-/Verlustanzeige nach dem Spin.
+ showOutcomeAnimation(
+  Number(data.net_result),
+  data.result,
+  data.total_bet,
+  data.total_payout
+ );
 
  await loadRouletteHistory();
  if(currentProfile&&currentProfile.role==="admin")await loadTransactions();
