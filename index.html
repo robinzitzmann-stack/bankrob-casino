@@ -116,7 +116,6 @@ td{color:#e1e5d9}
 footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 
 /* ROULETTE TISCH */
-
 .roulette-wrap{background:#14271a;border:2px solid var(--gold);padding:18px;border-radius:10px}
 .roulette-description{color:#c1c8b7;font:13px Arial;margin-bottom:18px}
 .roulette-table{
@@ -144,7 +143,6 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 }
 .outside-bet.red{background:#a5262c}
 .outside-bet.black{background:#171b1a}
-
 .r-controls{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:20px;margin-top:20px}
 .wheel-panel{background:#0d1d12;border:1px solid #596846;padding:18px;border-radius:8px}
 .wheel-frame{
@@ -171,8 +169,6 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
  border:4px solid #e4c985;display:flex;align-items:center;justify-content:center;
  color:#28331f;font:bold 10px Arial;
 }
-
-/* Kugelbahn: dreht entgegen dem Rad */
 .ball-orbit{
  position:absolute;inset:5px;z-index:5;border-radius:50%;
  pointer-events:none;transform-origin:50% 50%;
@@ -184,7 +180,6 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
  background:radial-gradient(circle at 35% 30%,#fff 0%,#fff 45%,#d7d7d7 75%,#888 100%);
  border:1px solid white;box-shadow:0 0 7px #fff,0 2px 5px #000b;
 }
-
 .chip-row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 17px}
 .chip{
  width:51px;height:51px;border-radius:50%;
@@ -196,8 +191,6 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 .chip-100{background:#101010;border-color:#d7d7d7}
 .chip-500{background:#7628a8;border-color:#e0b5ff}
 .chip.selected{outline:3px solid var(--goldlight);outline-offset:3px;filter:brightness(1.2)}
-
-/* Große Chips mittig auf den Einsatzfeldern */
 .board-chip-stack{
  position:absolute;left:50%;top:50%;
  transform:translate(-50%,-50%);
@@ -205,8 +198,7 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
  z-index:8;pointer-events:none;
 }
 .board-chip-marker{
- position:relative;
- width:38px;height:38px;min-width:38px;
+ position:relative;width:38px;height:38px;min-width:38px;
  border-radius:50%;border:3px dashed white;
  display:flex;align-items:center;justify-content:center;
  font:bold 10px Arial;color:white;text-shadow:0 1px 2px #000;
@@ -222,7 +214,6 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
  color:#171b13;border:1px solid white;border-radius:10px;
  padding:2px 5px;font:bold 9px Arial;z-index:10;
 }
-
 .bet-slip{background:#1b2b20;border:1px solid #596846;padding:17px;border-radius:8px}
 .bet-slip h3{margin-bottom:12px}
 .bet-line{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #42523b;font:13px Arial}
@@ -236,53 +227,121 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 .history-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .history-number{width:33px;height:33px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:bold 11px Arial;border:1px solid #ffffff55}
 .history-number.red{background:#a5262c}.history-number.black{background:#171b1a}.history-number.green{background:#16864b}
-
-/* GEWINN- UND VERLUSTANIMATION */
 .outcome-overlay{
  position:fixed;inset:0;z-index:1000;
  display:flex;align-items:center;justify-content:center;
- padding:20px;background:#000c;
- animation:overlayFade .35s ease both;
+ padding:20px;background:#000c;animation:overlayFade .35s ease both;
 }
 .outcome-card{
- width:min(440px,100%);padding:35px 25px;
- text-align:center;border-radius:14px;
+ width:min(440px,100%);padding:35px 25px;text-align:center;border-radius:14px;
  background:linear-gradient(145deg,#203b27,#101b13);
- border:2px solid var(--gold);
- box-shadow:0 0 45px #000b,0 0 25px #c6a45e55;
+ border:2px solid var(--gold);box-shadow:0 0 45px #000b,0 0 25px #c6a45e55;
  animation:outcomePop .5s cubic-bezier(.2,.8,.2,1) both;
 }
-.outcome-card.win{border-color:#72d88c;box-shadow:0 0 45px #000b,0 0 30px #46c96b66}
-.outcome-card.loss{border-color:#d56a6a;box-shadow:0 0 45px #000b,0 0 30px #c94b4b55}
-.outcome-card.even{border-color:var(--gold)}
+.outcome-card.win{border-color:#72d88c}
+.outcome-card.loss{border-color:#d56a6a}
 .outcome-symbol{font-size:48px;margin-bottom:12px}
-.outcome-heading{
- font:bold 34px Arial;letter-spacing:2px;margin-bottom:12px;
- color:var(--goldlight);
-}
+.outcome-heading{font:bold 34px Arial;letter-spacing:2px;margin-bottom:12px;color:var(--goldlight)}
 .outcome-card.win .outcome-heading{color:#80e69a}
 .outcome-card.loss .outcome-heading{color:#ff8585}
 .outcome-amount{font:bold 30px Arial;margin:14px 0}
 .outcome-description{font:13px Arial;color:#c2cbbd;line-height:1.7}
 .outcome-close{
- margin-top:23px;width:100%;padding:13px;
- border:1px solid var(--goldlight);border-radius:6px;
- background:linear-gradient(#d8bd7d,#ad8844);
+ margin-top:23px;width:100%;padding:13px;border:1px solid var(--goldlight);
+ border-radius:6px;background:linear-gradient(#d8bd7d,#ad8844);
  color:#1b2117;font:bold 14px Arial;
 }
 .outcome-note{font:10px Arial;color:#9eaa99;margin-top:15px}
-@keyframes overlayFade{
- from{opacity:0}to{opacity:1}
-}
-@keyframes outcomePop{
- from{opacity:0;transform:scale(.75) translateY(25px)}
- to{opacity:1;transform:scale(1) translateY(0)}
-}
+@keyframes overlayFade{from{opacity:0}to{opacity:1}}
+@keyframes outcomePop{from{opacity:0;transform:scale(.75) translateY(25px)}to{opacity:1;transform:scale(1) translateY(0)}}
 
-@media(max-width:850px){
- .sidebar{width:250px}
- .r-controls{grid-template-columns:1fr}
+/* BLACKJACK */
+.bj-shell{
+ background:#111416;border:2px solid #b99a57;border-radius:12px;padding:18px;
+ box-shadow:0 12px 35px #0008;
 }
+.bj-top{
+ display:flex;justify-content:space-between;align-items:center;gap:12px;
+ flex-wrap:wrap;margin-bottom:15px;
+}
+.bj-brand{font:bold 22px Arial;letter-spacing:3px;color:#e2c984}
+.bj-caption{font:11px Arial;color:#b8b8b8;letter-spacing:1px}
+.bj-table{
+ background:radial-gradient(ellipse at center,#17603c 0%,#10432e 65%,#0b2b20 100%);
+ border:5px solid #b99a57;border-radius:48% / 12%;
+ min-height:390px;padding:24px 18px;position:relative;
+ box-shadow:inset 0 0 0 3px #e2c98455,inset 0 0 45px #001c10;
+}
+.bj-area{margin:12px auto 25px;text-align:center}
+.bj-area-title{
+ font:11px Arial;letter-spacing:2px;color:#e4d3a5;margin-bottom:10px;
+}
+.bj-cards{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;min-height:112px}
+.bj-card{
+ width:72px;height:104px;border-radius:7px;background:#f4f1e8;color:#17191b;
+ border:1px solid #c9c4b8;box-shadow:0 3px 8px #0008;
+ display:flex;flex-direction:column;justify-content:space-between;
+ padding:7px;font:bold 17px Georgia;position:relative;
+ animation:bjDeal .25s ease both;
+}
+.bj-card .suit{font-size:26px;text-align:center;align-self:center}
+.bj-card .corner-bottom{transform:rotate(180deg);align-self:flex-end}
+.bj-card.red-card{color:#b5212b}
+.bj-card.black-card{color:#15191c}
+.bj-card.hidden-card{
+ background:repeating-linear-gradient(45deg,#162d45,#162d45 6px,#294d70 6px,#294d70 12px);
+ border:3px solid #e2c984;color:#e2c984;justify-content:center;align-items:center;
+ font-size:30px;
+}
+@keyframes bjDeal{from{opacity:0;transform:translateY(-12px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+.bj-hand-info{font:12px Arial;color:#f0e5c7;margin-top:8px}
+.bj-table-label{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ color:#f0dba2;font:bold 12px Arial;letter-spacing:4px;opacity:.22;
+ pointer-events:none;white-space:nowrap;
+}
+.bj-controls{
+ display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:18px 0;
+}
+.bj-action{
+ min-width:110px;padding:12px 17px;border-radius:6px;
+ border:1px solid #e6d09b;background:linear-gradient(#d8bd7d,#ad8844);
+ color:#191c19;font:bold 13px Arial;
+}
+.bj-action.secondary{background:#252c30;border-color:#858b91;color:#f2f2f2}
+.bj-action:disabled{opacity:.35;cursor:not-allowed}
+.bj-panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
+.bj-info-panel{
+ background:#191e22;border:1px solid #777f84;border-radius:8px;padding:15px;
+}
+.bj-info-panel h3{font:bold 14px Arial;color:#e2c984;margin-bottom:10px}
+.bj-info-panel p,.bj-info-panel li{font:12px/1.6 Arial;color:#c4c9c9}
+.bj-info-panel ul{padding-left:18px}
+.bj-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bj-stat{background:#252b30;padding:10px;border-radius:5px;text-align:center}
+.bj-stat strong{display:block;color:#e2c984;font:bold 19px Arial}
+.bj-stat span{font:10px Arial;color:#b7bfc1}
+.bj-hand-selector{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px}
+.bj-hand-tab{
+ background:#20272b;color:#eee;border:1px solid #697177;
+ border-radius:5px;padding:8px 12px;font:12px Arial;
+}
+.bj-hand-tab.active{background:#d2b66f;color:#15191b;border-color:#f0d99b}
+.bj-message{
+ text-align:center;color:#f0dda8;font:13px Arial;min-height:22px;margin:8px;
+}
+.bj-status{
+ text-align:center;color:#d7d9d8;font:12px Arial;margin:8px;
+}
+.bj-progress{height:8px;background:#333b40;border-radius:10px;overflow:hidden;margin-top:8px}
+.bj-progress-fill{height:100%;background:linear-gradient(90deg,#b99a57,#e5d49f);width:0;transition:width .2s}
+.bj-history{display:flex;flex-wrap:wrap;gap:7px}
+.bj-history span{
+ padding:6px 9px;border-radius:4px;background:#252b30;
+ border:1px solid #5b6267;color:#e5e5e5;font:11px Arial;
+}
+.bj-note{font:11px Arial;color:#9fa8a8;line-height:1.6;margin-top:12px}
+@media(max-width:850px){.r-controls{grid-template-columns:1fr}}
 @media(max-width:650px){
  header{padding:0 12px}.brand{font-size:19px}
  .sidebar{position:fixed;top:72px;bottom:0;left:0;z-index:15;width:285px;box-shadow:8px 0 25px #0008}
@@ -292,19 +351,23 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
  .roulette-wrap{padding:10px}
  .outside-row{grid-template-columns:repeat(3,1fr)}
  .outcome-heading{font-size:28px}
+ .bj-table{border-radius:22px;padding:20px 8px}
+ .bj-card{width:57px;height:84px;font-size:14px}
+ .bj-card .suit{font-size:21px}
+ .bj-panel-grid{grid-template-columns:1fr}
+ .bj-action{min-width:90px;padding:11px 12px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
  <div style="display:flex;align-items:center;gap:15px">
   <button class="dark-button" onclick="toggleSidebar()" aria-label="Menü öffnen">☰</button>
   <div class="brand">BANKROB<small>CASINO</small></div>
  </div>
  <div class="header-right">
-  <span>VIRTUELLES CASINO</span>
+  <span>VIRTUELLES SCHULPROJEKT</span>
   <button id="logoutButton" class="dark-button hidden" onclick="logout()">Abmelden</button>
  </div>
 </header>
@@ -331,7 +394,6 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 </div>
 
 <div id="appShell" class="hidden">
-
  <aside class="sidebar" id="sidebar">
   <div class="side-heading">MEIN KONTO</div>
   <div class="account-card">
@@ -343,19 +405,16 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
    <button class="gold-button" id="redeemButton" onclick="redeemVoucher()">Code einlösen</button>
    <div id="voucherMessage" class="message"></div>
   </div>
-
   <div class="side-heading">SPIELHALLE</div>
   <button class="side-button active" onclick="showHome()"><span class="side-icon">⌂</span> Spielhalle</button>
-
   <div id="adminSidebar" class="hidden">
    <div class="side-heading">ADMINISTRATION</div>
    <button class="side-button" onclick="openAdminApp('vouchers')"><span class="side-icon">▤</span> Gutscheine</button>
-   <button class="side-button" onclick="openAdminApp('credit')"><span class="side-icon">＋</span> Geld gutschreiben</button>
-   <button class="side-button" onclick="openAdminApp('debit')"><span class="side-icon">－</span> Geld abziehen</button>
+   <button class="side-button" onclick="openAdminApp('credit')"><span class="side-icon">＋</span> Spielgeld gutschreiben</button>
+   <button class="side-button" onclick="openAdminApp('debit')"><span class="side-icon">－</span> Spielgeld abziehen</button>
    <button class="side-button" onclick="openAdminApp('players')"><span class="side-icon">♙</span> Spielerübersicht</button>
    <button class="side-button" onclick="openAdminApp('transactions')"><span class="side-icon">▦</span> Transaktionen</button>
   </div>
-
   <div class="side-heading">INFORMATION</div>
   <button class="side-button" onclick="showInfo()"><span class="side-icon">ⓘ</span> Über BANKROB</button>
  </aside>
@@ -368,7 +427,6 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
    </div>
    <button id="backButton" class="dark-button hidden" onclick="showHome()">← Zur Spielhalle</button>
   </div>
-
   <section id="homeView">
    <div class="content-panel">
     <h2>Willkommen in der Spielhalle</h2>
@@ -381,7 +439,7 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
     </button>
     <button class="app-card" onclick="openGame('blackjack')">
      <div class="app-symbol">♠</div><h3>Blackjack</h3>
-     <p>Klassisches Kartenspiel · Demnächst</p>
+     <p>Kartenspiel · Kartenanalyse und Strategie</p>
     </button>
     <button class="app-card" onclick="openGame('statistics')">
      <div class="app-symbol">▥</div><h3>Statistik</h3>
@@ -393,7 +451,6 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
     </div>
    </div>
   </section>
-
   <section id="gameView" class="hidden"></section>
   <section id="adminView" class="hidden"></section>
   <section id="infoView" class="hidden"></section>
@@ -406,7 +463,6 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 // ======================================
 // SUPABASE
 // ======================================
-
 const SUPABASE_URL = "https://cbhaebztkxtupfwqpvzn.supabase.co";
 const SUPABASE_KEY = "sb_publishable_7lmh9eHejN44_BXLA36ueA_1JEKQlGN";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -432,9 +488,7 @@ function message(id,text){
  const el=document.getElementById(id);
  if(el)el.textContent=text;
 }
-function toggleSidebar(){
- document.getElementById("sidebar").classList.toggle("collapsed");
-}
+function toggleSidebar(){document.getElementById("sidebar").classList.toggle("collapsed")}
 function showTab(tab){
  document.getElementById("loginForm").classList.toggle("hidden",tab!=="login");
  document.getElementById("registerForm").classList.toggle("hidden",tab!=="register");
@@ -447,9 +501,7 @@ function setPage(title,subtitle){
  document.getElementById("pageSubtitle").textContent=subtitle||"";
 }
 function hideViews(){
- ["homeView","gameView","adminView","infoView"].forEach(id=>{
-  document.getElementById(id).classList.add("hidden");
- });
+ ["homeView","gameView","adminView","infoView"].forEach(id=>document.getElementById(id).classList.add("hidden"));
  document.getElementById("backButton").classList.add("hidden");
 }
 function showHome(){
@@ -461,16 +513,12 @@ function openGame(name){
  hideViews();
  document.getElementById("gameView").classList.remove("hidden");
  document.getElementById("backButton").classList.remove("hidden");
-
  if(name==="roulette"){
   setPage("Amerikanisches Roulette","38 Felder · 0 und 00 · Virtuelle Einsätze");
   renderRoulette();
  }else if(name==="blackjack"){
-  setPage("Blackjack","Kartenspiel");
-  document.getElementById("gameView").innerHTML=`
-   <div class="content-panel"><h2>Blackjack</h2>
-   <p class="empty">Diese Spiele-App wird als nächstes entwickelt. Dein Kontostand und deine anderen Funktionen bleiben unverändert.</p>
-   </div>`;
+  setPage("Blackjack","Vier-Deck-Kartenschuh · Lern- und Analysemodus");
+  renderBlackjack();
  }else if(name==="statistics"){
   setPage("Spielstatistik","Deine letzten Roulette-Ergebnisse");
   renderStatistics();
@@ -482,14 +530,13 @@ function showInfo(){
  setPage("Über BANKROB","Informationen zum Schulprojekt");
  document.getElementById("infoView").innerHTML=`
  <div class="content-panel"><h2>Das Projekt</h2>
- <p>BANKROB CASINO ist eine Simulation mit virtuellem Spielgeld. Sie dient unter anderem dazu, Zufall, Wahrscheinlichkeiten und den Hausvorteil beim Roulette zu untersuchen.</p>
- <p style="margin-top:12px;color:#c9c4af">Frühere Ergebnisse beeinflussen die Wahrscheinlichkeit eines unabhängigen neuen Drehs nicht.</p></div>`;
+ <p>BANKROB CASINO ist ein Schulprojekt mit virtuellem Spielgeld. Es dient dazu, Zufall, Wahrscheinlichkeiten und Spielregeln zu untersuchen.</p>
+ <p style="margin-top:12px;color:#c9c4af">Frühere Roulette-Ergebnisse beeinflussen die Wahrscheinlichkeit eines unabhängigen neuen Drehs nicht.</p></div>`;
 }
 
 // ======================================
 // AUTH
 // ======================================
-
 document.getElementById("registerForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const username=document.getElementById("registerUsername").value.trim();
@@ -503,7 +550,6 @@ document.getElementById("registerForm").addEventListener("submit",async e=>{
  const {error}=await supabaseClient.auth.signUp({email,password,options:{data:{username}}});
  message("authMessage",error?"Fehler: "+error.message:"Registrierung erfolgreich. Bitte bestätige deine E-Mail-Adresse.");
 });
-
 document.getElementById("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();
  message("authMessage","Anmeldung läuft ...");
@@ -514,7 +560,6 @@ document.getElementById("loginForm").addEventListener("submit",async e=>{
  if(error){message("authMessage","Anmeldung fehlgeschlagen: "+error.message);return;}
  await loadDashboard(data.session);
 });
-
 async function loadDashboard(session){
  if(!session)return;
  const {data:profile,error}=await supabaseClient.from("profiles")
@@ -526,15 +571,13 @@ async function loadDashboard(session){
  document.getElementById("logoutButton").classList.remove("hidden");
  document.getElementById("balanceValue").textContent=money(profile.balance);
  document.getElementById("usernameDisplay").textContent="Angemeldet als "+profile.username;
- const isAdmin=profile.role==="admin";
- document.getElementById("adminSidebar").classList.toggle("hidden",!isAdmin);
+ document.getElementById("adminSidebar").classList.toggle("hidden",profile.role!=="admin");
  showHome();
  await loadRouletteHistory();
 }
 async function refreshBalance(){
  if(!currentProfile)return;
- const {data,error}=await supabaseClient.from("profiles")
-  .select("balance").eq("id",currentProfile.id).single();
+ const {data,error}=await supabaseClient.from("profiles").select("balance").eq("id",currentProfile.id).single();
  if(!error){
   document.getElementById("balanceValue").textContent=money(data.balance);
   currentProfile.balance=data.balance;
@@ -544,6 +587,7 @@ async function logout(){
  const {error}=await supabaseClient.auth.signOut();
  if(error){alert(error.message);return;}
  currentProfile=null;currentBets=[];previousBets=[];
+ bjRound=null;bjShoe=[];
  document.getElementById("appShell").classList.add("hidden");
  document.getElementById("authArea").classList.remove("hidden");
  document.getElementById("logoutButton").classList.add("hidden");
@@ -555,7 +599,6 @@ async function logout(){
 // ======================================
 // VOUCHER
 // ======================================
-
 async function redeemVoucher(){
  const input=document.getElementById("voucherInput");
  const button=document.getElementById("redeemButton");
@@ -574,7 +617,6 @@ async function redeemVoucher(){
 // ======================================
 // ADMIN NAVIGATION
 // ======================================
-
 function openAdminApp(type){
  if(!currentProfile||currentProfile.role!=="admin")return;
  hideViews();
@@ -590,11 +632,6 @@ function openAdminApp(type){
  setPage(titles[type][0],titles[type][1]);
  renderAdminApp(type);
 }
-
-// ======================================
-// ADMIN - SPIELER
-// ======================================
-
 async function loadPlayers(){
  const {data,error}=await supabaseClient.rpc("admin_get_players");
  if(error){message("adminMessage","Fehler: "+error.message);return;}
@@ -619,7 +656,6 @@ async function loadPlayers(){
  });
  message("adminMessage",(data||[]).length+" Spieler geladen.");
 }
-
 async function addBalance(){
  const playerId=document.getElementById("playerSelect").value;
  const amount=Number(document.getElementById("creditAmount").value);
@@ -644,11 +680,6 @@ async function removeBalance(){
  document.getElementById("debitAmount").value="";
  await loadPlayers();
 }
-
-// ======================================
-// ADMIN - GUTSCHEINE
-// ======================================
-
 async function createVouchers(){
  if(!confirm("Möchtest du 200 Gutscheine mit je 1.000 € erstellen?"))return;
  const {data,error}=await supabaseClient.rpc("admin_create_vouchers",{p_count:200});
@@ -674,11 +705,6 @@ async function loadVouchers(){
  });
  message("adminMessage",(data||[]).length+" Gutscheine geladen.");
 }
-
-// ======================================
-// ADMIN - TRANSAKTIONEN
-// ======================================
-
 async function loadTransactions(){
  const {data,error}=await supabaseClient.rpc("admin_get_transactions");
  if(error){message("adminMessage","Fehler: "+error.message);return;}
@@ -694,11 +720,6 @@ async function loadTransactions(){
  });
  message("adminMessage",(data||[]).length+" Transaktionen geladen.");
 }
-
-// ======================================
-// ADMIN - ANSICHTEN
-// ======================================
-
 function renderAdminApp(type){
  const area=document.getElementById("adminView");
  const forms={
@@ -709,40 +730,35 @@ function renderAdminApp(type){
    <button class="dark-button" onclick="loadVouchers()">Aktualisieren</button>
    <div class="table-wrapper" style="margin-top:18px"><table>
     <thead><tr><th>Code</th><th>Wert</th><th>Status</th><th>Eingelöst von</th><th>Datum</th></tr></thead>
-    <tbody id="vouchersTable"></tbody></table></div>
-   <div id="adminMessage" class="message"></div>
+    <tbody id="vouchersTable"></tbody></table></div><div id="adminMessage" class="message"></div>
   </div>`,
  credit:`
   <div class="content-panel"><h2>Spielgeld gutschreiben</h2>
    <label>Spieler auswählen</label><select id="playerSelect"><option value="">Spieler auswählen ...</option></select>
-   <label>Betrag</label><input id="creditAmount" type="number" min="1" max="1000000" placeholder="Betrag in €">
+   <label>Betrag</label><input id="creditAmount" type="number" min="1" max="1000000">
    <label>Begründung</label><input id="creditReason" maxlength="150" placeholder="Startguthaben">
-   <button class="main-button" onclick="addBalance()">Gutschrift ausführen</button>
-   <div id="adminMessage" class="message"></div>
+   <button class="main-button" onclick="addBalance()">Gutschrift ausführen</button><div id="adminMessage" class="message"></div>
   </div>`,
  debit:`
   <div class="content-panel"><h2>Spielgeld abziehen</h2>
    <label>Spieler auswählen</label><select id="debitPlayerSelect"><option value="">Spieler auswählen ...</option></select>
-   <label>Betrag</label><input id="debitAmount" type="number" min="1" max="1000000" placeholder="Betrag in €">
+   <label>Betrag</label><input id="debitAmount" type="number" min="1" max="1000000">
    <label>Begründung</label><input id="debitReason" maxlength="150" placeholder="Korrektur">
-   <button class="danger-button" onclick="removeBalance()">Abzug ausführen</button>
-   <div id="adminMessage" class="message"></div>
+   <button class="danger-button" onclick="removeBalance()">Abzug ausführen</button><div id="adminMessage" class="message"></div>
   </div>`,
  players:`
   <div class="content-panel"><h2>Spielerübersicht</h2>
    <button class="dark-button" onclick="loadPlayers()">Aktualisieren</button>
    <div class="table-wrapper" style="margin-top:18px"><table>
     <thead><tr><th>Benutzername</th><th>Kontostand</th><th>Spieler-ID</th></tr></thead>
-    <tbody id="playersTable"></tbody></table></div>
-   <div id="adminMessage" class="message"></div>
+    <tbody id="playersTable"></tbody></table></div><div id="adminMessage" class="message"></div>
   </div>`,
  transactions:`
   <div class="content-panel"><h2>Transaktionen</h2>
    <button class="dark-button" onclick="loadTransactions()">Aktualisieren</button>
    <div class="table-wrapper" style="margin-top:18px"><table>
     <thead><tr><th>Datum</th><th>Spieler</th><th>Betrag</th><th>Typ</th><th>Beschreibung</th></tr></thead>
-    <tbody id="transactionsTable"></tbody></table></div>
-   <div id="adminMessage" class="message"></div>
+    <tbody id="transactionsTable"></tbody></table></div><div id="adminMessage" class="message"></div>
   </div>`
  };
  area.innerHTML=forms[type]||"";
@@ -752,71 +768,40 @@ function renderAdminApp(type){
 }
 
 // ======================================
-// ROULETTE - TISCH UND REGELN
+// ROULETTE
 // ======================================
-
 const wheelOrder=[0,28,9,26,30,11,7,20,32,17,5,22,34,15,3,24,36,13,1,37,27,10,25,29,12,8,19,31,18,6,21,33,16,4,23,35,14,2];
 const reds=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
-
-function labelNumber(n){return n===37?"00":String(n);}
-function colorNumber(n){return n===0||n===37?"green":reds.includes(n)?"red":"black";}
+function labelNumber(n){return n===37?"00":String(n)}
+function colorNumber(n){return n===0||n===37?"green":reds.includes(n)?"red":"black"}
 function betName(b){
  if(b.bet_type==="number")return "Zahl "+labelNumber(b.bet_value);
  const names={red:"Rot",black:"Schwarz",even:"Gerade",odd:"Ungerade",low:"1–18",high:"19–36",dozen1:"1. Dutzend",dozen2:"2. Dutzend",dozen3:"3. Dutzend",column1:"1. Spalte",column2:"2. Spalte",column3:"3. Spalte"};
  return names[b.bet_type]||b.bet_type;
 }
-function totalBets(){return currentBets.reduce((s,b)=>s+b.amount,0);}
-
-function betKey(type,value){
- return type+"_"+(value===null?"null":value);
-}
-
+function totalBets(){return currentBets.reduce((s,b)=>s+b.amount,0)}
+function betKey(type,value){return type+"_"+(value===null?"null":value)}
 function renderBoardChips(){
- const table=document.getElementById("rouletteTable");
- if(!table)return;
-
+ const table=document.getElementById("rouletteTable");if(!table)return;
  document.querySelectorAll(".board-chip-stack").forEach(el=>el.remove());
-
  const boardButtons=table.querySelectorAll("[data-bet-type]");
  boardButtons.forEach(button=>{
-  const value=button.dataset.betValue===undefined
-   ?null:Number(button.dataset.betValue);
+  const value=button.dataset.betValue===undefined?null:Number(button.dataset.betValue);
   button.dataset.betKey=betKey(button.dataset.betType,value);
  });
-
- const extraButtons=document.querySelectorAll(".r-dozens [data-bet-type],.outside-row [data-bet-type]");
- extraButtons.forEach(button=>{
+ document.querySelectorAll(".r-dozens [data-bet-type],.outside-row [data-bet-type]").forEach(button=>{
   button.dataset.betKey=betKey(button.dataset.betType,null);
  });
-
  currentBets.forEach(bet=>{
-  const key=betKey(bet.bet_type,bet.bet_value);
-  const target=document.querySelector(`[data-bet-key="${key}"]`);
+  const target=document.querySelector(`[data-bet-key="${betKey(bet.bet_type,bet.bet_value)}"]`);
   if(!target)return;
-
-  const stack=document.createElement("div");
-  stack.className="board-chip-stack";
-
-  const chips=bet.chips||[bet.amount];
-
-  chips.slice(-3).forEach(value=>{
-   const marker=document.createElement("div");
-   marker.className="board-chip-marker chip-"+value;
-   marker.textContent=value;
-   stack.appendChild(marker);
+  const stack=document.createElement("div");stack.className="board-chip-stack";
+  (bet.chips||[bet.amount]).slice(-3).forEach(value=>{
+   const marker=document.createElement("div");marker.className="board-chip-marker chip-"+value;marker.textContent=value;stack.appendChild(marker);
   });
-
-  if(chips.length>3){
-   const count=document.createElement("span");
-   count.className="board-chip-count";
-   count.textContent="+"+(chips.length-3);
-   stack.appendChild(count);
-  }
-
   target.appendChild(stack);
  });
 }
-
 function renderRoulette(){
  const area=document.getElementById("gameView");
  area.innerHTML=`
@@ -839,24 +824,13 @@ function renderRoulette(){
   <div class="r-controls">
    <div class="wheel-panel">
     <h3 style="text-align:center">Roulette-Rad</h3>
-    <div class="wheel-frame">
-     <div class="wheel-disc" id="wheelDisc"></div>
-     <div class="ball-orbit" id="ballOrbit">
-      <div class="roulette-ball"></div>
-     </div>
-     <div class="wheel-center">BANKROB</div>
-    </div>
-    <h3>Chip auswählen</h3>
-    <div class="chip-row">
-     ${[10,25,100,500].map(v=>`
-      <button class="chip chip-${v} ${v===selectedChip?"selected":""}"
-      data-chip="${v}">${v}</button>
-     `).join("")}
+    <div class="wheel-frame"><div class="wheel-disc" id="wheelDisc"></div><div class="ball-orbit" id="ballOrbit"><div class="roulette-ball"></div></div><div class="wheel-center">BANKROB</div></div>
+    <h3>Chip auswählen</h3><div class="chip-row">
+     ${[10,25,100,500].map(v=>`<button class="chip chip-${v} ${v===selectedChip?"selected":""}" data-chip="${v}">${v}</button>`).join("")}
     </div>
    </div>
    <div class="bet-slip">
-    <h3>Deine Einsätze</h3>
-    <div id="betList"><p class="empty">Noch keine Einsätze gesetzt.</p></div>
+    <h3>Deine Einsätze</h3><div id="betList"><p class="empty">Noch keine Einsätze gesetzt.</p></div>
     <div class="bet-total"><span>Gesamteinsatz</span><span id="betTotal">0 €</span></div>
     <button class="dark-button" style="width:100%" id="clearBets">Einsätze löschen</button>
     <button class="spin-button" style="margin-top:10px" id="spinButton">SPIN</button>
@@ -866,477 +840,473 @@ function renderRoulette(){
    </div>
   </div>
  </div>
- <div class="content-panel" style="margin-top:18px">
-  <h2>Letzte Ergebnisse</h2><div class="history-list" id="recentResults"></div>
- </div>
- <p class="empty" style="margin-top:12px">Die Ergebnisse werden serverseitig durch deine Supabase-Funktion bestimmt. Jeder Dreh ist ein neues Zufallsexperiment.</p>`;
-
- buildRouletteTable();
- buildWheel();
- renderBets();
- renderRecentResults();
-
- area.querySelectorAll("[data-chip]").forEach(button=>{
-  button.addEventListener("click",()=>selectChip(Number(button.dataset.chip)));
- });
- area.querySelectorAll("[data-bet-type]").forEach(button=>{
-  button.addEventListener("click",()=>{
-   const value=button.dataset.betValue===undefined?null:Number(button.dataset.betValue);
-   addBet(button.dataset.betType,value);
-  });
- });
+ <div class="content-panel" style="margin-top:18px"><h2>Letzte Ergebnisse</h2><div class="history-list" id="recentResults"></div></div>`;
+ buildRouletteTable();buildWheel();renderBets();renderRecentResults();
+ area.querySelectorAll("[data-chip]").forEach(b=>b.addEventListener("click",()=>selectChip(Number(b.dataset.chip))));
+ area.querySelectorAll("[data-bet-type]").forEach(b=>b.addEventListener("click",()=>{
+  addBet(b.dataset.betType,b.dataset.betValue===undefined?null:Number(b.dataset.betValue));
+ }));
  document.getElementById("clearBets").onclick=clearBets;
  document.getElementById("spinButton").onclick=spinRoulette;
  document.getElementById("rebetButton").onclick=repeatBets;
 }
-
 function buildRouletteTable(){
  const table=document.getElementById("rouletteTable");
-
- const zero=document.createElement("button");
- zero.className="r-zero";zero.textContent="0";
- zero.dataset.betType="number";zero.dataset.betValue="0";
- table.appendChild(zero);
-
- const doubleZero=document.createElement("button");
- doubleZero.className="r-zero";doubleZero.textContent="00";
- doubleZero.dataset.betType="number";doubleZero.dataset.betValue="37";
- table.appendChild(doubleZero);
-
- const rows=[
-  [3,6,9,12,15,18,21,24,27,30,33,36],
-  [2,5,8,11,14,17,20,23,26,29,32,35],
-  [1,4,7,10,13,16,19,22,25,28,31,34]
- ];
-
- rows.forEach((row,rowIndex)=>{
-  row.forEach(n=>{
-   const button=document.createElement("button");
-   button.className="r-pocket "+colorNumber(n);
-   button.textContent=n;
-   button.dataset.betType="number";
-   button.dataset.betValue=n;
-   table.appendChild(button);
-  });
-
-  const col=document.createElement("button");
-  col.className="r-column";
-  col.textContent="2:1";
-  col.dataset.betType="column"+(rowIndex===0?3:rowIndex===1?2:1);
-  table.appendChild(col);
+ const zero=document.createElement("button");zero.className="r-zero";zero.textContent="0";zero.dataset.betType="number";zero.dataset.betValue="0";table.appendChild(zero);
+ const zz=document.createElement("button");zz.className="r-zero";zz.textContent="00";zz.dataset.betType="number";zz.dataset.betValue="37";table.appendChild(zz);
+ const rows=[[3,6,9,12,15,18,21,24,27,30,33,36],[2,5,8,11,14,17,20,23,26,29,32,35],[1,4,7,10,13,16,19,22,25,28,31,34]];
+ rows.forEach((row,i)=>{
+  row.forEach(n=>{const b=document.createElement("button");b.className="r-pocket "+colorNumber(n);b.textContent=n;b.dataset.betType="number";b.dataset.betValue=n;table.appendChild(b)});
+  const c=document.createElement("button");c.className="r-column";c.textContent="2:1";c.dataset.betType="column"+(i===0?3:i===1?2:1);table.appendChild(c);
  });
 }
-
 function buildWheel(){
- const wheel=document.getElementById("wheelDisc");
- if(!wheel)return;
-
- wheel.innerHTML="";
+ const wheel=document.getElementById("wheelDisc");if(!wheel)return;
  const seg=360/wheelOrder.length;
-
- const colors=wheelOrder.map((n,i)=>{
-  const c=colorNumber(n);
-  const css=c==="red"?"#a5262c":c==="green"?"#16864b":"#171b1a";
-  return `${css} ${i*seg}deg ${(i+1)*seg}deg`;
- });
-
- wheel.style.background=`conic-gradient(from ${-seg/2}deg,${colors.join(",")})`;
-
+ wheel.style.background=`conic-gradient(from ${-seg/2}deg,${wheelOrder.map((n,i)=>(colorNumber(n)==="red"?"#a5262c":colorNumber(n)==="green"?"#16864b":"#171b1a")+" "+i*seg+"deg "+(i+1)*seg+"deg").join(",")})`;
  wheelOrder.forEach((n,i)=>{
-  const el=document.createElement("div");
-  el.className="wheel-label";
-  el.textContent=labelNumber(n);
-  const angle=i*seg;
-  el.style.transform=`rotate(${angle}deg) translateY(-${wheel.clientWidth*.405}px) rotate(${-angle}deg)`;
-  wheel.appendChild(el);
+  const el=document.createElement("div");el.className="wheel-label";el.textContent=labelNumber(n);
+  const a=i*seg;el.style.transform=`rotate(${a}deg) translateY(-${wheel.clientWidth*.405}px) rotate(${-a}deg)`;wheel.appendChild(el);
  });
 }
-
 function selectChip(v){
- if(rouletteBusy)return;
- selectedChip=v;
- document.querySelectorAll(".chip").forEach(b=>{
-  b.classList.toggle("selected",Number(b.dataset.chip)===v);
- });
+ if(rouletteBusy)return;selectedChip=v;
+ document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("selected",Number(b.dataset.chip)===v));
 }
-
 function addBet(type,value=null){
  if(rouletteBusy)return;
-
- const existing=currentBets.find(
-  b=>b.bet_type===type&&b.bet_value===value
- );
-
- if(existing){
-  existing.amount+=selectedChip;
-  if(!existing.chips)existing.chips=[];
-  existing.chips.push(selectedChip);
- }else{
-  currentBets.push({
-   bet_type:type,
-   bet_value:value,
-   amount:selectedChip,
-   chips:[selectedChip]
-  });
- }
-
+ const existing=currentBets.find(b=>b.bet_type===type&&b.bet_value===value);
+ if(existing){existing.amount+=selectedChip;existing.chips.push(selectedChip)}
+ else currentBets.push({bet_type:type,bet_value:value,amount:selectedChip,chips:[selectedChip]});
  if(totalBets()>1000){
-  if(existing){
-   existing.amount-=selectedChip;
-   existing.chips.pop();
-  }else{
-   currentBets.pop();
-  }
+  if(existing){existing.amount-=selectedChip;existing.chips.pop()}else currentBets.pop();
   message("rouletteMessage","Der Gesamteinsatz darf maximal 1.000 € betragen.");
- }else{
-  message("rouletteMessage","");
- }
-
+ }else message("rouletteMessage","");
  renderBets();
 }
-
 function renderBets(){
- const list=document.getElementById("betList");
- if(!list)return;
-
- list.replaceChildren();
-
- if(!currentBets.length){
-  const p=document.createElement("p");
-  p.className="empty";
-  p.textContent="Noch keine Einsätze gesetzt.";
-  list.appendChild(p);
- }else{
-  currentBets.forEach((b,i)=>{
-   const line=document.createElement("div");
-   line.className="bet-line";
-
-   const name=document.createElement("span");
-   name.textContent=betName(b);
-
-   const amount=document.createElement("strong");
-   amount.textContent=money(b.amount);
-
-   const remove=document.createElement("button");
-   remove.textContent="×";
-   remove.onclick=()=>{
-    if(!rouletteBusy){
-     currentBets.splice(i,1);
-     renderBets();
-    }
-   };
-
-   line.append(name,amount,remove);
-   list.appendChild(line);
-  });
- }
-
- const total=document.getElementById("betTotal");
- if(total)total.textContent=money(totalBets());
-
- const rebet=document.getElementById("rebetButton");
- if(rebet)rebet.disabled=rouletteBusy||!previousBets.length;
-
- const spin=document.getElementById("spinButton");
- if(spin)spin.disabled=rouletteBusy;
-
- const clear=document.getElementById("clearBets");
- if(clear)clear.disabled=rouletteBusy;
-
+ const list=document.getElementById("betList");if(!list)return;list.replaceChildren();
+ if(!currentBets.length){const p=document.createElement("p");p.className="empty";p.textContent="Noch keine Einsätze gesetzt.";list.appendChild(p)}
+ else currentBets.forEach((b,i)=>{
+  const line=document.createElement("div");line.className="bet-line";
+  const name=document.createElement("span");name.textContent=betName(b);
+  const amount=document.createElement("strong");amount.textContent=money(b.amount);
+  const remove=document.createElement("button");remove.textContent="×";remove.onclick=()=>{if(!rouletteBusy){currentBets.splice(i,1);renderBets()}};
+  line.append(name,amount,remove);list.appendChild(line);
+ });
+ document.getElementById("betTotal").textContent=money(totalBets());
+ document.getElementById("rebetButton").disabled=rouletteBusy||!previousBets.length;
+ document.getElementById("spinButton").disabled=rouletteBusy;
+ document.getElementById("clearBets").disabled=rouletteBusy;
  renderBoardChips();
 }
-
-function clearBets(){
- if(!rouletteBusy){
-  currentBets=[];
-  renderBets();
-  message("rouletteMessage","");
- }
-}
-
+function clearBets(){if(!rouletteBusy){currentBets=[];renderBets();message("rouletteMessage","")}}
 function repeatBets(){
  if(rouletteBusy||!previousBets.length)return;
-
- currentBets=previousBets.map(b=>({
-  ...b,
-  chips:[...(b.chips||[b.amount])]
- }));
-
- renderBets();
+ currentBets=previousBets.map(b=>({...b,chips:[...(b.chips||[b.amount])]}));renderBets();
  message("rouletteMessage","Vorherige Einsätze wieder gesetzt. Prüfe deinen Kontostand.");
 }
-
-/* Rad und Kugel drehen in entgegengesetzte Richtungen.
-   Das Serverergebnis wird am Ende oben unter der Kugel positioniert. */
 function animateWheel(result){
  return new Promise(resolve=>{
-  const wheel=document.getElementById("wheelDisc");
-  const ball=document.getElementById("ballOrbit");
-
-  if(!wheel||!ball){
-   resolve();
-   return;
-  }
-
-  const index=wheelOrder.indexOf(result);
-  if(index<0){
-   resolve();
-   return;
-  }
-
-  const seg=360/wheelOrder.length;
-  const target=(360-index*seg)%360;
-  const current=((wheelRotation%360)+360)%360;
-  const delta=(target-current+360)%360;
-
-  // Rad im Uhrzeigersinn.
-  wheelRotation+=360*8+delta;
-
-  // Kugel entgegen dem Uhrzeigersinn.
-  ballRotation-=360*11;
-
-  wheel.style.transform=`rotate(${wheelRotation}deg)`;
-  ball.style.transform=`rotate(${ballRotation}deg)`;
-
+  const wheel=document.getElementById("wheelDisc"),ball=document.getElementById("ballOrbit");
+  if(!wheel||!ball){resolve();return}
+  const index=wheelOrder.indexOf(result);if(index<0){resolve();return}
+  const seg=360/wheelOrder.length,target=(360-index*seg)%360;
+  const current=((wheelRotation%360)+360)%360,delta=(target-current+360)%360;
+  wheelRotation+=360*8+delta;ballRotation-=360*11;
+  wheel.style.transform=`rotate(${wheelRotation}deg)`;ball.style.transform=`rotate(${ballRotation}deg)`;
   setTimeout(resolve,4700);
  });
 }
-
 function showResult(result,totalBet,totalPayout,net){
- const box=document.getElementById("resultBox");
- const color=colorNumber(result);
-
- const title=document.createElement("div");
- title.className="result-detail";
- title.textContent="Ergebnis";
-
- const number=document.createElement("div");
- number.className="result-number";
- number.style.color=color==="red"?"#ff7777":color==="green"?"#61d88b":"white";
- number.textContent=labelNumber(result);
-
- const details=document.createElement("div");
- details.className="result-detail";
- details.textContent=`Einsatz: ${money(totalBet)} · Auszahlung: ${money(totalPayout)}`;
-
- const netText=document.createElement("div");
- netText.style.marginTop="8px";
- netText.className=net>0?"positive":net<0?"negative":"";
- netText.textContent=(net>0?"Netto-Gewinn: ":net<0?"Netto-Verlust: ":"Ausgeglichen: ")+money(Math.abs(net));
-
+ const box=document.getElementById("resultBox"),color=colorNumber(result);
+ const title=document.createElement("div");title.className="result-detail";title.textContent="Ergebnis";
+ const number=document.createElement("div");number.className="result-number";number.style.color=color==="red"?"#ff7777":color==="green"?"#61d88b":"white";number.textContent=labelNumber(result);
+ const details=document.createElement("div");details.className="result-detail";details.textContent=`Einsatz: ${money(totalBet)} · Auszahlung: ${money(totalPayout)}`;
+ const netText=document.createElement("div");netText.style.marginTop="8px";netText.className=net>0?"positive":net<0?"negative":"";netText.textContent=(net>0?"Netto-Gewinn: ":net<0?"Netto-Verlust: ":"Ausgeglichen: ")+money(Math.abs(net));
  box.replaceChildren(title,number,details,netText);
 }
-
-/* Große Ergebnisanimation */
 function showOutcomeAnimation(net,result,totalBet,totalPayout){
- const old=document.getElementById("outcomeOverlay");
- if(old)old.remove();
- if(outcomeTimeout)clearTimeout(outcomeTimeout);
-
- const overlay=document.createElement("div");
- overlay.className="outcome-overlay";
- overlay.id="outcomeOverlay";
-
- const card=document.createElement("div");
- card.className="outcome-card "+(net>0?"win":net<0?"loss":"even");
-
- const symbol=document.createElement("div");
- symbol.className="outcome-symbol";
- symbol.textContent=net>0?"★":net<0?"×":"◇";
-
- const heading=document.createElement("div");
- heading.className="outcome-heading";
- heading.textContent=net>0?"GEWONNEN!":net<0?"VERLOREN":"AUSGEGLICHEN";
-
- const amount=document.createElement("div");
- amount.className="outcome-amount";
- amount.textContent=money(Math.abs(net));
- amount.style.color=net>0?"#80e69a":net<0?"#ff8585":"var(--goldlight)";
-
- const details=document.createElement("div");
- details.className="outcome-description";
- details.textContent=
-  "Ergebnis: "+labelNumber(result)+
-  " · Einsatz: "+money(totalBet)+
-  " · Auszahlung: "+money(totalPayout);
-
- const close=document.createElement("button");
- close.className="outcome-close";
- close.textContent="WEITER";
- close.onclick=closeOutcomeAnimation;
-
- const note=document.createElement("div");
- note.className="outcome-note";
- note.textContent="BANKROB CASINO · AUSSCHLIESSLICH VIRTUELLES SPIELGELD";
-
- card.append(symbol,heading,amount,details,close,note);
- overlay.appendChild(card);
- document.body.appendChild(overlay);
-
- overlay.addEventListener("click",event=>{
-  if(event.target===overlay)closeOutcomeAnimation();
- });
-
+ const old=document.getElementById("outcomeOverlay");if(old)old.remove();if(outcomeTimeout)clearTimeout(outcomeTimeout);
+ const overlay=document.createElement("div");overlay.className="outcome-overlay";overlay.id="outcomeOverlay";
+ const card=document.createElement("div");card.className="outcome-card "+(net>0?"win":net<0?"loss":"even");
+ const symbol=document.createElement("div");symbol.className="outcome-symbol";symbol.textContent=net>0?"★":net<0?"×":"◇";
+ const heading=document.createElement("div");heading.className="outcome-heading";heading.textContent=net>0?"GEWONNEN!":net<0?"VERLOREN":"AUSGEGLICHEN";
+ const amount=document.createElement("div");amount.className="outcome-amount";amount.textContent=money(Math.abs(net));
+ const details=document.createElement("div");details.className="outcome-description";details.textContent="Ergebnis: "+labelNumber(result)+" · Einsatz: "+money(totalBet)+" · Auszahlung: "+money(totalPayout);
+ const close=document.createElement("button");close.className="outcome-close";close.textContent="WEITER";close.onclick=closeOutcomeAnimation;
+ const note=document.createElement("div");note.className="outcome-note";note.textContent="BANKROB CASINO · AUSSCHLIESSLICH VIRTUELLES SPIELGELD";
+ card.append(symbol,heading,amount,details,close,note);overlay.appendChild(card);document.body.appendChild(overlay);
+ overlay.addEventListener("click",e=>{if(e.target===overlay)closeOutcomeAnimation()});
  outcomeTimeout=setTimeout(closeOutcomeAnimation,5000);
 }
-
 function closeOutcomeAnimation(){
- const overlay=document.getElementById("outcomeOverlay");
- if(overlay)overlay.remove();
- if(outcomeTimeout){
-  clearTimeout(outcomeTimeout);
-  outcomeTimeout=null;
- }
+ const overlay=document.getElementById("outcomeOverlay");if(overlay)overlay.remove();
+ if(outcomeTimeout){clearTimeout(outcomeTimeout);outcomeTimeout=null}
 }
-
 async function spinRoulette(){
  if(rouletteBusy)return;
-
  const total=totalBets();
-
- if(!currentBets.length){
-  message("rouletteMessage","Bitte zuerst Einsätze setzen.");
-  return;
- }
- if(total<10||total>1000){
-  message("rouletteMessage","Gesamteinsatz muss zwischen 10 € und 1.000 € liegen.");
-  return;
- }
-
- rouletteBusy=true;
-
- const spin=document.getElementById("spinButton");
- const rebet=document.getElementById("rebetButton");
- const clear=document.getElementById("clearBets");
-
- spin.disabled=true;
- rebet.disabled=true;
- clear.disabled=true;
-
- // Einsätze sichern, aber NICHT vom Tisch entfernen.
- const previousSnapshot=currentBets.map(b=>({
-  ...b,
-  chips:[...(b.chips||[b.amount])]
- }));
-
- const bets=currentBets.map(b=>({
-  bet_type:b.bet_type,
-  bet_value:b.bet_value,
-  amount:b.amount
- }));
-
+ if(!currentBets.length){message("rouletteMessage","Bitte zuerst Einsätze setzen.");return}
+ if(total<10||total>1000){message("rouletteMessage","Gesamteinsatz muss zwischen 10 € und 1.000 € liegen.");return}
+ rouletteBusy=true;renderBets();
+ const previousSnapshot=currentBets.map(b=>({...b,chips:[...(b.chips||[b.amount])]}));
+ const bets=currentBets.map(b=>({bet_type:b.bet_type,bet_value:b.bet_value,amount:b.amount}));
  message("rouletteMessage","Runde wird verarbeitet ...");
-
  const {data,error}=await supabaseClient.rpc("play_roulette",{p_bets:bets});
-
- if(error){
-  rouletteBusy=false;
-  spin.disabled=false;
-  clear.disabled=false;
-  rebet.disabled=!previousBets.length;
-  message("rouletteMessage","Fehler: "+error.message);
-  return;
- }
-
- if(!data||typeof data.result!=="number"){
-  rouletteBusy=false;
-  spin.disabled=false;
-  clear.disabled=false;
-  rebet.disabled=!previousBets.length;
-  message("rouletteMessage","Ungültige Serverantwort. Bitte Kontostand prüfen.");
-  return;
- }
-
- previousBets=previousSnapshot;
-
- message("rouletteMessage","Das Rad und die Kugel drehen sich ...");
-
- // Chips bleiben während der gesamten Animation auf dem Tisch.
+ if(error){rouletteBusy=false;renderBets();message("rouletteMessage","Fehler: "+error.message);return}
+ if(!data||typeof data.result!=="number"){rouletteBusy=false;renderBets();message("rouletteMessage","Ungültige Serverantwort. Bitte Kontostand prüfen.");return}
+ previousBets=previousSnapshot;message("rouletteMessage","Das Rad und die Kugel drehen sich ...");
  await animateWheel(data.result);
-
- // Erst nach Ende der Animation werden die Chips entfernt.
- currentBets=[];
- renderBets();
-
- document.getElementById("balanceValue").textContent=money(data.balance);
- if(currentProfile)currentProfile.balance=data.balance;
-
+ currentBets=[];renderBets();
+ document.getElementById("balanceValue").textContent=money(data.balance);if(currentProfile)currentProfile.balance=data.balance;
  showResult(data.result,data.total_bet,data.total_payout,data.net_result);
-
- recentNumbers.unshift(data.result);
- recentNumbers=recentNumbers.slice(0,20);
- renderRecentResults();
-
- rouletteBusy=false;
- spin.disabled=false;
- clear.disabled=false;
- rebet.disabled=false;
-
- message("rouletteMessage","Runde abgeschlossen.");
-
- // Große Gewinn-/Verlustanzeige nach dem Spin.
- showOutcomeAnimation(
-  Number(data.net_result),
-  data.result,
-  data.total_bet,
-  data.total_payout
- );
-
+ recentNumbers.unshift(data.result);recentNumbers=recentNumbers.slice(0,20);renderRecentResults();
+ rouletteBusy=false;renderBets();message("rouletteMessage","Runde abgeschlossen.");
+ showOutcomeAnimation(Number(data.net_result),data.result,data.total_bet,data.total_payout);
  await loadRouletteHistory();
  if(currentProfile&&currentProfile.role==="admin")await loadTransactions();
 }
-
 function renderRecentResults(){
- const el=document.getElementById("recentResults");
- if(!el)return;
-
- el.replaceChildren();
-
- recentNumbers.forEach(n=>{
-  const b=document.createElement("div");
-  b.className="history-number "+colorNumber(n);
-  b.textContent=labelNumber(n);
-  el.appendChild(b);
- });
-
- if(!recentNumbers.length){
-  const p=document.createElement("span");
-  p.className="empty";
-  p.textContent="Noch keine Ergebnisse.";
-  el.appendChild(p);
- }
+ const el=document.getElementById("recentResults");if(!el)return;el.replaceChildren();
+ recentNumbers.forEach(n=>{const b=document.createElement("div");b.className="history-number "+colorNumber(n);b.textContent=labelNumber(n);el.appendChild(b)});
+ if(!recentNumbers.length){const p=document.createElement("span");p.className="empty";p.textContent="Noch keine Ergebnisse.";el.appendChild(p)}
 }
-
 async function loadRouletteHistory(){
- const {data,error}=await supabaseClient.from("roulette_rounds")
-  .select("result_number,created_at").order("created_at",{ascending:false}).limit(20);
-
- if(error){console.warn(error.message);return;}
-
- recentNumbers=(data||[]).map(r=>r.result_number);
- renderRecentResults();
+ const {data,error}=await supabaseClient.from("roulette_rounds").select("result_number,created_at").order("created_at",{ascending:false}).limit(20);
+ if(error){console.warn(error.message);return}
+ recentNumbers=(data||[]).map(r=>r.result_number);renderRecentResults();
 }
-
 function renderStatistics(){
  const area=document.getElementById("gameView");
- area.innerHTML=`<div class="content-panel"><h2>Letzte Roulette-Ergebnisse</h2>
- <p class="empty">Die Übersicht zeigt die zuletzt gespeicherten Ergebnisse deines Kontos. Vergangene Ergebnisse sagen das nächste Ergebnis nicht voraus.</p>
- <div class="history-list" id="statisticsResults"></div></div>`;
-
+ area.innerHTML=`<div class="content-panel"><h2>Letzte Roulette-Ergebnisse</h2><p class="empty">Die Übersicht zeigt die zuletzt gespeicherten Ergebnisse deines Kontos. Vergangene Ergebnisse sagen das nächste Ergebnis nicht voraus.</p><div class="history-list" id="statisticsResults"></div></div>`;
  const el=document.getElementById("statisticsResults");
+ recentNumbers.forEach(n=>{const item=document.createElement("div");item.className="history-number "+colorNumber(n);item.textContent=labelNumber(n);el.appendChild(item)});
+}
 
- recentNumbers.forEach(n=>{
-  const item=document.createElement("div");
-  item.className="history-number "+colorNumber(n);
-  item.textContent=labelNumber(n);
-  el.appendChild(item);
+// ======================================
+// BLACKJACK - LERNMODUS
+// ======================================
+let bjShoe=[];
+let bjRound=null;
+let bjHistory=[];
+let bjRoundNumber=0;
+
+const BJ_SUITS=[
+ {name:"hearts",symbol:"♥",color:"red"},
+ {name:"diamonds",symbol:"♦",color:"red"},
+ {name:"clubs",symbol:"♣",color:"black"},
+ {name:"spades",symbol:"♠",color:"black"}
+];
+const BJ_RANKS=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+
+function bjShuffle(array){
+ for(let i=array.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [array[i],array[j]]=[array[j],array[i]];
+ }
+ return array;
+}
+function bjNewShoe(){
+ const cards=[];
+ for(const suit of BJ_SUITS){
+  for(const rank of BJ_RANKS){
+   // Vier Karten je Suit für normale Ränge, zwei für Asse und Siebenen.
+   const count=(rank==="A"||rank==="7")?2:4;
+   for(let i=0;i<count;i++){
+    cards.push({rank,suit:suit.name,symbol:suit.symbol,color:suit.color});
+   }
+  }
+ }
+ bjShoe=bjShuffle(cards);
+}
+function bjDraw(){
+ if(!bjShoe.length)bjNewShoe();
+ return bjShoe.pop();
+}
+function bjValue(cards){
+ let total=0,aces=0;
+ cards.forEach(c=>{
+  if(c.rank==="A"){total+=11;aces++}
+  else if(["K","Q","J"].includes(c.rank))total+=10;
+  else total+=Number(c.rank);
  });
+ while(total>21&&aces>0){total-=10;aces--}
+ return total;
+}
+function bjIsSoft(cards){
+ let total=0,aces=0;
+ cards.forEach(c=>{
+  if(c.rank==="A"){total+=11;aces++}
+  else if(["K","Q","J"].includes(c.rank))total+=10;
+  else total+=Number(c.rank);
+ });
+ return aces>0&&total<=21;
+}
+function bjNatural(hand){
+ return hand.cards.length===2&&bjValue(hand.cards)===21&&!hand.fromSplit;
+}
+function bjCardHTML(card,hidden=false){
+ if(hidden)return `<div class="bj-card hidden-card">♠</div>`;
+ const suit=BJ_SUITS.find(s=>s.name===card.suit);
+ const color=suit?.color==="red"?"red-card":"black-card";
+ return `<div class="bj-card ${color}">
+  <span>${card.rank}</span>
+  <span class="suit">${suit?.symbol||"?"}</span>
+  <span class="corner-bottom">${card.rank}</span>
+ </div>`;
+}
+function bjMakeHand(cards,fromSplit=false){
+ return {cards,status:"playing",fromSplit,doubled:false};
+}
+function bjStartRound(){
+ if(bjRound&&bjRound.status==="playing")return;
+ if(bjShoe.length<40)bjNewShoe();
+ bjRoundNumber++;
+ const player=[bjDraw(),bjDraw()];
+ const dealer=[bjDraw(),bjDraw()];
+ bjRound={
+  status:"playing",
+  dealer,
+  hands:[bjMakeHand(player)],
+  active:0,
+  initial:[dealer[0],player[0],player[1]],
+  reveal:false,
+  message:"Deine Runde beginnt. Wähle eine Aktion."
+ };
+ const playerNatural=bjNatural(bjRound.hands[0]);
+ const dealerNatural=dealer.length===2&&bjValue(dealer)===21;
+ if(playerNatural||dealerNatural){
+  bjRound.status="dealer";
+  bjRound.hands[0].status="stood";
+  bjFinishRound();
+ }
+ bjRender();
+}
+function bjCurrentHand(){
+ return bjRound?.hands[bjRound.active]||null;
+}
+function bjNextHand(){
+ const next=bjRound.hands.findIndex((h,i)=>i>bjRound.active&&h.status==="playing");
+ if(next>=0){
+  bjRound.active=next;
+  bjRound.message="Jetzt ist Hand "+(next+1)+" an der Reihe.";
+ }else{
+  bjRound.status="dealer";
+  bjFinishRound();
+ }
+}
+function bjHit(){
+ if(!bjRound||bjRound.status!=="playing")return;
+ const hand=bjCurrentHand();if(!hand||hand.status!=="playing")return;
+ hand.cards.push(bjDraw());
+ const value=bjValue(hand.cards);
+ if(value>21){
+  hand.status="bust";bjRound.message="Überkauft – diese Hand ist beendet.";bjNextHand();
+ }else if(value===21){
+  hand.status="stood";bjRound.message="21 erreicht. Die Hand bleibt stehen.";bjNextHand();
+ }else{
+  bjRound.message="Karte gezogen. Dein Punktestand: "+value+".";
+ }
+ bjRender();
+}
+function bjStand(){
+ if(!bjRound||bjRound.status!=="playing")return;
+ const hand=bjCurrentHand();if(!hand)return;
+ hand.status="stood";bjRound.message="Hand steht.";bjNextHand();bjRender();
+}
+function bjDouble(){
+ if(!bjRound||bjRound.status!=="playing")return;
+ const hand=bjCurrentHand();
+ if(!hand||hand.status!=="playing"||hand.cards.length!==2)return;
+ hand.doubled=true;
+ hand.cards.push(bjDraw());
+ const value=bjValue(hand.cards);
+ hand.status=value>21?"bust":"stood";
+ bjRound.message=value>21?"Double: überkauft.":"Double: eine Karte gezogen, danach steht die Hand.";
+ bjNextHand();bjRender();
+}
+function bjSplit(){
+ if(!bjRound||bjRound.status!=="playing")return;
+ const hand=bjCurrentHand();
+ if(!hand||hand.status!=="playing"||hand.cards.length!==2||bjRound.hands.length>=3)return;
+ if(hand.cards[0].rank!==hand.cards[1].rank)return;
+ const first=hand.cards[0],second=hand.cards[1];
+ const handA=bjMakeHand([first,bjDraw()],true);
+ const handB=bjMakeHand([second,bjDraw()],true);
+ const isAce=first.rank==="A";
+ if(isAce){handA.status="stood";handB.status="stood"}
+ bjRound.hands.splice(bjRound.active,1,handA,handB);
+ bjRound.message=isAce?"Asse geteilt. Bei geteilten Assen gibt es je eine Zusatzkarte.":"Karten geteilt. Zwei Hände werden getrennt gespielt.";
+ if(isAce)bjNextHand();
+ bjRender();
+}
+function bjDealerPlay(){
+ let score=bjValue(bjRound.dealer);
+ while(score<17||(score===17&&bjIsSoft(bjRound.dealer))){
+  bjRound.dealer.push(bjDraw());score=bjValue(bjRound.dealer);
+ }
+}
+function bjLuckySeven(){
+ const sevens=bjRound.initial.filter(c=>c.rank==="7");
+ const playerSevens=bjRound.initial.slice(1).filter(c=>c.rank==="7");
+ if(sevens.length===3)return {label:"Drei Siebenen",multiplier:100};
+ if(sevens.length===2){
+  const sameColor=sevens[0].color===sevens[1].color;
+  return {label:sameColor?"Zwei gleichfarbige Siebenen":"Zwei Siebenen",multiplier:sameColor?50:20};
+ }
+ if(playerSevens.length===1)return {label:"Eine Spieler-Sieben",multiplier:4};
+ return {label:"Kein Lucky-Seven-Treffer",multiplier:0};
+}
+function bjFinishRound(){
+ if(!bjRound)return;
+ bjDealerPlay();
+ bjRound.reveal=true;
+ const dealerScore=bjValue(bjRound.dealer);
+ const dealerNatural=bjRound.dealer.length===2&&dealerScore===21;
+ bjRound.results=bjRound.hands.map(hand=>{
+  const playerScore=bjValue(hand.cards);
+  const natural=bjNatural(hand);
+  let result;
+  if(playerScore>21)result="Überkauft";
+  else if(dealerNatural&&natural)result="Gleichstand";
+  else if(dealerNatural)result="Dealer-Blackjack";
+  else if(natural)result="Blackjack";
+  else if(dealerScore>21||playerScore>dealerScore)result="Gewonnen";
+  else if(playerScore===dealerScore)result="Gleichstand";
+  else result="Verloren";
+  return {playerScore,result};
+ });
+ bjRound.lucky=bjLuckySeven();
+ bjRound.status="finished";
+ bjRound.message="Runde beendet. Vergleiche deine Karten mit dem Dealer.";
+ const summary=bjRound.results.map(r=>r.result).join(" / ");
+ bjHistory.unshift({round:bjRoundNumber,summary,dealer:dealerScore});
+ bjHistory=bjHistory.slice(0,10);
+}
+function bjRender(){
+ const root=document.getElementById("bjRoot");if(!root)return;
+ const active=bjRound&&bjRound.status==="playing";
+ const hand=bjCurrentHand();
+ const dealerCards=bjRound?bjRound.dealer:[];
+ const showHole=bjRound?.reveal||false;
+ const dealerShown=dealerCards.length?(showHole?dealerCards:[dealerCards[0]]):[];
+ const dealerValue=showHole?bjValue(dealerCards):(dealerCards.length?bjValue([dealerCards[0]]):0);
+ const handHTML=(bjRound?.hands||[]).map((h,i)=>{
+  const selected=i===bjRound.active&&active;
+  return `<button class="bj-hand-tab ${selected?"active":""}" onclick="bjSelectHand(${i})" ${h.status!=="playing"?"disabled":""}>
+   Hand ${i+1} · ${bjValue(h.cards)} · ${h.status==="playing"?"Aktiv":h.status==="bust"?"Bust":"Beendet"}
+  </button>`;
+ }).join("");
+ const playerHTML=(bjRound?.hands||[]).map((h,i)=>`
+  <div class="bj-area">
+   <div class="bj-area-title">SPIELERHAND ${i+1}${h.doubled?" · DOUBLE":""}</div>
+   <div class="bj-cards">${h.cards.map(c=>bjCardHTML(c)).join("")}</div>
+   <div class="bj-hand-info">${bjValue(h.cards)} Punkte · ${h.status==="playing"?"Spielt":h.status==="bust"?"Überkauft":"Steht"}</div>
+   ${bjRound?.status==="finished"?`<div class="bj-hand-info"><strong>${bjRound.results[i]?.result||""}</strong></div>`:""}
+  </div>`).join("");
+ const canSplit=active&&hand&&hand.cards.length===2&&hand.cards[0].rank===hand.cards[1].rank&&bjRound.hands.length<3;
+ const canDouble=active&&hand&&hand.cards.length===2;
+ const remaining=bjShoe.length;
+ const total=bjShoe.length+0;
+ const remainingSevens=bjShoe.filter(c=>c.rank==="7").length;
+ const remainingAces=bjShoe.filter(c=>c.rank==="A").length;
+ const lucky=bjRound?.lucky;
+ root.innerHTML=`
+  <div class="bj-shell">
+   <div class="bj-top">
+    <div><div class="bj-brand">BANKROB BLACKJACK</div><div class="bj-caption">LERNMODUS · VIER DECKS · KARTENANALYSE</div></div>
+    <div class="bj-caption">RUNDE ${bjRoundNumber||0}</div>
+   </div>
+   <div class="bj-table">
+    <div class="bj-table-label">BANKROB · BLACKJACK</div>
+    <div class="bj-area">
+     <div class="bj-area-title">DEALER</div>
+     <div class="bj-cards">
+      ${dealerShown.map(c=>bjCardHTML(c)).join("")}
+      ${!showHole&&dealerCards.length>1?bjCardHTML(null,true):""}
+     </div>
+     <div class="bj-hand-info">${showHole?"Punktestand: "+dealerValue:"Offene Karte: "+(dealerCards[0]?.rank||"–")}</div>
+    </div>
+    <div style="height:25px"></div>
+    ${playerHTML||`<div class="bj-area"><div class="bj-area-title">DEINE KARTEN</div><p class="bj-hand-info">Starte eine neue Runde.</p></div>`}
+   </div>
+   <div class="bj-message" id="bjMessage">${bjRound?.message||"Bereit für eine neue Runde?"}</div>
+   <div class="bj-status">${bjRound?.status==="playing"?"Dein Zug":bjRound?.status==="finished"?"Runde abgeschlossen":"Neue Runde starten"}</div>
+   ${bjRound?.hands?.length>1?`<div class="bj-hand-selector">${handHTML}</div>`:""}
+   <div class="bj-controls">
+    <button class="bj-action" onclick="bjStartRound()" ${active?"disabled":""}>NEUE RUNDE</button>
+    <button class="bj-action" onclick="bjHit()" ${!active?"disabled":""}>HIT</button>
+    <button class="bj-action" onclick="bjStand()" ${!active?"disabled":""}>STAND</button>
+    <button class="bj-action" onclick="bjDouble()" ${!canDouble?"disabled":""}>DOUBLE</button>
+    <button class="bj-action secondary" onclick="bjSplit()" ${!canSplit?"disabled":""}>SPLIT</button>
+   </div>
+   ${bjRound?.status==="finished"?`
+    <div class="bj-info-panel" style="margin-top:12px">
+     <h3>Rundenergebnis</h3>
+     <p>Dealer: ${dealerScore} Punkte</p>
+     ${bjRound.results.map((r,i)=>`<p>Hand ${i+1}: ${r.playerScore} Punkte – <strong>${r.result}</strong></p>`).join("")}
+     <p style="margin-top:8px">Lucky Seven: ${lucky.label}</p>
+    </div>`:""}
+   <div class="bj-panel-grid">
+    <div class="bj-info-panel">
+     <h3>KARTEN-SCHUH</h3>
+     <div class="bj-stats">
+      <div class="bj-stat"><strong>${remaining}</strong><span>Karten übrig</span></div>
+      <div class="bj-stat"><strong>${remainingAces}</strong><span>Asse übrig</span></div>
+      <div class="bj-stat"><strong>${remainingSevens}</strong><span>Siebenen übrig</span></div>
+     </div>
+     <p style="margin-top:12px">Verbleibender Anteil: ${((remaining/192)*100).toFixed(1)} % des Schuhs.</p>
+     <div class="bj-progress"><div class="bj-progress-fill" style="width:${(remaining/192)*100}%"></div></div>
+     <p style="margin-top:10px">Die Anzeige zählt Karten, die aus dem aktuellen Schuh noch nicht gezogen wurden.</p>
+    </div>
+    <div class="bj-info-panel">
+     <h3>GRUNDREGELN</h3>
+     <ul>
+      <li>Dealer zieht bei Soft 17 weiter.</li>
+      <li>Blackjack besteht aus zwei Karten mit 21 Punkten.</li>
+      <li>Double: eine weitere Karte, danach automatisch Stand.</li>
+      <li>Split ist bei zwei gleichen Rängen möglich.</li>
+      <li>Maximal drei Spielerhände gleichzeitig.</li>
+      <li>Geteilte Asse erhalten jeweils nur eine Zusatzkarte.</li>
+     </ul>
+    </div>
+    <div class="bj-info-panel">
+     <h3>LUCKY SEVEN – WAHRSCHEINLICHKEITEN</h3>
+     <p>Die ersten drei offenen Karten werden ausgewertet: Dealer-Aufkarte und deine beiden Anfangskarten.</p>
+     <ul>
+      <li>Eine Spieler-Sieben: 4:1 als historische Vergleichskategorie.</li>
+      <li>Zwei Siebenen: 20:1 als Vergleichskategorie.</li>
+      <li>Zwei gleichfarbige Siebenen: 50:1 als Vergleichskategorie.</li>
+      <li>Drei Siebenen: 100:1 als Vergleichskategorie.</li>
+      <li>250:1 wird nur als theoretischer Vergleich angezeigt.</li>
+     </ul>
+     <p style="margin-top:8px">Diese Werte sind reine Lernbeispiele, keine Wetten oder Auszahlungen.</p>
+    </div>
+    <div class="bj-info-panel">
+     <h3>LETZTE RUNDEN</h3>
+     <div class="bj-history">${bjHistory.length?bjHistory.map(h=>`<span>Runde ${h.round}: ${h.summary}</span>`).join(""):"<span>Noch keine Runden gespielt.</span>"}</div>
+    </div>
+   </div>
+   <p class="bj-note">Hinweis: Dieser Lernmodus verwendet einen lokal gemischten virtuellen Kartenschuh. Er verändert weder dein BANKROB-Guthaben noch die Supabase-Transaktionshistorie. Die Kartenverteilung ist eine Simulation und keine Garantie für bestimmte Ergebnisse.</p>
+  </div>`;
+}
+function bjSelectHand(index){
+ if(!bjRound||bjRound.status!=="playing")return;
+ const hand=bjRound.hands[index];
+ if(!hand||hand.status!=="playing")return;
+ bjRound.active=index;bjRound.message="Hand "+(index+1)+" ausgewählt.";bjRender();
+}
+function renderBlackjack(){
+ const area=document.getElementById("gameView");
+ area.innerHTML=`<div id="bjRoot"></div>`;
+ if(!bjShoe.length)bjNewShoe();
+ bjRender();
 }
 
 // ======================================
 // SESSION
 // ======================================
-
 supabaseClient.auth.onAuthStateChange((event,session)=>{
  if(session)Promise.resolve().then(()=>loadDashboard(session));
  else{
@@ -1345,7 +1315,6 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
   document.getElementById("logoutButton").classList.add("hidden");
  }
 });
-
 (async()=>{
  const {data}=await supabaseClient.auth.getSession();
  if(data.session)await loadDashboard(data.session);
