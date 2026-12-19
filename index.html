@@ -257,6 +257,30 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 
 
 /* DICE - WAHRSCHEINLICHKEITSDEMO */
+
+.plinko-shell{background:radial-gradient(ellipse at 50% 0%,#252044 0%,#141522 48%,#10121b 100%);border:1px solid #55458b;border-radius:15px;padding:20px;box-shadow:0 14px 42px #0008;color:#f2efff}
+.plinko-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.plinko-brand{font:bold 23px Arial;letter-spacing:3px;color:#f3eaff}
+.plinko-tag{font:11px Arial;color:#b9a9e7;letter-spacing:1px}
+.plinko-layout{display:grid;grid-template-columns:minmax(220px,.7fr) minmax(320px,1.5fr);gap:18px}
+.plinko-controls,.plinko-stage{background:#191a2b;border:1px solid #443968;border-radius:11px;padding:17px;min-width:0}
+.plinko-controls h3,.plinko-stage h3{font:bold 13px Arial;color:#e5d9ff;margin:0 0 14px;letter-spacing:1px}
+.plinko-controls label{display:block;color:#c9c0e1;font:12px Arial;margin-top:12px}
+.plinko-controls input[type=number]{box-sizing:border-box;width:100%;background:#10111d;color:#fff;border:1px solid #65518f;border-radius:7px;padding:12px;margin:8px 0;font:15px Arial}
+.plinko-stat{background:#111321;border:1px solid #3c345d;border-radius:8px;padding:12px;margin-top:10px;text-align:center}
+.plinko-stat strong{display:block;color:#f1ddff;font:bold 22px Arial}.plinko-stat span{font:10px Arial;color:#a99acb;letter-spacing:1px}
+.plinko-board-wrap{background:linear-gradient(180deg,#121323,#17162b);border:1px solid #493b70;border-radius:10px;padding:8px;overflow:hidden}
+#plinkoSvg{display:block;width:100%;height:auto;max-height:590px}
+.plinko-peg{fill:#bda9ef;stroke:#f2dfff;stroke-width:1.2;filter:drop-shadow(0 0 3px #a16cff)}
+.plinko-ball{fill:#ffdc76;stroke:#fff2c4;stroke-width:2;filter:drop-shadow(0 0 8px #ffc94a)}
+.plinko-bin{fill:#292343;stroke:#65508e;stroke-width:1}.plinko-bin-label{fill:#e9ddff;font:10px Arial;text-anchor:middle}.plinko-bin-label.hot{fill:#ffdc82;font-weight:bold}
+.plinko-button{width:100%;padding:14px;margin-top:14px;border:0;border-radius:7px;background:linear-gradient(110deg,#b77cff,#7549d8);color:#160c28;font:bold 15px Arial;letter-spacing:1px;cursor:pointer}
+.plinko-button:disabled{opacity:.55;cursor:wait}
+.plinko-result{margin-top:12px;background:#111321;border:1px solid #40365e;border-radius:8px;padding:14px;text-align:center;min-height:75px}
+.plinko-result strong{display:block;font:bold 27px Arial;color:#ffdc82;margin:5px}
+.plinko-note{font:11px/1.6 Arial;color:#a99fc0;margin-top:14px}
+@media(max-width:800px){.plinko-layout{grid-template-columns:1fr}.plinko-controls{order:0}.plinko-stage{order:1}}
+
 .dice-shell{background:linear-gradient(145deg,#11151b,#171e29);border:1px solid #53677d;border-radius:14px;padding:20px;box-shadow:0 12px 35px #0006}
 .dice-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
 .dice-brand{font:bold 23px Arial;letter-spacing:3px;color:#e7edf5}
@@ -533,6 +557,10 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
      <div class="app-symbol">⚄</div><h3>Dice</h3>
      <p>Wahrscheinlichkeitsdemo · Trefferchance und RTP</p>
     </button>
+    <button class="app-card" onclick="openGame('plinko')">
+     <div class="app-symbol">✧</div><h3>Plinko</h3>
+     <p>Kugelpfad · 16 Reihen · Wahrscheinlichkeitsverteilung</p>
+    </button>
     <button class="app-card" onclick="openGame('statistics')">
      <div class="app-symbol">▥</div><h3>Statistik</h3>
      <p>Deine bisherigen Roulette-Ergebnisse</p>
@@ -614,6 +642,9 @@ function openGame(name){
  }else if(name==="dice"){
   setPage("Dice","Virtuelle Spielchips · Einsatz 10–2.000 · theoretischer RTP 95 %");
   renderDice();
+ }else if(name==="plinko"){
+  setPage("Plinko","16 Reihen · 17 Fächer · virtuelle Spielchips · theoretischer RTP 95 %");
+  renderPlinko();
  }else if(name==="statistics"){
   setPage("Spielstatistik","Deine letzten Roulette-Ergebnisse");
   renderStatistics();
@@ -967,6 +998,99 @@ async function diceRoll(){
  diceBusy=false;button.disabled=false;button.textContent="NOCHMAL WÜRFELN";
  message("diceMessage","Runde abgeschlossen. Virtuelles Konto aktualisiert.");
  diceShowOutcome(data);
+ if(currentProfile?.role==="admin")await loadTransactions();
+}
+
+// ======================================
+// PLINKO - VIRTUELLES SPIELGELD
+// Zufallspfad und Kontobuchung kommen vom Supabase-Server.
+// ======================================
+let plinkoBusy=false;
+const plinkoMultipliers=[78.7467,23.6240,9.4496,3.9373,1.9687,1.1812,0.8662,0.7087,0.5512,0.7087,0.8662,1.1812,1.9687,3.9373,9.4496,23.6240,78.7467];
+function plinkoMoney(value){return (Number(value)||0).toLocaleString("de-DE")+" Chips"}
+function plinkoSvgBase(){
+ const svg=document.getElementById("plinkoSvg");if(!svg)return;
+ const cx=320, top=38, dy=26, dx=17;
+ let out='';
+ for(let r=0;r<16;r++){
+  for(let i=0;i<=r;i++){
+   const x=cx+(2*i-r)*dx, y=top+r*dy;
+   out+=`<circle class="plinko-peg" cx="${x}" cy="${y}" r="4.2"/>`;
+  }
+ }
+ for(let k=0;k<=16;k++){
+  const x=cx+(2*k-16)*dx;
+  out+=`<rect class="plinko-bin" x="${x-16}" y="466" width="32" height="42" rx="4"/>`;
+  out+=`<text class="plinko-bin-label ${k===0||k===16?'hot':''}" x="${x}" y="483">${plinkoMultipliers[k].toFixed(2)}×</text>`;
+  out+=`<text class="plinko-bin-label" x="${x}" y="498">${k}</text>`;
+ }
+ out+='<circle id="plinkoBall" class="plinko-ball" cx="320" cy="15" r="7"/>';
+ svg.innerHTML=out;
+}
+function renderPlinko(){
+ const area=document.getElementById("gameView");
+ area.innerHTML=`
+ <div class="plinko-shell">
+  <div class="plinko-top"><div><div class="plinko-brand">✧ BANKROB PLINKO</div><div class="plinko-tag">VIRTUELLE CHIPS · KEIN GELDWERT</div></div><div class="plinko-tag">THEORETISCHER RTP: 95 %</div></div>
+  <div class="plinko-layout">
+   <div class="plinko-controls">
+    <h3>RUNDE EINSTELLEN</h3>
+    <label for="plinkoBet">Virtueller Einsatz (10–2.000 Chips)</label>
+    <input id="plinkoBet" type="number" min="10" max="2000" step="1" value="100">
+    <div class="plinko-stat"><span>ANZAHL REIHEN</span><strong>16</strong></div>
+    <div class="plinko-stat"><span>MÖGLICHE ZIELFÄCHER</span><strong>17</strong></div>
+    <div class="plinko-stat"><span>THEORETISCHER RTP</span><strong>95,00 %</strong></div>
+    <button class="plinko-button" id="plinkoDropButton">KUGEL STARTEN</button>
+    <div id="plinkoMessage" class="message"></div>
+    <p class="plinko-note">Die Kugel wird an jeder Reihe zufällig nach links oder rechts gelenkt. Die mittleren Fächer werden statistisch häufiger erreicht als die äußeren. Die Multiplikatoren sind so normiert, dass der theoretische Erwartungswert vor Rundung 95 % beträgt.</p>
+   </div>
+   <div class="plinko-stage">
+    <h3>KUGELPFAD</h3>
+    <div class="plinko-board-wrap"><svg id="plinkoSvg" viewBox="0 0 640 520" role="img" aria-label="Plinko-Brett mit 16 Reihen und 17 Zielfächern"></svg></div>
+    <div class="plinko-result"><span class="plinko-tag">LETZTES ERGEBNIS</span><strong id="plinkoResult">–</strong><span id="plinkoResultDetails" class="plinko-tag">Bereit für eine Runde</span></div>
+   </div>
+  </div>
+  <p class="plinko-note">Ausschließlich nicht auszahlbare virtuelle Spielchips. Der Server prüft Einsatz, Kontostand und Zufallspfad. Durch die Auszahlung in ganzen Chips kann der tatsächliche Rücklauf geringfügig unter dem theoretischen Zielwert liegen.</p>
+ </div>`;
+ plinkoSvgBase();
+ document.getElementById("plinkoDropButton").addEventListener("click",plinkoDrop);
+}
+async function plinkoAnimate(path){
+ const ball=document.getElementById("plinkoBall");if(!ball)return;
+ const cx=320,top=38,dy=26,dx=17;
+ ball.setAttribute("cx",cx);ball.setAttribute("cy",15);
+ for(let i=0;i<path.length;i++){
+  const rights=path.slice(0,i+1).split("R").length-1;
+  const x=cx+(2*rights-(i+1))*dx;
+  const y=top+i*dy+13;
+  ball.setAttribute("cx",x);ball.setAttribute("cy",y);
+  await new Promise(resolve=>setTimeout(resolve,115));
+ }
+ const bucket=path.split("R").length-1;
+ ball.setAttribute("cx",cx+(2*bucket-16)*dx);
+ ball.setAttribute("cy",451);
+ await new Promise(resolve=>setTimeout(resolve,180));
+}
+async function plinkoDrop(){
+ if(plinkoBusy)return;
+ const bet=Number(document.getElementById("plinkoBet").value);
+ if(!Number.isSafeInteger(bet)||bet<10||bet>2000){message("plinkoMessage","Der Einsatz muss zwischen 10 und 2.000 virtuellen Chips liegen.");return;}
+ plinkoBusy=true;
+ const button=document.getElementById("plinkoDropButton");button.disabled=true;button.textContent="KUGEL FÄLLT …";
+ message("plinkoMessage","Der Server ermittelt den zufälligen Kugelpfad …");
+ const {data,error}=await supabaseClient.rpc("play_plinko",{p_bet:bet});
+ if(error){plinkoBusy=false;button.disabled=false;button.textContent="KUGEL STARTEN";message("plinkoMessage","Fehler: "+error.message);return;}
+ if(!data||typeof data.path!=="string"||data.path.length!==16||!/^[LR]{16}$/.test(data.path)||typeof data.balance!=="number"){
+  plinkoBusy=false;button.disabled=false;button.textContent="KUGEL STARTEN";message("plinkoMessage","Ungültige Serverantwort. Bitte Kontostand prüfen.");return;
+ }
+ await plinkoAnimate(data.path);
+ const result=document.getElementById("plinkoResult"),details=document.getElementById("plinkoResultDetails");
+ result.textContent=Number(data.multiplier).toFixed(4).replace(".",",")+"× · "+plinkoMoney(data.payout);
+ details.textContent=`Fach ${data.bucket} von 16 · Einsatz ${plinkoMoney(data.bet)} · Netto ${data.net_result>0?"+":""}${plinkoMoney(data.net_result)}`;
+ if(currentProfile)currentProfile.balance=data.balance;
+ const balanceEl=document.getElementById("balanceValue");if(balanceEl)balanceEl.textContent=plinkoMoney(data.balance);
+ plinkoBusy=false;button.disabled=false;button.textContent="NOCHMAL SPIELEN";
+ message("plinkoMessage","Runde abgeschlossen. Virtuelles Konto aktualisiert.");
  if(currentProfile?.role==="admin")await loadTransactions();
 }
 
