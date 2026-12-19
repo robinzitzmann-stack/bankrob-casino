@@ -255,6 +255,36 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 @keyframes overlayFade{from{opacity:0}to{opacity:1}}
 @keyframes outcomePop{from{opacity:0;transform:scale(.75) translateY(25px)}to{opacity:1;transform:scale(1) translateY(0)}}
 
+
+/* DICE - WAHRSCHEINLICHKEITSDEMO */
+.dice-shell{background:linear-gradient(145deg,#11151b,#171e29);border:1px solid #53677d;border-radius:14px;padding:20px;box-shadow:0 12px 35px #0006}
+.dice-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.dice-brand{font:bold 23px Arial;letter-spacing:3px;color:#e7edf5}
+.dice-tag{font:11px Arial;color:#9eafc2;letter-spacing:1px}
+.dice-layout{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(300px,1.5fr);gap:18px}
+.dice-controls,.dice-stage{background:#1b2430;border:1px solid #39495c;border-radius:10px;padding:18px}
+.dice-controls h3,.dice-stage h3{font:bold 14px Arial;color:#dce7f3;margin-bottom:14px}
+.dice-controls label{color:#bdcad8}
+.dice-controls input[type=range]{padding:0;margin:12px 0 16px;accent-color:#58c98b}
+.dice-chance{font:bold 30px Arial;color:#71dfa2;margin:8px 0}
+.dice-readouts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.dice-readout{background:#111923;border:1px solid #354558;border-radius:7px;padding:12px;text-align:center}
+.dice-readout strong{display:block;color:#f1f5fa;font:bold 20px Arial}
+.dice-readout span{display:block;color:#9eafc2;font:10px Arial;margin-top:5px}
+.dice-track{height:36px;border-radius:7px;overflow:hidden;display:flex;position:relative;background:#b84b55;border:2px solid #d5deea;margin:32px 0 14px}
+.dice-hit-zone{height:100%;background:linear-gradient(90deg,#238d5a,#4ac987);transition:width .2s}
+.dice-miss-zone{height:100%;flex:1;background:linear-gradient(90deg,#b84b55,#8c3541)}
+.dice-marker{position:absolute;top:-10px;width:3px;height:54px;background:#fff;box-shadow:0 0 7px #fff;left:0;transform:translateX(-1px);transition:left .35s ease}
+.dice-result{min-height:110px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#111923;border:1px solid #354558;border-radius:9px;padding:18px}
+.dice-result-number{font:bold 42px Arial;color:#eaf1f8}
+.dice-result-status{font:bold 15px Arial;margin-top:7px;color:#9eafc2}
+.dice-result-status.hit{color:#72e3a4}.dice-result-status.miss{color:#ff929b}
+.dice-roll{width:100%;padding:15px;margin-top:16px;border:0;border-radius:7px;background:linear-gradient(#5cdb9b,#269b66);color:#082116;font:bold 16px Arial;letter-spacing:1px}
+.dice-roll:hover{filter:brightness(1.08)}
+.dice-roll:disabled{opacity:.55;cursor:wait}
+.dice-note{font:11px/1.6 Arial;color:#9eafc2;margin-top:16px}
+@media(max-width:800px){.dice-layout{grid-template-columns:1fr}}
+
 /* BLACKJACK */
 .bj-shell{
  background:#111416;border:2px solid #b99a57;border-radius:12px;padding:18px;
@@ -498,6 +528,10 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
      <div class="app-symbol">♠</div><h3>Blackjack</h3>
      <p>Kartenspiel · Kartenanalyse und Strategie</p>
     </button>
+    <button class="app-card" onclick="openGame('dice')">
+     <div class="app-symbol">⚄</div><h3>Dice</h3>
+     <p>Wahrscheinlichkeitsdemo · Trefferchance und RTP</p>
+    </button>
     <button class="app-card" onclick="openGame('statistics')">
      <div class="app-symbol">▥</div><h3>Statistik</h3>
      <p>Deine bisherigen Roulette-Ergebnisse</p>
@@ -576,6 +610,9 @@ function openGame(name){
  }else if(name==="blackjack"){
   setPage("Blackjack","Vier-Deck-Kartenschuh · Lern- und Analysemodus");
   renderBlackjack();
+ }else if(name==="dice"){
+  setPage("Dice","Interaktive Wahrscheinlichkeitsdemo · theoretischer RTP 95 %");
+  renderDice();
  }else if(name==="statistics"){
   setPage("Spielstatistik","Deine letzten Roulette-Ergebnisse");
   renderStatistics();
@@ -822,6 +859,79 @@ function renderAdminApp(type){
  if(type==="vouchers")loadVouchers();
  if(type==="players"||type==="credit"||type==="debit")loadPlayers();
  if(type==="transactions")loadTransactions();
+}
+
+// ======================================
+// DICE - REINE WAHRSCHEINLICHKEITSDEMO
+// Keine Einsätze, keine Kontobuchungen und keine auszahlbaren Gewinne.
+// Der theoretische RTP wird nur zur Erklärung des Wahrscheinlichkeitsmodells angezeigt.
+// ======================================
+let diceChance=50;
+let diceBusy=false;
+function diceMultiplier(chance){return 95/Number(chance)}
+function renderDice(){
+ const area=document.getElementById("gameView");
+ area.innerHTML=`
+ <div class="dice-shell">
+  <div class="dice-top"><div><div class="dice-brand">⚄ BANKROB DICE</div><div class="dice-tag">WAHRSCHEINLICHKEITSDEMO · KEINE EINSÄTZE</div></div><div class="dice-tag">THEORETISCHER RTP: 95 %</div></div>
+  <div class="dice-layout">
+   <div class="dice-controls">
+    <h3>SIMULATION EINSTELLEN</h3>
+    <label for="diceChance">Trefferchance</label>
+    <div class="dice-chance" id="diceChanceValue">50,00 %</div>
+    <input id="diceChance" type="range" min="1" max="99" step="0.01" value="50">
+    <div class="dice-readouts">
+     <div class="dice-readout"><strong id="diceMultiplier">1,90×</strong><span>THEORETISCHER FAKTOR</span></div>
+     <div class="dice-readout"><strong id="diceMissChance">50,00 %</strong><span>NICHTTREFFERCHANCE</span></div>
+    </div>
+    <p class="dice-note">Der Faktor wird aus 95 % ÷ Trefferchance berechnet. Beispiel: Bei 50 % Trefferchance ergibt sich 1,90×. Das ist eine mathematische Modellanzeige, keine Auszahlung.</p>
+   </div>
+   <div class="dice-stage">
+    <h3>ERGEBNISBEREICH</h3>
+    <div class="dice-track"><div class="dice-hit-zone" id="diceHitZone" style="width:50%"></div><div class="dice-miss-zone"></div><div class="dice-marker" id="diceMarker" style="left:0%"></div></div>
+    <div style="display:flex;justify-content:space-between;font:11px Arial;color:#9eafc2"><span>0,00</span><span>100,00</span></div>
+    <div class="dice-result" style="margin-top:20px"><div class="dice-tag">LETZTE SIMULATION</div><div class="dice-result-number" id="diceResultNumber">–</div><div class="dice-result-status" id="diceResultStatus">Bereit zum Würfeln</div></div>
+    <button class="dice-roll" id="diceRollButton">WÜRFELN</button>
+   </div>
+  </div>
+  <p class="dice-note">Schulprojekt: Die grüne Fläche zeigt die Trefferwahrscheinlichkeit, die rote Fläche die Gegenwahrscheinlichkeit. Die Demo verändert weder dein virtuelles Kontoguthaben noch speichert sie Ergebnisse. Ein theoretischer RTP von 95 % bedeutet im mathematischen Modell einen erwarteten Rücklauf von 95 % der angenommenen Modellgröße – nicht einen garantierten individuellen Ausgang.</p>
+ </div>`;
+ const slider=document.getElementById("diceChance");
+ slider.addEventListener("input",()=>{diceChance=Number(slider.value);diceUpdateDisplay()});
+ document.getElementById("diceRollButton").addEventListener("click",diceRoll);
+ diceUpdateDisplay();
+}
+function diceUpdateDisplay(){
+ const chance=Math.max(1,Math.min(99,Number(diceChance)||50));
+ document.getElementById("diceChanceValue").textContent=chance.toFixed(2).replace(".",",")+" %";
+ document.getElementById("diceMultiplier").textContent=diceMultiplier(chance).toFixed(2).replace(".",",")+"×";
+ document.getElementById("diceMissChance").textContent=(100-chance).toFixed(2).replace(".",",")+" %";
+ document.getElementById("diceHitZone").style.width=chance+"%";
+}
+function diceRoll(){
+ if(diceBusy)return;
+ diceBusy=true;
+ const button=document.getElementById("diceRollButton");button.disabled=true;button.textContent="WÜRFELT …";
+ const resultEl=document.getElementById("diceResultNumber");
+ const status=document.getElementById("diceResultStatus");
+ const marker=document.getElementById("diceMarker");
+ let ticks=0;
+ const spin=setInterval(()=>{
+  const preview=Math.random()*100;
+  resultEl.textContent=preview.toFixed(2).replace(".",",");
+  marker.style.left=preview+"%";
+  ticks++;
+  if(ticks>=12){
+   clearInterval(spin);
+   const result=Math.random()*100;
+   const hit=result<diceChance;
+   resultEl.textContent=result.toFixed(2).replace(".",",");
+   marker.style.left=result+"%";
+   status.textContent=hit?"TREFFER · IM GRÜNEN BEREICH":"KEIN TREFFER · IM ROTEN BEREICH";
+   status.className="dice-result-status "+(hit?"hit":"miss");
+   button.disabled=false;button.textContent="NOCHMAL WÜRFELN";diceBusy=false;
+  }
+ },65);
 }
 
 // ======================================
