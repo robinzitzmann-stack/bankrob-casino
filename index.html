@@ -265,6 +265,7 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 .dice-controls,.dice-stage{background:#1b2430;border:1px solid #39495c;border-radius:10px;padding:18px}
 .dice-controls h3,.dice-stage h3{font:bold 14px Arial;color:#dce7f3;margin-bottom:14px}
 .dice-controls label{color:#bdcad8}
+.dice-controls input[type=number]{background:#111923;color:#f1f5fa;border:1px solid #43566c;border-radius:6px;padding:12px;margin:8px 0 14px;font:15px Arial}
 .dice-controls input[type=range]{padding:0;margin:12px 0 16px;accent-color:#58c98b}
 .dice-chance{font:bold 30px Arial;color:#71dfa2;margin:8px 0}
 .dice-readouts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
@@ -611,7 +612,7 @@ function openGame(name){
   setPage("Blackjack","Vier-Deck-Kartenschuh · Lern- und Analysemodus");
   renderBlackjack();
  }else if(name==="dice"){
-  setPage("Dice","Interaktive Wahrscheinlichkeitsdemo · theoretischer RTP 95 %");
+  setPage("Dice","Virtuelle Spielchips · Einsatz 10–2.000 · theoretischer RTP 95 %");
   renderDice();
  }else if(name==="statistics"){
   setPage("Spielstatistik","Deine letzten Roulette-Ergebnisse");
@@ -862,76 +863,111 @@ function renderAdminApp(type){
 }
 
 // ======================================
-// DICE - REINE WAHRSCHEINLICHKEITSDEMO
-// Keine Einsätze, keine Kontobuchungen und keine auszahlbaren Gewinne.
-// Der theoretische RTP wird nur zur Erklärung des Wahrscheinlichkeitsmodells angezeigt.
+// DICE - VIRTUELLES SPIELGELD
+// Einsätze und Auszahlungen werden ausschließlich serverseitig gebucht.
 // ======================================
 let diceChance=50;
 let diceBusy=false;
 function diceMultiplier(chance){return 95/Number(chance)}
+function diceMoney(value){return (Number(value)||0).toLocaleString("de-DE")+" Chips"}
 function renderDice(){
  const area=document.getElementById("gameView");
  area.innerHTML=`
  <div class="dice-shell">
-  <div class="dice-top"><div><div class="dice-brand">⚄ BANKROB DICE</div><div class="dice-tag">WAHRSCHEINLICHKEITSDEMO · KEINE EINSÄTZE</div></div><div class="dice-tag">THEORETISCHER RTP: 95 %</div></div>
+  <div class="dice-top"><div><div class="dice-brand">⚄ BANKROB DICE</div><div class="dice-tag">VIRTUELLES SPIELGELD · KEIN GELDWERT</div></div><div class="dice-tag">THEORETISCHER RTP: 95 %</div></div>
   <div class="dice-layout">
    <div class="dice-controls">
-    <h3>SIMULATION EINSTELLEN</h3>
+    <h3>SPIEL EINSTELLEN</h3>
+    <label for="diceBet">Virtueller Einsatz (10–2.000 Chips)</label>
+    <input id="diceBet" type="number" min="10" max="2000" step="1" value="100">
     <label for="diceChance">Trefferchance</label>
     <div class="dice-chance" id="diceChanceValue">50,00 %</div>
-    <input id="diceChance" type="range" min="1" max="99" step="0.01" value="50">
+    <input id="diceChance" type="range" min="1" max="99" step="0.01" value="${diceChance}">
     <div class="dice-readouts">
      <div class="dice-readout"><strong id="diceMultiplier">1,90×</strong><span>THEORETISCHER FAKTOR</span></div>
      <div class="dice-readout"><strong id="diceMissChance">50,00 %</strong><span>NICHTTREFFERCHANCE</span></div>
     </div>
-    <p class="dice-note">Der Faktor wird aus 95 % ÷ Trefferchance berechnet. Beispiel: Bei 50 % Trefferchance ergibt sich 1,90×. Das ist eine mathematische Modellanzeige, keine Auszahlung.</p>
+    <div class="dice-readout" style="margin-top:10px"><span>MÖGLICHE GESAMTAUSZAHLUNG</span><strong id="dicePotentialPayout">190 Chips</strong></div>
+    <p class="dice-note">Der Faktor entspricht 95 % ÷ Trefferchance. Bei einem Treffer wird der Einsatz inklusive Gewinn zurückgebucht. Bei einem Fehlversuch geht der virtuelle Einsatz verloren.</p>
    </div>
    <div class="dice-stage">
     <h3>ERGEBNISBEREICH</h3>
     <div class="dice-track"><div class="dice-hit-zone" id="diceHitZone" style="width:50%"></div><div class="dice-miss-zone"></div><div class="dice-marker" id="diceMarker" style="left:0%"></div></div>
     <div style="display:flex;justify-content:space-between;font:11px Arial;color:#9eafc2"><span>0,00</span><span>100,00</span></div>
-    <div class="dice-result" style="margin-top:20px"><div class="dice-tag">LETZTE SIMULATION</div><div class="dice-result-number" id="diceResultNumber">–</div><div class="dice-result-status" id="diceResultStatus">Bereit zum Würfeln</div></div>
-    <button class="dice-roll" id="diceRollButton">WÜRFELN</button>
+    <div class="dice-result" style="margin-top:20px"><div class="dice-tag">LETZTES ERGEBNIS</div><div class="dice-result-number" id="diceResultNumber">–</div><div class="dice-result-status" id="diceResultStatus">Bereit zum Würfeln</div></div>
+    <button class="dice-roll" id="diceRollButton">DICE WÜRFELN</button>
+    <div id="diceMessage" class="message"></div>
    </div>
   </div>
-  <p class="dice-note">Schulprojekt: Die grüne Fläche zeigt die Trefferwahrscheinlichkeit, die rote Fläche die Gegenwahrscheinlichkeit. Die Demo verändert weder dein virtuelles Kontoguthaben noch speichert sie Ergebnisse. Ein theoretischer RTP von 95 % bedeutet im mathematischen Modell einen erwarteten Rücklauf von 95 % der angenommenen Modellgröße – nicht einen garantierten individuellen Ausgang.</p>
+  <p class="dice-note">Ausschließlich nicht auszahlbare virtuelle Spielchips. Der Server prüft Kontostand, Einsatz und Zufallsergebnis. Der theoretische RTP beträgt 95 %; durch auf ganze Chips abgerundete Auszahlungen kann der tatsächliche Rücklauf geringfügig darunter liegen.</p>
  </div>`;
  const slider=document.getElementById("diceChance");
  slider.addEventListener("input",()=>{diceChance=Number(slider.value);diceUpdateDisplay()});
+ document.getElementById("diceBet").addEventListener("input",diceUpdateDisplay);
  document.getElementById("diceRollButton").addEventListener("click",diceRoll);
  diceUpdateDisplay();
 }
 function diceUpdateDisplay(){
  const chance=Math.max(1,Math.min(99,Number(diceChance)||50));
- document.getElementById("diceChanceValue").textContent=chance.toFixed(2).replace(".",",")+" %";
- document.getElementById("diceMultiplier").textContent=diceMultiplier(chance).toFixed(2).replace(".",",")+"×";
+ const bet=Number(document.getElementById("diceBet")?.value)||0;
+ const multiplier=diceMultiplier(chance);
+ const payout=Math.floor(bet*multiplier);
+ const chanceEl=document.getElementById("diceChanceValue");if(!chanceEl)return;
+ chanceEl.textContent=chance.toFixed(2).replace(".",",")+" %";
+ document.getElementById("diceMultiplier").textContent=multiplier.toFixed(2).replace(".",",")+"×";
  document.getElementById("diceMissChance").textContent=(100-chance).toFixed(2).replace(".",",")+" %";
  document.getElementById("diceHitZone").style.width=chance+"%";
+ document.getElementById("dicePotentialPayout").textContent=payout.toLocaleString("de-DE")+" Chips";
 }
-function diceRoll(){
+function diceShowOutcome(data){
+ const old=document.getElementById("diceOutcomeOverlay");if(old)old.remove();
+ const overlay=document.createElement("div");overlay.className="outcome-overlay";overlay.id="diceOutcomeOverlay";
+ const card=document.createElement("div");card.className="outcome-card "+(data.net_result>0?"win":data.net_result<0?"loss":"even");
+ const symbol=document.createElement("div");symbol.className="outcome-symbol";symbol.textContent=data.net_result>0?"★":data.net_result<0?"×":"◇";
+ const heading=document.createElement("div");heading.className="outcome-heading";heading.textContent=data.net_result>0?"GEWONNEN!":data.won?"TREFFER – NETTO AUSGEGLICHEN":"VERLOREN";
+ const amount=document.createElement("div");amount.className="outcome-amount";amount.textContent=(data.net_result>0?"+":"")+diceMoney(data.net_result);
+ const details=document.createElement("div");details.className="outcome-description";
+ details.textContent=`Würfelwert: ${Number(data.roll).toFixed(4).replace(".",",")} · Treffergrenze: ${Number(data.chance).toFixed(2).replace(".",",")} %`;
+ const breakdown=document.createElement("div");breakdown.className="outcome-description";breakdown.style.marginTop="12px";
+ breakdown.textContent=`Virtueller Einsatz: ${diceMoney(data.bet)} · Auszahlung: ${diceMoney(data.payout)} · ${data.won?"Netto-Gewinn":"Netto-Verlust"}: ${diceMoney(Math.abs(data.net_result))}`;
+ const balance=document.createElement("div");balance.className="outcome-description";balance.style.marginTop="8px";balance.textContent="Neuer Kontostand: "+diceMoney(data.balance);
+ const close=document.createElement("button");close.className="outcome-close";close.textContent="WEITER";close.onclick=()=>overlay.remove();
+ const note=document.createElement("div");note.className="outcome-note";note.textContent="BANKROB CASINO · AUSSCHLIESSLICH VIRTUELLES SPIELGELD";
+ card.append(symbol,heading,amount,details,breakdown,balance,close,note);overlay.appendChild(card);document.body.appendChild(overlay);
+ overlay.addEventListener("click",e=>{if(e.target===overlay)overlay.remove()});
+}
+async function diceRoll(){
  if(diceBusy)return;
+ const bet=Number(document.getElementById("diceBet").value);
+ const chance=Number(diceChance);
+ if(!Number.isSafeInteger(bet)||bet<10||bet>2000){message("diceMessage","Der Einsatz muss zwischen 10 und 2.000 virtuellen Chips liegen.");return;}
+ if(!Number.isFinite(chance)||chance<1||chance>99){message("diceMessage","Bitte eine gültige Trefferchance einstellen.");return;}
  diceBusy=true;
  const button=document.getElementById("diceRollButton");button.disabled=true;button.textContent="WÜRFELT …";
- const resultEl=document.getElementById("diceResultNumber");
- const status=document.getElementById("diceResultStatus");
- const marker=document.getElementById("diceMarker");
+ message("diceMessage","Runde wird sicher verarbeitet …");
+ // Das Ergebnis und die Kontobuchung kommen ausschließlich vom Supabase-Server.
+ const {data,error}=await supabaseClient.rpc("play_dice",{p_bet:bet,p_chance:chance});
+ if(error){diceBusy=false;button.disabled=false;button.textContent="DICE WÜRFELN";message("diceMessage","Fehler: "+error.message);return;}
+ if(!data||typeof data.roll!=="number"||typeof data.balance!=="number"){
+  diceBusy=false;button.disabled=false;button.textContent="DICE WÜRFELN";message("diceMessage","Ungültige Serverantwort. Bitte Kontostand prüfen.");return;
+ }
+ const resultEl=document.getElementById("diceResultNumber"),status=document.getElementById("diceResultStatus"),marker=document.getElementById("diceMarker");
  let ticks=0;
- const spin=setInterval(()=>{
-  const preview=Math.random()*100;
-  resultEl.textContent=preview.toFixed(2).replace(".",",");
-  marker.style.left=preview+"%";
-  ticks++;
-  if(ticks>=12){
-   clearInterval(spin);
-   const result=Math.random()*100;
-   const hit=result<diceChance;
-   resultEl.textContent=result.toFixed(2).replace(".",",");
-   marker.style.left=result+"%";
-   status.textContent=hit?"TREFFER · IM GRÜNEN BEREICH":"KEIN TREFFER · IM ROTEN BEREICH";
-   status.className="dice-result-status "+(hit?"hit":"miss");
-   button.disabled=false;button.textContent="NOCHMAL WÜRFELN";diceBusy=false;
-  }
- },65);
+ await new Promise(resolve=>{
+  const spin=setInterval(()=>{
+   const preview=Math.random()*100;resultEl.textContent=preview.toFixed(2).replace(".",",");marker.style.left=preview+"%";
+   ticks++;if(ticks>=14){clearInterval(spin);resolve();}
+  },65);
+ });
+ const hit=Boolean(data.won);resultEl.textContent=Number(data.roll).toFixed(4).replace(".",",");marker.style.left=Math.min(100,Number(data.roll))+"%";
+ status.textContent=hit?(Number(data.net_result)>0?"TREFFER · GRÜNER BEREICH":"TREFFER · AUSZAHLUNG UNTER EINSATZ"):"KEIN TREFFER · ROTER BEREICH";
+ status.className="dice-result-status "+(hit?"hit":"miss");
+ if(currentProfile)currentProfile.balance=data.balance;
+ const balanceEl=document.getElementById("balanceValue");if(balanceEl)balanceEl.textContent=diceMoney(data.balance);
+ diceBusy=false;button.disabled=false;button.textContent="NOCHMAL WÜRFELN";
+ message("diceMessage","Runde abgeschlossen. Virtuelles Konto aktualisiert.");
+ diceShowOutcome(data);
+ if(currentProfile?.role==="admin")await loadTransactions();
 }
 
 // ======================================
