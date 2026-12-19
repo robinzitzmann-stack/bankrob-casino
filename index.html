@@ -1130,16 +1130,51 @@ async function bjLoadRound(showError=true,render=true){
 async function bjRecoverRound(){
  const key=bjRoundStorageKey();
  const saved=key?sessionStorage.getItem(key):null;
- if(!saved)return false;
- bjRoundId=saved;
- bjInsurancePending=sessionStorage.getItem(key+"_insurance")==="1";
- const data=await bjLoadRound(false);
- if(!data){bjRoundId=null;bjSaveRoundId();return false}
- if(data.status==="finished"){
-  bjRoundId=null;bjRound=null;bjSaveRoundId();
-  await bjRefreshBalance();bjRender();return false;
+
+ // Erst die lokal gespeicherte Runden-ID versuchen.
+ if(saved){
+  bjRoundId=saved;
+  bjInsurancePending=sessionStorage.getItem(key+"_insurance")==="1";
+  const savedRound=await bjLoadRound(false,false);
+  if(savedRound && savedRound.status!=="finished"){
+   bjRender();
+   return true;
+  }
+  bjRoundId=null;
+  bjRound=null;
+  bjSaveRoundId();
  }
- return true;
+
+ // Fallback: aktive Runde direkt über die angemeldete Supabase-Identität suchen.
+ // Die RPC gibt nur die ID der eigenen aktiven Runde zurück.
+ try{
+  const {data,error}=await supabaseClient.rpc("blackjack_get_active_round_id");
+  if(error)throw error;
+  if(!data)return false;
+  bjRoundId=String(data);
+  bjInsurancePending=false;
+  bjSaveRoundId();
+  const activeRound=await bjLoadRound(false,false);
+  if(!activeRound){
+   bjRoundId=null;
+   bjRound=null;
+   bjSaveRoundId();
+   return false;
+  }
+  if(activeRound.status==="finished"){
+   bjRoundId=null;
+   bjRound=null;
+   bjSaveRoundId();
+   await bjRefreshBalance();
+   return false;
+  }
+  bjRender();
+  return true;
+ }catch(err){
+  console.error("Aktive Blackjack-Runde konnte nicht automatisch gefunden werden:",err);
+  bjLastLoadError=err.message||String(err);
+  return false;
+ }
 }
 async function bjStartRound(){
  if(bjBusy)return;
