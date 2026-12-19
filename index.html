@@ -643,7 +643,7 @@ function openGame(name){
   setPage("Dice","Virtuelle Spielchips · Einsatz 10–2.000 · theoretischer RTP 95 %");
   renderDice();
  }else if(name==="plinko"){
-  setPage("Plinko","16 Reihen · 17 Fächer · virtuelle Spielchips · theoretischer RTP 95 %");
+  setPage("Plinko","16 Reihen · 17 Fächer · virtuelle Spielchips");
   renderPlinko();
  }else if(name==="statistics"){
   setPage("Spielstatistik","Deine letzten Roulette-Ergebnisse");
@@ -1031,7 +1031,7 @@ function renderPlinko(){
  const area=document.getElementById("gameView");
  area.innerHTML=`
  <div class="plinko-shell">
-  <div class="plinko-top"><div><div class="plinko-brand">✧ BANKROB PLINKO</div><div class="plinko-tag">VIRTUELLE CHIPS · KEIN GELDWERT</div></div><div class="plinko-tag">THEORETISCHER RTP: 95 %</div></div>
+  <div class="plinko-top"><div><div class="plinko-brand">✧ BANKROB PLINKO</div><div class="plinko-tag">VIRTUELLE CHIPS · KEIN GELDWERT</div></div></div>
   <div class="plinko-layout">
    <div class="plinko-controls">
     <h3>RUNDE EINSTELLEN</h3>
@@ -1039,10 +1039,9 @@ function renderPlinko(){
     <input id="plinkoBet" type="number" min="10" max="2000" step="1" value="100">
     <div class="plinko-stat"><span>ANZAHL REIHEN</span><strong>16</strong></div>
     <div class="plinko-stat"><span>MÖGLICHE ZIELFÄCHER</span><strong>17</strong></div>
-    <div class="plinko-stat"><span>THEORETISCHER RTP</span><strong>95,00 %</strong></div>
     <button class="plinko-button" id="plinkoDropButton">KUGEL STARTEN</button>
     <div id="plinkoMessage" class="message"></div>
-    <p class="plinko-note">Die Kugel wird an jeder Reihe zufällig nach links oder rechts gelenkt. Die mittleren Fächer werden statistisch häufiger erreicht als die äußeren. Die Multiplikatoren sind so normiert, dass der theoretische Erwartungswert vor Rundung 95 % beträgt.</p>
+    <p class="plinko-note">Die Kugel wird an jeder Reihe zufällig nach links oder rechts gelenkt. Die mittleren Fächer werden statistisch häufiger erreicht als die äußeren.</p>
    </div>
    <div class="plinko-stage">
     <h3>KUGELPFAD</h3>
@@ -1050,7 +1049,7 @@ function renderPlinko(){
     <div class="plinko-result"><span class="plinko-tag">LETZTES ERGEBNIS</span><strong id="plinkoResult">–</strong><span id="plinkoResultDetails" class="plinko-tag">Bereit für eine Runde</span></div>
    </div>
   </div>
-  <p class="plinko-note">Ausschließlich nicht auszahlbare virtuelle Spielchips. Der Server prüft Einsatz, Kontostand und Zufallspfad. Durch die Auszahlung in ganzen Chips kann der tatsächliche Rücklauf geringfügig unter dem theoretischen Zielwert liegen.</p>
+  <p class="plinko-note">Ausschließlich nicht auszahlbare virtuelle Spielchips. Der Server prüft Einsatz, Kontostand und Zufallspfad.</p>
  </div>`;
  plinkoSvgBase();
  document.getElementById("plinkoDropButton").addEventListener("click",plinkoDrop);
