@@ -293,7 +293,10 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
  border:3px solid #e2c984;color:#e2c984;justify-content:center;align-items:center;
  font-size:30px;
 }
-@keyframes bjDeal{from{opacity:0;transform:translateY(-12px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes bjDeal{0%{opacity:0;transform:translate3d(95px,-170px,0) rotate(24deg) scale(.58);filter:brightness(1.8)}65%{opacity:1;transform:translate3d(-5px,8px,0) rotate(-5deg) scale(1.04);filter:brightness(1.25)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1);filter:brightness(1)}}
+.bj-card{animation:bjDeal .62s cubic-bezier(.18,.78,.2,1) both;will-change:transform,opacity}
+.bj-card.deal-land{animation-name:bjDeal;animation-duration:.62s}
+@media(prefers-reduced-motion:reduce){.bj-card{animation:none!important}}
 .bj-hand-info{font:12px Arial;color:#f0e5c7;margin-top:8px}
 .bj-table-label{
  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
@@ -1073,12 +1076,13 @@ function bjValue(cards){
  while(total>21&&aces>0){total-=10;aces--}
  return total;
 }
-function bjCardHTML(card,hidden=false){
- if(hidden||card?.hidden)return `<div class="bj-card hidden-card">♠</div>`;
+function bjCardHTML(card,hidden=false,delay=0){
+ const dealStyle=`style="animation-delay:${Math.max(0,Number(delay)||0)}ms"`;
+ if(hidden||card?.hidden)return `<div class="bj-card hidden-card" ${dealStyle}>♠</div>`;
  if(!card)return "";
  const suit=BJ_SUITS.find(s=>s.name===card.suit);
  const color=suit?.color==="red"?"red-card":"black-card";
- return `<div class="bj-card ${color}"><span>${card.rank||"?"}</span><span class="suit">${suit?.symbol||card.symbol||"?"}</span><span class="corner-bottom">${card.rank||"?"}</span></div>`;
+ return `<div class="bj-card ${color}" ${dealStyle}><span>${card.rank||"?"}</span><span class="suit">${suit?.symbol||card.symbol||"?"}</span><span class="corner-bottom">${card.rank||"?"}</span></div>`;
 }
 function bjStatusLabel(status){return status==="playing"?"Spielt":status==="bust"?"Überkauft":"Beendet"}
 function bjMessage(text){const el=document.getElementById("bjMessage");if(el)el.textContent=text||""}
@@ -1142,8 +1146,22 @@ async function bjStartRound(){
   bjRoundId=data.round_id;bjMainBet=main;bjSideBet=side;bjRoundNumber++;bjInsurancePending=data.next_phase==="insurance";
   bjSaveRoundId();
   await bjRefreshBalance(data.balance);
-  let state=await bjLoadRound();
-  if(!state)throw new Error("Die neue Runde konnte nicht geladen werden.");
+  // Karten sofort aus der Startantwort anzeigen; der separate Ladevorgang
+  // darf die erste sichtbare Austeilung nicht verhindern.
+  const initialStatus=data.next_phase==="player"||data.next_phase==="insurance"?"playing":"stood";
+  bjRound={
+   success:true,round_id:data.round_id,status:"active",
+   player_hands:[{cards:data.player_cards||[],bet:main,status:initialStatus,doubled:false,from_split:false}],
+   active_hand:initialStatus==="playing"?0:-1,
+   dealer_cards:data.dealer_upcard?[data.dealer_upcard]:[],dealer_revealed:false,
+   main_bet_total:main,side_bet_total:side,result:null,balance:data.balance
+  };
+  bjRender();
+  let state=await bjLoadRound(false);
+  if(!state){
+   bjMessage("Karten wurden ausgeteilt, aber der Spielstand konnte nicht nachgeladen werden. Bitte Fehlermeldung prüfen.");
+   return;
+  }
   if(data.next_phase==="settlement"){
    if(data.insurance_required){
     await bjRpc("blackjack_insurance",{p_round_id:bjRoundId,p_amount:0});
@@ -1156,7 +1174,7 @@ async function bjStartRound(){
   }else{
    bjMessage("Runde gestartet. Du bist am Zug.");
   }
- }catch(err){bjMessage("Fehler beim Start: "+err.message);await bjRefreshBalance()}
+ }catch(err){bjMessage("FEHLER BEIM AUSTEILEN: "+err.message);console.error("Blackjack-Startfehler:",err);await bjRefreshBalance()}
  finally{bjBusy=false;bjRender()}
 }
 async function bjAction(action){
@@ -1240,7 +1258,7 @@ function bjRender(){
  const playerHTML=hands.map((h,i)=>{
   const cards=h.cards||[];
   const result=round?.result?.hands?.find(x=>Number(x.hand)===i);
-  return `<div class="bj-area"><div class="bj-area-title">SPIELERHAND ${i+1}${h.doubled?" · DOUBLE":""}</div><div class="bj-cards">${cards.map(c=>bjCardHTML(c)).join("")}</div><div class="bj-hand-info">${bjValue(cards)} Punkte · ${bjStatusLabel(h.status)}</div>${result?`<div class="bj-hand-info"><strong>${result.result}</strong></div>`:""}</div>`;
+  return `<div class="bj-area"><div class="bj-area-title">SPIELERHAND ${i+1}${h.doubled?" · DOUBLE":""}</div><div class="bj-cards">${cards.map((c,ci)=>bjCardHTML(c,false,360+ci*190)).join("")}</div><div class="bj-hand-info">${bjValue(cards)} Punkte · ${bjStatusLabel(h.status)}</div>${result?`<div class="bj-hand-info"><strong>${result.result}</strong></div>`:""}</div>`;
  }).join("");
  const canAct=active&&hand&&hand.status==="playing"&&!bjBusy;
  const canDouble=canAct&&(hand.cards||[]).length===2;
@@ -1256,7 +1274,7 @@ function bjRender(){
   <div class="bj-table">
    <div class="bj-payout-mini"><strong>✦ LUCKY SEVEN ✦</strong>Eine Spieler-7&nbsp; · 4:1<br>Zwei 7er&nbsp; · 20:1<br>Gleichfarbig&nbsp; · 50:1<br>Drei 7er&nbsp; · 100:1</div>
    <div class="bj-dealer-banner"><b>BLACKJACK · BANKROB</b><span>${active?"Die Runde läuft.":"Setze deine virtuellen Chips."}</span></div>
-   <div class="bj-area"><div class="bj-area-title">DEALER</div><div class="bj-cards">${dealerShown.map(c=>bjCardHTML(c,!!c.hidden)).join("")}</div><div class="bj-hand-info">${dealerRevealed?"Punktestand: "+dealerScore:dealer.length?"Offene Karte: "+(dealer[0]?.rank||"–"):"Wartet auf den Start"}</div></div>
+   <div class="bj-area"><div class="bj-area-title">DEALER</div><div class="bj-cards">${dealerShown.map((c,ci)=>bjCardHTML(c,!!c.hidden,ci*190)).join("")}</div><div class="bj-hand-info">${dealerRevealed?"Punktestand: "+dealerScore:dealer.length?"Offene Karte: "+(dealer[0]?.rank||"–"):"Wartet auf den Start"}</div></div>
    <div style="height:12px"></div>
    ${playerHTML||`<div class="bj-area"><div class="bj-area-title">DEIN PLATZ</div><p class="bj-hand-info">${active?"Deine Karten erscheinen hier.":"Wähle unten Chips und platziere deinen Einsatz."}</p></div>`}
    ${!active?`<div class="bj-bet-stage"><div class="bj-bet-spacer"></div><button class="bj-bet-target ${bjBetTarget==="main"?"selected":""}" onclick="bjPlaceBet('main')"><small>BLACKJACK</small><strong>${bjMoney(bjPendingMain)}</strong><small>HAUPTEINSATZ</small></button><button class="bj-bet-target side ${bjBetTarget==="side"?"selected":""}" onclick="bjPlaceBet('side')"><small>LUCKY 7</small><strong>${bjMoney(bjPendingSide)}</strong><small>SIDE BET</small></button><div class="bj-bet-spacer"></div></div><div class="bj-bet-hint">Ausgewählter Chip: ${bjMoney(bjSelectedChip)} · Klicke auf einen Einsatzkreis.</div><div class="bj-chip-tray">${chips.map(n=>`<button class="bj-chip c${n} ${bjSelectedChip===n?"active":""}" onclick="bjSelectChip(${n})">${n>=1000?(n/1000)+"K":n}</button>`).join("")}</div><div class="bj-deal-row"><button class="bj-clear" onclick="bjClearBets()">EINSÄTZE LÖSCHEN</button><button class="bj-deal" onclick="bjStartRound()" ${canDeal?"":"disabled"}>GEBEN</button></div><div class="bj-bet-hint">Hauptfeld: 50–2.000, gerade Credits · Side Bet: 0 oder 10–100 Credits.</div>`:""}
