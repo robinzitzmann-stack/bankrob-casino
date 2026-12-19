@@ -357,6 +357,60 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
  .bj-panel-grid{grid-template-columns:1fr}
  .bj-action{min-width:90px;padding:11px 12px}
 }
+
+/* BLACKJACK TABLE - NEON PURPLE CHIP LAYOUT */
+.bj-shell{background:linear-gradient(145deg,#10051d,#1b082b 48%,#10051d);border:1px solid #a62bd5;border-radius:20px;padding:14px;box-shadow:0 0 28px #b000ff22,inset 0 0 35px #6c00a522}
+.bj-top{padding:5px 8px 12px;border-bottom:1px solid #8e28b755}
+.bj-brand{color:#f1a4ff;text-shadow:0 0 12px #d000ff;letter-spacing:2px}
+.bj-caption{color:#d7b5e9}
+.bj-table{overflow:hidden;min-height:500px;border:3px solid #8c26b9;border-radius:42% / 12%;background:radial-gradient(ellipse at 50% 45%,#48206a 0%,#281044 48%,#130821 100%);box-shadow:inset 0 0 0 2px #e75bff33,inset 0 0 65px #07000f;padding:18px 14px 22px}
+.bj-table:before{content:"✦      ·       ✧        ·       ✦       ·       ✧";position:absolute;inset:10px 0 auto;text-align:center;color:#e9a6ff55;letter-spacing:13px;font-size:16px;pointer-events:none}
+.bj-table-label{top:52%;color:#e99cff;opacity:.10}
+.bj-area-title{color:#f1b6ff;text-shadow:0 0 8px #d000ff;letter-spacing:3px}
+.bj-hand-info{color:#f4e4ff}
+.bj-card{border:2px solid #f4eaff;box-shadow:0 5px 18px #09000f99}
+.bj-card.hidden-card{border-color:#e4a0ff;background:repeating-linear-gradient(45deg,#32114d,#32114d 6px,#602184 6px,#602184 12px)}
+.bj-controls{gap:10px;margin:12px 0}
+.bj-action{border:1px solid #f5b5ff;background:linear-gradient(#f6caff,#b83bdf);color:#260c32;border-radius:24px;box-shadow:0 0 12px #d000ff55}
+.bj-action.secondary{background:linear-gradient(#3a244d,#21122f);border-color:#c66bea;color:#fff}
+.bj-info-panel{background:#1b0d2b;border:1px solid #8e28b7;border-radius:12px}
+.bj-info-panel h3{color:#f0a5ff}
+.bj-info-panel p,.bj-info-panel li{color:#e3cce9}
+.bj-message{color:#ffc9ff}
+.bj-status{color:#d7b5e9}
+.bj-note{color:#bda4ca}
+.bj-bet-stage{display:grid;grid-template-columns:1fr minmax(150px,240px) minmax(94px,130px) 1fr;align-items:center;gap:12px;margin:18px auto 10px;max-width:760px}
+.bj-bet-spacer{min-height:1px}
+.bj-bet-target{border:3px solid #e13dff;border-radius:50%;aspect-ratio:1/1;max-width:180px;width:100%;margin:auto;background:radial-gradient(circle,#4b1b70 0%,#1a092b 72%);box-shadow:0 0 0 5px #9c24c455,0 0 24px #d000ff66,inset 0 0 18px #f4a5ff33;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;transition:transform .15s,box-shadow .15s;font-family:Arial}
+.bj-bet-target:active{transform:scale(.96)}
+.bj-bet-target.selected{box-shadow:0 0 0 7px #ed72ff66,0 0 32px #e000ff}
+.bj-bet-target small{font-size:10px;letter-spacing:1px;color:#e6b5f6}
+.bj-bet-target strong{font-size:22px;text-shadow:0 2px 6px #000}
+.bj-bet-target.side{max-width:112px;border-color:#ff66d9;box-shadow:0 0 0 4px #c52a9944,0 0 20px #f000b966}
+.bj-bet-target.side strong{font-size:17px}
+.bj-chip-tray{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:15px auto 10px;padding:12px 10px;background:linear-gradient(180deg,#10091b00,#08040dbb);border-radius:18px}
+.bj-chip{width:62px;height:62px;border-radius:50%;border:5px dashed #ffffffd9;outline:2px solid #ffffff88;box-shadow:0 5px 12px #0009,inset 0 0 0 4px #ffffff33;color:#fff;font:bold 15px Arial;text-shadow:0 1px 3px #000;cursor:pointer;transition:transform .15s,outline .15s}
+.bj-chip:active{transform:translateY(3px) scale(.96)}
+.bj-chip.active{outline:4px solid #fff;transform:translateY(-7px);box-shadow:0 0 18px #f7a5ff}
+.bj-chip.c10{background:radial-gradient(circle,#33c7ed,#0872ad)}.bj-chip.c50{background:radial-gradient(circle,#f16c70,#a91836)}.bj-chip.c100{background:radial-gradient(circle,#54d58c,#087b49)}.bj-chip.c500{background:radial-gradient(circle,#bd83fa,#6227a9)}.bj-chip.c1000{background:radial-gradient(circle,#343943,#090b10)}
+.bj-deal-row{display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap;margin:5px 0 14px}
+.bj-clear{border:1px solid #d45de8;background:#2b123b;color:#f5d9ff;border-radius:22px;padding:10px 18px;font-weight:bold;cursor:pointer}
+.bj-deal{border:1px solid #ffe08c;background:linear-gradient(#ffe97d,#e7a900);color:#281900;border-radius:24px;padding:13px 34px;font-weight:900;letter-spacing:1px;box-shadow:0 0 18px #ffcf4266;cursor:pointer}
+.bj-deal:disabled{opacity:.4;cursor:not-allowed}
+.bj-bet-hint{text-align:center;color:#e8c5f7;font:11px Arial;min-height:16px}
+.bj-payout-mini{position:absolute;right:12px;top:14px;width:142px;padding:9px 10px;border:1px solid #c92cff;border-radius:10px;background:#1a082dcc;color:#f3c4ff;font:10px/1.65 Arial;box-shadow:0 0 14px #b000ff44}
+.bj-payout-mini strong{display:block;text-align:center;color:#ff9aff;letter-spacing:1px;margin-bottom:3px}
+.bj-dealer-banner{max-width:430px;margin:6px auto 18px;border:2px solid #f2c94c;border-radius:20px;background:#08040e;padding:12px 18px;text-align:center;color:#fff;box-shadow:0 0 18px #e5a90033}
+.bj-dealer-banner b{display:block;color:#ffea57;font-size:19px;margin-bottom:4px}
+.bj-outcome-backdrop{position:fixed;inset:0;z-index:1000;background:#090011c9;display:flex;align-items:center;justify-content:center;padding:18px;animation:bjFade .25s ease}
+.bj-outcome-card{width:min(420px,100%);padding:28px 24px;text-align:center;border:2px solid #dc72ff;border-radius:22px;background:radial-gradient(circle at top,#482064,#170a25 72%);box-shadow:0 0 40px #d000ff66;animation:bjOutcomeIn .45s cubic-bezier(.2,.8,.2,1)}
+.bj-outcome-card.win{border-color:#79e6a1;box-shadow:0 0 38px #28d77a55}.bj-outcome-card.loss{border-color:#e78c9d}.bj-outcome-card.push{border-color:#e5ca78}
+.bj-outcome-icon{font-size:48px;margin-bottom:8px}.bj-outcome-title{font-size:27px;font-weight:900;letter-spacing:1px;color:#f5c5ff}.bj-outcome-card.win .bj-outcome-title{color:#91f0b0}.bj-outcome-card.loss .bj-outcome-title{color:#ffb1bd}
+.bj-outcome-net{font-size:30px;font-weight:900;margin:13px 0;color:#fff}.bj-outcome-sub{color:#e0cbe9;font:12px/1.6 Arial}
+.bj-outcome-close{margin-top:20px;border:0;border-radius:22px;padding:12px 28px;background:linear-gradient(#f3c4ff,#b83bdf);font-weight:bold;color:#250c31;cursor:pointer}
+@keyframes bjFade{from{opacity:0}to{opacity:1}}@keyframes bjOutcomeIn{from{opacity:0;transform:translateY(24px) scale(.86)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:650px){.bj-shell{padding:9px}.bj-table{min-height:450px;border-radius:22px;padding:15px 7px}.bj-payout-mini{position:static;width:auto;max-width:250px;margin:0 auto 10px}.bj-bet-stage{grid-template-columns:1fr 1.4fr 1fr;gap:7px}.bj-bet-spacer{display:none}.bj-bet-target{max-width:140px}.bj-bet-target.side{max-width:92px}.bj-chip{width:54px;height:54px;font-size:13px}.bj-dealer-banner{margin-top:8px}}
+
 </style>
 </head>
 
@@ -697,7 +751,8 @@ async function loadVouchers(){
   const tr=document.createElement("tr");
   const values=[v.code,money(v.amount),v.redeemed?"Eingelöst":"Verfügbar",v.redeemed_by_username||"–",dateText(v.redeemed_at)];
   values.forEach((value,i)=>{
-   const td=document.createElement("td");td.textContent=value;   if(i===2)td.className=v.redeemed?"status-used":"status-available";
+   const td=document.createElement("td");td.textContent=value;
+   if(i===2)td.className=v.redeemed?"status-used":"status-available";
    tr.appendChild(td);
   });
   body.appendChild(tr);
@@ -954,7 +1009,8 @@ async function spinRoulette(){
  message("rouletteMessage","Runde wird verarbeitet ...");
  const {data,error}=await supabaseClient.rpc("play_roulette",{p_bets:bets});
  if(error){rouletteBusy=false;renderBets();message("rouletteMessage","Fehler: "+error.message);return}
- if(!data||typeof data.result!=="number"){rouletteBusy=false;renderBets();message("rouletteMessage","Ungültige Serverantwort. Bitte Kontostand prüfen.");return} previousBets=previousSnapshot;message("rouletteMessage","Das Rad und die Kugel drehen sich ...");
+ if(!data||typeof data.result!=="number"){rouletteBusy=false;renderBets();message("rouletteMessage","Ungültige Serverantwort. Bitte Kontostand prüfen.");return}
+ previousBets=previousSnapshot;message("rouletteMessage","Das Rad und die Kugel drehen sich ...");
  await animateWheel(data.result);
  currentBets=[];renderBets();
  document.getElementById("balanceValue").textContent=money(data.balance);if(currentProfile)currentProfile.balance=data.balance;
@@ -990,6 +1046,11 @@ let bjRound = null;
 let bjBusy = false;
 let bjMainBet = 100;
 let bjSideBet = 0;
+let bjPendingMain = 100;
+let bjPendingSide = 0;
+let bjSelectedChip = 50;
+let bjBetTarget = "main";
+let bjOutcome = null;
 let bjInsurancePending = false;
 let bjRoundNumber = 0;
 let bjHistory = [];
@@ -1070,10 +1131,11 @@ async function bjRecoverRound(){
 }
 async function bjStartRound(){
  if(bjBusy)return;
- const main=Number(document.getElementById("bjMainBet")?.value??bjMainBet);
- const side=Number(document.getElementById("bjSideBet")?.value??bjSideBet);
+ const main=Number(bjPendingMain);
+ const side=Number(bjPendingSide);
  if(!Number.isInteger(main)||main<50||main>2000||main%2!==0){bjMessage("Haupteinsatz: 50 bis 2.000 Credits, nur gerade Beträge.");return}
  if(!Number.isInteger(side)||(side!==0&&(side<10||side>100))){bjMessage("Lucky Seven: 0 oder 10 bis 100 Credits.");return}
+ bjOutcome=null;
  bjBusy=true;bjRender();
  try{
   const data=await bjRpc("blackjack_start_round",{p_main_bet:main,p_side_bet:side});
@@ -1132,6 +1194,13 @@ async function bjFinishRound(){
   await bjRefreshBalance(data.balance);
   const state=await bjLoadRound();
   if(state?.status==="finished"){
+   const mainStake=Number(state.main_bet_total||0);
+   const sideStake=Number(state.side_bet_total||0);
+   const insuranceStake=Number(state.result?.insurance_bet||0);
+   const totalStake=mainStake+sideStake+insuranceStake;
+   const payout=Number(data.total_payout||0);
+   const net=payout-totalStake;
+   bjOutcome={type:net>0?"win":net<0?"loss":"push",net,payout,stake:totalStake};
    bjHistory.unshift({summary:(data.hands||[]).map(h=>h.result).join(" / "),dealer:data.dealer_score,payout:data.total_payout});
    bjHistory=bjHistory.slice(0,8);
    bjRoundId=null;bjSaveRoundId();
@@ -1141,10 +1210,23 @@ async function bjFinishRound(){
    if(currentProfile?.role==="admin")await loadTransactions();
   }
  }catch(err){bjMessage("Abrechnung fehlgeschlagen: "+err.message);await bjRefreshBalance();await bjLoadRound(false)}
-}function bjSetBet(which,value){
- const n=Number(value);
- if(which==="main")bjMainBet=n;else bjSideBet=n;
 }
+function bjSelectChip(amount){
+ bjSelectedChip=Number(amount)||10;
+ bjRender();
+}
+function bjPlaceBet(target){
+ if(bjBusy||bjRound?.status==="active")return;
+ bjBetTarget=target;
+ if(target==="main")bjPendingMain=Math.min(2000,bjPendingMain+bjSelectedChip);
+ else bjPendingSide=Math.min(100,bjPendingSide+bjSelectedChip);
+ bjRender();
+}
+function bjClearBets(){
+ if(bjBusy||bjRound?.status==="active")return;
+ bjPendingMain=0;bjPendingSide=0;bjRender();
+}
+function bjCloseOutcome(){bjOutcome=null;bjRender()}
 function bjRender(){
  const root=document.getElementById("bjRoot");if(!root)return;
  const round=bjRound;
@@ -1163,42 +1245,30 @@ function bjRender(){
  const canAct=active&&hand&&hand.status==="playing"&&!bjBusy;
  const canDouble=canAct&&(hand.cards||[]).length===2;
  const canSplit=canDouble&&hands.length<3&&!hand.from_split&&hand.cards[0]?.rank===hand.cards[1]?.rank;
- const mainBet=Number(document.getElementById("bjMainBet")?.value??bjMainBet);
- const sideBet=Number(document.getElementById("bjSideBet")?.value??bjSideBet);
  const dealerScore=dealerRevealed?bjValue(dealer):dealer.length?bjValue([dealer[0]]):0;
- const lucky=round?.result?.lucky_seven_multiplier;
  const insurancePending=active&&bjInsurancePending;
+ const canDeal=!active&&!bjBusy&&bjPendingMain>=50&&bjPendingMain<=2000&&bjPendingMain%2===0&&(bjPendingSide===0||(bjPendingSide>=10&&bjPendingSide<=100&&bjPendingSide%10===0));
+ const chips=[10,50,100,500,1000];
+ const outcome=bjOutcome?`<div class="bj-outcome-backdrop"><div class="bj-outcome-card ${bjOutcome.type}"><div class="bj-outcome-icon">${bjOutcome.type==="win"?"✦":bjOutcome.type==="loss"?"◈":"◆"}</div><div class="bj-outcome-title">${bjOutcome.type==="win"?"RUNDE GEWONNEN":bjOutcome.type==="loss"?"RUNDE VERLOREN":"UNENTSCHIEDEN"}</div><div class="bj-outcome-net">${bjOutcome.net>0?"+":""}${bjMoney(bjOutcome.net)}</div><div class="bj-outcome-sub">Auszahlung: ${bjMoney(bjOutcome.payout)}<br>Virtueller Einsatz: ${bjMoney(bjOutcome.stake)}<br>Dein Kontostand wurde aktualisiert.</div><button class="bj-outcome-close" onclick="bjCloseOutcome()">WEITER</button></div></div>`:"";
  root.innerHTML=`
  <div class="bj-shell">
-  <div class="bj-top"><div><div class="bj-brand">BANKROB BLACKJACK</div><div class="bj-caption">SERVERGESTEUERT · VIRTUELLES KONTO · VIER-DECK-SHOE</div></div><div class="bj-caption">${round?.status==="active"?"RUNDE AKTIV":round?.status==="finished"?"RUNDE BEENDET":"BEREIT"}</div></div>
-  ${!active?`<div class="bj-info-panel" style="margin-bottom:14px"><h3>NEUE RUNDE</h3><div class="bj-panel-grid"><div><label>Haupteinsatz (50–2.000, gerade)</label><input id="bjMainBet" type="number" min="50" max="2000" step="2" value="${bjMainBet}" ${bjBusy?"disabled":""}></div><div><label>Lucky Seven (0 oder 10–100)</label><input id="bjSideBet" type="number" min="0" max="100" step="10" value="${bjSideBet}" ${bjBusy?"disabled":""}></div></div><p class="bj-note">Einsätze und Auszahlungen verändern ausschließlich dein virtuelles, nicht auszahlbares BANKROB-Guthaben.</p></div>`:""}
+  <div class="bj-top"><div><div class="bj-brand">✦ BANKROB BLACKJACK ✦</div><div class="bj-caption">VIRTUELLES SCHULPROJEKT · 192 KARTEN · NICHT AUSZAHLBAR</div></div><div class="bj-caption">${active?"RUNDE AKTIV":round?.status==="finished"?"RUNDE BEENDET":"TISCH BEREIT"}</div></div>
   <div class="bj-table">
-   <div class="bj-table-label">BANKROB · BLACKJACK</div>
+   <div class="bj-payout-mini"><strong>✦ LUCKY SEVEN ✦</strong>Eine Spieler-7&nbsp; · 4:1<br>Zwei 7er&nbsp; · 20:1<br>Gleichfarbig&nbsp; · 50:1<br>Drei 7er&nbsp; · 100:1</div>
+   <div class="bj-dealer-banner"><b>BLACKJACK · BANKROB</b><span>${active?"Die Runde läuft.":"Setze deine virtuellen Chips."}</span></div>
    <div class="bj-area"><div class="bj-area-title">DEALER</div><div class="bj-cards">${dealerShown.map(c=>bjCardHTML(c,!!c.hidden)).join("")}</div><div class="bj-hand-info">${dealerRevealed?"Punktestand: "+dealerScore:dealer.length?"Offene Karte: "+(dealer[0]?.rank||"–"):"Wartet auf den Start"}</div></div>
-   <div style="height:18px"></div>
-   ${playerHTML||`<div class="bj-area"><div class="bj-area-title">DEINE KARTEN</div><p class="bj-hand-info">Stelle deinen virtuellen Einsatz ein und starte eine Runde.</p></div>`}
+   <div style="height:12px"></div>
+   ${playerHTML||`<div class="bj-area"><div class="bj-area-title">DEIN PLATZ</div><p class="bj-hand-info">${active?"Deine Karten erscheinen hier.":"Wähle unten Chips und platziere deinen Einsatz."}</p></div>`}
+   ${!active?`<div class="bj-bet-stage"><div class="bj-bet-spacer"></div><button class="bj-bet-target ${bjBetTarget==="main"?"selected":""}" onclick="bjPlaceBet('main')"><small>BLACKJACK</small><strong>${bjMoney(bjPendingMain)}</strong><small>HAUPTEINSATZ</small></button><button class="bj-bet-target side ${bjBetTarget==="side"?"selected":""}" onclick="bjPlaceBet('side')"><small>LUCKY 7</small><strong>${bjMoney(bjPendingSide)}</strong><small>SIDE BET</small></button><div class="bj-bet-spacer"></div></div><div class="bj-bet-hint">Ausgewählter Chip: ${bjMoney(bjSelectedChip)} · Klicke auf einen Einsatzkreis.</div><div class="bj-chip-tray">${chips.map(n=>`<button class="bj-chip c${n} ${bjSelectedChip===n?"active":""}" onclick="bjSelectChip(${n})">${n>=1000?(n/1000)+"K":n}</button>`).join("")}</div><div class="bj-deal-row"><button class="bj-clear" onclick="bjClearBets()">EINSÄTZE LÖSCHEN</button><button class="bj-deal" onclick="bjStartRound()" ${canDeal?"":"disabled"}>GEBEN</button></div><div class="bj-bet-hint">Hauptfeld: 50–2.000, gerade Credits · Side Bet: 0 oder 10–100 Credits.</div>`:""}
   </div>
   <div class="bj-message" id="bjMessage">${bjBusy?"Verarbeitung …":round?.status==="finished"?"Runde abgeschlossen.":active?"Dein Zug.":"Bereit für eine neue Runde."}</div>
-  <div class="bj-status">${active?(insurancePending?"Versicherungsentscheidung erforderlich":activeIndex>=0?`Hand ${activeIndex+1} von ${hands.length}`:"Dealer-Phase"):round?.status==="finished"?"Runde abgeschlossen":"Neue Runde starten"}</div>
+  <div class="bj-status">${active?(insurancePending?"Versicherungsentscheidung erforderlich":activeIndex>=0?`Hand ${activeIndex+1} von ${hands.length}`:"Dealer-Phase"):round?.status==="finished"?"Runde abgeschlossen":"Setze deine virtuellen Chips"}</div>
   ${insurancePending?`<div class="bj-info-panel"><h3>VERSICHERUNG</h3><p>Du kannst bis zur Hälfte des Haupteinsatzes versichern.</p><label>Versicherungsbetrag</label><input id="bjInsuranceAmount" type="number" min="0" max="${Math.floor(Number(round.main_bet_total||0)/2)}" step="1" value="0"><div class="bj-controls"><button class="bj-action" onclick="bjInsurance(0)" ${bjBusy?"disabled":""}>ABLEHNEN</button><button class="bj-action" onclick="bjInsurance(document.getElementById('bjInsuranceAmount').value)" ${bjBusy?"disabled":""}>VERSICHERN</button></div></div>`:""}
-  <div class="bj-controls">
-   <button class="bj-action" onclick="bjStartRound()" ${active||bjBusy?"disabled":""}>NEUE RUNDE</button>
-   <button class="bj-action" onclick="bjAction('hit')" ${!canAct||insurancePending?"disabled":""}>HIT</button>
-   <button class="bj-action" onclick="bjAction('stay')" ${!canAct||insurancePending?"disabled":""}>STAND</button>
-   <button class="bj-action" onclick="bjAction('double')" ${!canDouble||insurancePending?"disabled":""}>DOUBLE</button>
-   <button class="bj-action secondary" onclick="bjAction('split')" ${!canSplit||insurancePending?"disabled":""}>SPLIT</button>
-  </div>
-  ${round?.status==="finished"?`<div class="bj-info-panel" style="margin-top:12px"><h3>RUNDENERGEBNIS</h3><p>Dealer: ${round.result?.dealer_score??dealerScore} Punkte</p>${(round.result?.hands||[]).map((r,i)=>`<p>Hand ${i+1}: ${r.score} Punkte – <strong>${r.result}</strong> · Auszahlung ${bjMoney(r.payout)}</p>`).join("")}<p style="margin-top:8px">Lucky Seven: ${round.result?.lucky_seven_multiplier||0}:1 · Auszahlung ${bjMoney(round.result?.lucky_seven_payout||0)}</p><p>Gesamtauszahlung: <strong>${bjMoney(round.result?.total_payout||0)}</strong></p></div>`:""}
-  <div class="bj-panel-grid">
-   <div class="bj-info-panel"><h3>GRUNDREGELN</h3><ul><li>Dealer zieht bei Soft 17 weiter.</li><li>Blackjack aus zwei Karten zahlt 3:2.</li><li>Double: genau eine weitere Karte.</li><li>Split bei gleichem Kartenrang, maximal drei Hände.</li><li>Geteilte Asse erhalten jeweils nur eine Zusatzkarte.</li></ul></div>
-   <div class="bj-info-panel"><h3>LUCKY SEVEN</h3><p>Gewertet werden Dealer-Aufkarte und beide Anfangskarten:</p><ul><li>Eine Spieler-Sieben: 4:1</li><li>Zwei Siebenen: 20:1</li><li>Zwei gleichfarbige Siebenen: 50:1</li><li>Drei Siebenen: 100:1</li><li>250:1 wird nur als nicht erreichbare Vergleichskategorie angezeigt.</li></ul></div>
-   <div class="bj-info-panel"><h3>LETZTE RUNDEN</h3><div class="bj-history">${bjHistory.length?bjHistory.map((h,i)=>`<span>Runde ${bjRoundNumber-i}: ${h.summary} · ${bjMoney(h.payout)}</span>`).join(""):`<span>Noch keine Runden in dieser Sitzung.</span>`}</div></div>
-   <div class="bj-info-panel"><h3>KONTO</h3><p>Alle Blackjack-Einsätze und Auszahlungen werden über dein Supabase-Profil verbucht. Derselbe virtuelle Kontostand gilt auch für Roulette.</p></div>
-  </div>
+  ${active?`<div class="bj-controls"><button class="bj-action" onclick="bjAction('hit')" ${!canAct||insurancePending?"disabled":""}>HIT</button><button class="bj-action" onclick="bjAction('stay')" ${!canAct||insurancePending?"disabled":""}>STAND</button><button class="bj-action" onclick="bjAction('double')" ${!canDouble||insurancePending?"disabled":""}>DOUBLE</button><button class="bj-action secondary" onclick="bjAction('split')" ${!canSplit||insurancePending?"disabled":""}>SPLIT</button></div>`:""}
+  ${round?.status==="finished"?`<div class="bj-info-panel" style="margin-top:12px"><h3>RUNDENERGEBNIS</h3><p>Dealer: ${round.result?.dealer_score??dealerScore} Punkte</p>${(round.result?.hands||[]).map((r,i)=>`<p>Hand ${i+1}: ${r.score} Punkte – <strong>${r.result}</strong> · Auszahlung ${bjMoney(r.payout)}</p>`).join("")}<p>Lucky Seven Auszahlung: ${bjMoney(round.result?.lucky_seven_payout||0)}</p><p>Gesamtauszahlung: <strong>${bjMoney(round.result?.total_payout||0)}</strong></p><button class="bj-action" onclick="bjOutcome=null;bjRound=null;bjRender()">NEUE RUNDE VORBEREITEN</button></div>`:""}
+  <div class="bj-panel-grid"><div class="bj-info-panel"><h3>GRUNDREGELN</h3><ul><li>Dealer zieht bei Soft 17 weiter.</li><li>Blackjack aus zwei Karten zahlt 3:2.</li><li>Double: genau eine weitere Karte.</li><li>Split bei gleichem Kartenrang, maximal drei Hände.</li><li>Geteilte Asse erhalten jeweils nur eine Zusatzkarte.</li></ul></div><div class="bj-info-panel"><h3>LUCKY SEVEN</h3><p>Die Side Bet ist optional und wird getrennt vom Haupteinsatz abgerechnet.</p><ul><li>Eine Spieler-Sieben: 4:1</li><li>Zwei Siebenen: 20:1</li><li>Zwei gleichfarbige Siebenen: 50:1</li><li>Drei Siebenen: 100:1</li></ul></div><div class="bj-info-panel"><h3>LETZTE RUNDEN</h3><div class="bj-history">${bjHistory.length?bjHistory.map((h,i)=>`<span>Runde ${bjRoundNumber-i}: ${h.summary} · ${bjMoney(h.payout)}</span>`).join(""):`<span>Noch keine Runden in dieser Sitzung.</span>`}</div></div><div class="bj-info-panel"><h3>KONTO</h3><p>Alle Einsätze und Auszahlungen sind ausschließlich virtuelle, nicht auszahlbare Credits.</p></div></div>
   <p class="bj-note">BANKROB CASINO · SCHULPROJEKT · AUSSCHLIESSLICH VIRTUELLES SPIELGELD · NICHT AUSZAHLBAR</p>
- </div>`;
- const mainInput=document.getElementById("bjMainBet");if(mainInput)mainInput.addEventListener("change",()=>bjSetBet("main",mainInput.value));
- const sideInput=document.getElementById("bjSideBet");if(sideInput)sideInput.addEventListener("change",()=>bjSetBet("side",sideInput.value));
+ </div>${outcome}`;
 }
 async function renderBlackjack(){
  const area=document.getElementById("gameView");
