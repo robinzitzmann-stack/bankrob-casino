@@ -294,7 +294,7 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
  font-size:30px;
 }
 @keyframes bjDeal{0%{opacity:0;transform:translate3d(95px,-170px,0) rotate(24deg) scale(.58);filter:brightness(1.8)}65%{opacity:1;transform:translate3d(-5px,8px,0) rotate(-5deg) scale(1.04);filter:brightness(1.25)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1);filter:brightness(1)}}
-.bj-card{animation:bjDeal .62s cubic-bezier(.18,.78,.2,1) both;will-change:transform,opacity}
+.bj-card{animation:none;will-change:auto}.bj-card.dealing{animation:bjDeal .62s cubic-bezier(.18,.78,.2,1) both;will-change:transform,opacity}
 .bj-card.deal-land{animation-name:bjDeal;animation-duration:.62s}
 @media(prefers-reduced-motion:reduce){.bj-card{animation:none!important}}
 .bj-hand-info{font:12px Arial;color:#f0e5c7;margin-top:8px}
@@ -401,7 +401,7 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 .bj-deal{border:1px solid #ffe08c;background:linear-gradient(#ffe97d,#e7a900);color:#281900;border-radius:24px;padding:13px 34px;font-weight:900;letter-spacing:1px;box-shadow:0 0 18px #ffcf4266;cursor:pointer}
 .bj-deal:disabled{opacity:.4;cursor:not-allowed}
 .bj-bet-hint{text-align:center;color:#e8c5f7;font:11px Arial;min-height:16px}
-.bj-payout-mini{position:absolute;right:12px;top:14px;width:142px;padding:9px 10px;border:1px solid #c92cff;border-radius:10px;background:#1a082dcc;color:#f3c4ff;font:10px/1.65 Arial;box-shadow:0 0 14px #b000ff44}
+.bj-payout-mini{position:relative;right:auto;top:auto;width:min(100%,390px);margin:2px auto 14px;padding:10px 14px;border:1px solid #c92cff;border-radius:12px;background:#1a082dcc;color:#f3c4ff;font:12px/1.7 Arial;box-shadow:0 0 14px #b000ff44;display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-items:center;text-align:left}.bj-payout-mini strong{grid-column:1/-1;font-size:13px;margin-bottom:5px}.bj-payout-mini span{white-space:normal}
 .bj-payout-mini strong{display:block;text-align:center;color:#ff9aff;letter-spacing:1px;margin-bottom:3px}
 .bj-dealer-banner{max-width:430px;margin:6px auto 18px;border:2px solid #f2c94c;border-radius:20px;background:#08040e;padding:12px 18px;text-align:center;color:#fff;box-shadow:0 0 18px #e5a90033}
 .bj-dealer-banner b{display:block;color:#ffea57;font-size:19px;margin-bottom:4px}
@@ -412,7 +412,7 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 .bj-outcome-net{font-size:30px;font-weight:900;margin:13px 0;color:#fff}.bj-outcome-sub{color:#e0cbe9;font:12px/1.6 Arial}
 .bj-outcome-close{margin-top:20px;border:0;border-radius:22px;padding:12px 28px;background:linear-gradient(#f3c4ff,#b83bdf);font-weight:bold;color:#250c31;cursor:pointer}
 @keyframes bjFade{from{opacity:0}to{opacity:1}}@keyframes bjOutcomeIn{from{opacity:0;transform:translateY(24px) scale(.86)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:650px){.bj-shell{padding:9px}.bj-table{min-height:450px;border-radius:22px;padding:15px 7px}.bj-payout-mini{position:static;width:auto;max-width:250px;margin:0 auto 10px}.bj-bet-stage{grid-template-columns:1fr 1.4fr 1fr;gap:7px}.bj-bet-spacer{display:none}.bj-bet-target{max-width:140px}.bj-bet-target.side{max-width:92px}.bj-chip{width:54px;height:54px;font-size:13px}.bj-dealer-banner{margin-top:8px}}
+@media(max-width:650px){.bj-shell{padding:9px}.bj-table{min-height:450px;border-radius:22px;padding:15px 7px}.bj-payout-mini{position:relative;width:100%;max-width:390px;margin:0 auto 12px;font-size:11px}.bj-bet-stage{grid-template-columns:1fr 1.4fr 1fr;gap:7px}.bj-bet-spacer{display:none}.bj-bet-target{max-width:140px}.bj-bet-target.side{max-width:92px}.bj-chip{width:54px;height:54px;font-size:13px}.bj-dealer-banner{margin-top:8px}}
 
 </style>
 </head>
@@ -1057,6 +1057,9 @@ let bjOutcome = null;
 let bjInsurancePending = false;
 let bjRoundNumber = 0;
 let bjHistory = [];
+let bjAnimateDeal = false;
+let bjDealTimer = null;
+let bjLastLoadError = "";
 
 const BJ_SUITS = [
  {name:"hearts",symbol:"♥",color:"red"},
@@ -1077,12 +1080,13 @@ function bjValue(cards){
  return total;
 }
 function bjCardHTML(card,hidden=false,delay=0){
- const dealStyle=`style="animation-delay:${Math.max(0,Number(delay)||0)}ms"`;
- if(hidden||card?.hidden)return `<div class="bj-card hidden-card" ${dealStyle}>♠</div>`;
+ const dealClass=bjAnimateDeal?" dealing":"";
+ const dealStyle=bjAnimateDeal?`style="animation-delay:${Math.max(0,Number(delay)||0)}ms"`:"";
+ if(hidden||card?.hidden)return `<div class="bj-card hidden-card${dealClass}" ${dealStyle}>♠</div>`;
  if(!card)return "";
  const suit=BJ_SUITS.find(s=>s.name===card.suit);
  const color=suit?.color==="red"?"red-card":"black-card";
- return `<div class="bj-card ${color}" ${dealStyle}><span>${card.rank||"?"}</span><span class="suit">${suit?.symbol||card.symbol||"?"}</span><span class="corner-bottom">${card.rank||"?"}</span></div>`;
+ return `<div class="bj-card ${color}${dealClass}" ${dealStyle}><span>${card.rank||"?"}</span><span class="suit">${suit?.symbol||card.symbol||"?"}</span><span class="corner-bottom">${card.rank||"?"}</span></div>`;
 }
 function bjStatusLabel(status){return status==="playing"?"Spielt":status==="bust"?"Überkauft":"Beendet"}
 function bjMessage(text){const el=document.getElementById("bjMessage");if(el)el.textContent=text||""}
@@ -1106,16 +1110,20 @@ async function bjRpc(name,args){
  if(data?.success===false)throw new Error(data.message||"Die Spielaktion ist fehlgeschlagen.");
  return data;
 }
-async function bjLoadRound(showError=true){
+async function bjLoadRound(showError=true,render=true){
  if(!bjRoundId)return null;
+ bjLastLoadError="";
  try{
   const data=await bjRpc("blackjack_get_round",{p_round_id:bjRoundId});
+  if(!data||!Array.isArray(data.player_hands)||!Array.isArray(data.dealer_cards))throw new Error("Unerwartetes Datenformat von blackjack_get_round.");
   bjRound=data;
   await bjRefreshBalance(data.balance);
-  bjRender();
+  if(render)bjRender();
   return data;
  }catch(err){
-  if(showError)bjMessage("Runde konnte nicht geladen werden: "+err.message);
+  bjLastLoadError=err.message||String(err);
+  console.error("Blackjack-Runde laden:",err);
+  if(showError)bjMessage("Runde konnte nicht geladen werden: "+bjLastLoadError);
   return null;
  }
 }
@@ -1143,24 +1151,33 @@ async function bjStartRound(){
  bjBusy=true;bjRender();
  try{
   const data=await bjRpc("blackjack_start_round",{p_main_bet:main,p_side_bet:side});
+  if(!data||!data.round_id||!Array.isArray(data.player_cards)||data.player_cards.length!==2||!data.dealer_upcard){
+   console.error("Unerwartete Antwort von blackjack_start_round:",data);
+   throw new Error("Der Server hat keine vollständigen Startkarten zurückgegeben. Bitte Supabase-RPC-Antwort prüfen.");
+  }
   bjRoundId=data.round_id;bjMainBet=main;bjSideBet=side;bjRoundNumber++;bjInsurancePending=data.next_phase==="insurance";
   bjSaveRoundId();
   await bjRefreshBalance(data.balance);
-  // Karten sofort aus der Startantwort anzeigen; der separate Ladevorgang
-  // darf die erste sichtbare Austeilung nicht verhindern.
   const initialStatus=data.next_phase==="player"||data.next_phase==="insurance"?"playing":"stood";
+  // Sofort ein sichtbares Startbild aufbauen. Die verdeckte Dealer-Karte
+  // wird bis zum vollständigen Laden als Kartenrückseite dargestellt.
   bjRound={
    success:true,round_id:data.round_id,status:"active",
-   player_hands:[{cards:data.player_cards||[],bet:main,status:initialStatus,doubled:false,from_split:false}],
+   player_hands:[{cards:data.player_cards,bet:main,status:initialStatus,doubled:false,from_split:false}],
    active_hand:initialStatus==="playing"?0:-1,
-   dealer_cards:data.dealer_upcard?[data.dealer_upcard]:[],dealer_revealed:false,
+   dealer_cards:[data.dealer_upcard,{hidden:true}],dealer_revealed:false,
    main_bet_total:main,side_bet_total:side,result:null,balance:data.balance
   };
-  bjRender();
-  let state=await bjLoadRound(false);
+  const state=await bjLoadRound(false,false);
   if(!state){
-   bjMessage("Karten wurden ausgeteilt, aber der Spielstand konnte nicht nachgeladen werden. Bitte Fehlermeldung prüfen.");
-   return;
+   bjAnimateDeal=true;bjRender();
+   if(bjDealTimer)clearTimeout(bjDealTimer);
+   bjDealTimer=setTimeout(()=>{bjAnimateDeal=false;bjRender()},1900);
+   bjMessage("Karten sind ausgeteilt. Spielstand-Ladefehler: "+bjLastLoadError);
+  }else{
+   bjAnimateDeal=true;bjRender();
+   if(bjDealTimer)clearTimeout(bjDealTimer);
+   bjDealTimer=setTimeout(()=>{bjAnimateDeal=false;bjRender()},1900);
   }
   if(data.next_phase==="settlement"){
    if(data.insurance_required){
