@@ -846,8 +846,7 @@ async function loadPlayers(){
  const {data,error}=await supabaseClient.rpc("admin_get_players");
  if(error){message("adminMessage","Fehler: "+error.message);return;}
  const body=document.getElementById("playersTable");
- if(!body)return;
- body.replaceChildren();
+ if(body)body.replaceChildren();
  const select=document.getElementById("playerSelect");
  const debitSelect=document.getElementById("debitPlayerSelect");
  if(select)select.innerHTML='<option value="">Spieler auswählen ...</option>';
@@ -857,7 +856,7 @@ async function loadPlayers(){
   [p.username,money(p.balance),p.id].forEach(value=>{
    const td=document.createElement("td");td.textContent=value;tr.appendChild(td);
   });
-  body.appendChild(tr);
+  if(body)body.appendChild(tr);
   [select,debitSelect].forEach(s=>{
    if(!s)return;
    const o=document.createElement("option");o.value=p.id;
