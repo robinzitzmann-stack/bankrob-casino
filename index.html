@@ -469,6 +469,40 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 @keyframes bjFade{from{opacity:0}to{opacity:1}}@keyframes bjOutcomeIn{from{opacity:0;transform:translateY(24px) scale(.86)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:650px){.bj-shell{padding:9px}.bj-table{min-height:450px;border-radius:22px;padding:15px 7px}.bj-payout-mini{position:relative;width:100%;max-width:390px;margin:0 auto 12px;font-size:11px}.bj-bet-stage{grid-template-columns:1fr 1.4fr 1fr;gap:7px}.bj-bet-spacer{display:none}.bj-bet-target{max-width:140px}.bj-bet-target.side{max-width:92px}.bj-chip{width:54px;height:54px;font-size:13px}.bj-dealer-banner{margin-top:8px}}
 
+/* SLOTS – DOUBLE DIAMOND */
+.sl-shell{background:linear-gradient(160deg,#0a0f1f,#150b2b 55%,#07131a);border:2px solid #2ee6c8;border-radius:16px;padding:16px;box-shadow:0 0 30px #2ee6c833,inset 0 0 40px #6b1fb533;max-width:760px;margin:0 auto}
+.sl-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.sl-paybtn{background:linear-gradient(#4b7dff,#2447b8);color:#fff;border:1px solid #9bb5ff;border-radius:6px;padding:8px 14px;font:bold 12px Arial;letter-spacing:1px}
+.sl-tag{font:10px Arial;color:#9fb8c4;letter-spacing:1px}
+.sl-title{text-align:center;font:bold 38px Georgia,serif;letter-spacing:3px;background:linear-gradient(#8ffff0,#18b89c);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 18px #2ee6c855;margin:6px 0 4px}
+.sl-rule{display:flex;justify-content:space-between;gap:12px;font:bold 11px Arial;letter-spacing:.5px;margin:4px 6px 12px}
+.sl-rule span:first-child{color:#8ffff0}.sl-rule span:last-child{color:#f09bff;text-align:right}
+.sl-frame{border:3px solid #2ee6c8;border-radius:8px;padding:14px;background:#02070c;box-shadow:inset 0 0 25px #000}
+.sl-reels{--c:92px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative}
+.sl-reel{height:calc(var(--c)*3);overflow:hidden;border-radius:10px;border:3px solid #1c4fd6;background:linear-gradient(90deg,#6fa8e8,#cfe6ff 50%,#6fa8e8);box-shadow:inset 0 0 20px #0a2a6b,0 0 12px #2a5cff66;position:relative}
+.sl-reel:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0a2a6b99,transparent 22%,transparent 78%,#0a2a6b99)}
+.sl-col{will-change:transform}
+.sl-cell{height:var(--c);display:flex;align-items:center;justify-content:center}
+.sl-payline{position:absolute;left:-6px;right:-6px;top:50%;height:0;border-top:3px solid #ffffffaa;pointer-events:none;z-index:5;box-shadow:0 0 8px #fff8}
+.sl-payline.hit{border-top-color:#ffe36a;box-shadow:0 0 16px #ffd23a}
+.sl-7{font:italic bold 74px Georgia,serif;color:#ff3b3b;text-shadow:0 3px 0 #8d0e0e,0 0 10px #ff6b6b;line-height:1}
+.sl-bar{display:block;text-align:center;font:900 26px Arial;line-height:1.05;padding:4px 14px;border:2px solid #0c1a22;border-radius:4px;background:#0d1b24;letter-spacing:1px}
+.sl-bar.g{color:#42e07c}.sl-bar.p{color:#c58bff;font-size:20px}.sl-bar.y{color:#ffd23a;font-size:16px}
+.sl-ch{font-size:56px;line-height:1;filter:drop-shadow(0 3px 3px #0008)}
+.sl-ds{width:80px;height:50px;border-radius:50%;background:radial-gradient(#5b2a8f,#2b0f4d);border:3px solid #35e6c8;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 10px #35e6c8aa}
+.sl-ds i{font-style:normal;font-size:22px;line-height:1}.sl-ds b{font:bold 9px Arial;color:#9ffff0;letter-spacing:1px}
+.sl-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+.sl-betbox{display:flex;align-items:center;gap:10px;background:#1b1233;border:2px solid #7d4bd6;border-radius:40px;padding:6px 10px}
+.sl-betbox button{width:42px;height:42px;border-radius:50%;border:0;background:linear-gradient(#cfd3dc,#7d8594);font:bold 26px Arial;color:#222}
+.sl-betbox div{text-align:center;min-width:90px}.sl-betbox small{display:block;font:bold 11px Arial;color:#cdbfe8}.sl-betbox strong{font:bold 22px Arial;color:#fff}
+.sl-spin{flex:1;min-width:170px;padding:16px;border:2px solid #b6ffb0;border-radius:40px;background:linear-gradient(#58e03d,#1c9a1c);color:#fff;font:900 30px Arial;letter-spacing:2px;text-shadow:0 2px 3px #0a4a0a;box-shadow:0 0 18px #3be03d66}
+.sl-spin:disabled{opacity:.55;cursor:wait}
+.sl-result{margin-top:14px;text-align:center;background:#0b1522;border:1px solid #2a4a63;border-radius:10px;padding:12px;font:14px Arial;color:#cfe3f0;min-height:52px}
+.sl-result strong{display:block;font:bold 26px Arial;margin-bottom:2px}
+.sl-result .win{color:#ffe36a}.sl-result .lose{color:#ff9aa6}
+.sl-pay{margin-top:12px;background:#10192b;border:1px solid #3a58b0;border-radius:10px;padding:14px;font:13px Arial;color:#d5e1f5}
+.sl-pay table{min-width:0;width:100%}.sl-pay td{padding:7px 8px;border-bottom:1px solid #26385e}.sl-pay td:last-child{text-align:right;color:#ffe36a;font-weight:bold}
+@media(max-width:650px){.sl-reels{--c:68px}.sl-title{font-size:26px}.sl-7{font-size:54px}.sl-bar{font-size:19px;padding:3px 9px}.sl-bar.p{font-size:15px}.sl-bar.y{font-size:12px}.sl-ch{font-size:42px}.sl-ds{width:62px;height:40px}.sl-ds i{font-size:17px}.sl-rule{font-size:9px}.sl-spin{font-size:24px}}
 </style>
 </head>
 
@@ -561,6 +595,10 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
      <div class="app-symbol">✧</div><h3>Plinko</h3>
      <p>Kugelpfad · 16 Reihen · Wahrscheinlichkeitsverteilung</p>
     </button>
+    <button class="app-card" onclick="openGame('slots')">
+     <div class="app-symbol">💎</div><h3>Slots</h3>
+     <p>Double Diamond · 3 Walzen · RTP 95 %</p>
+    </button>
     <button class="app-card" onclick="openGame('statistics')">
      <div class="app-symbol">▥</div><h3>Statistik</h3>
      <p>Deine bisherigen Roulette-Ergebnisse</p>
@@ -645,7 +683,10 @@ function openGame(name){
  }else if(name==="plinko"){
   setPage("Plinko","16 Reihen · 17 Fächer · virtuelle Spielchips");
   renderPlinko();
- }else if(name==="statistics"){
+  }else if(name==="slots"){
+  setPage("Slots – Double Diamond","3 Walzen · 1 Gewinnlinie · Einsatz 10 / 25 / 50 · RTP 95 %");
+  renderSlots();
+}else if(name==="statistics"){
   setPage("Spielstatistik","Deine letzten Roulette-Ergebnisse");
   renderStatistics();
  }
@@ -1664,6 +1705,107 @@ async function renderBlackjack(){
  bjRender();
  if(!bjRoundId)await bjRecoverRound();
  if(!bjRound)bjRender();
+}
+
+// ======================================
+// SLOTS - DOUBLE DIAMOND (virtuelle Chips)
+// Ergebnis und Kontobuchung kommen ausschließlich vom Supabase-Server (play_slots).
+// ======================================
+const SL_STRIPS=[["CH", "BL", "S7", "BL", "BL", "CH", "BL", "BL", "S7", "BL", "B2", "BL", "BL", "B2", "BL", "DS", "BL", "BL", "B2", "BL", "B3", "BL", "BL", "B1", "BL", "BL", "S7", "BL", "S7", "BL", "B3", "BL", "BL", "B1", "BL", "BL", "B3", "BL", "B1", "BL", "BL", "B1", "BL", "BL", "B1", "BL", "B1", "BL"], ["S7", "BL", "B2", "BL", "BL", "B1", "BL", "BL", "B1", "BL", "S7", "BL", "BL", "B2", "BL", "B2", "BL", "B1", "BL", "S7", "BL", "BL", "B1", "BL", "B1", "BL", "B3", "BL", "CH", "BL", "BL", "DS", "BL", "B3", "BL", "CH", "BL", "BL", "B2", "BL", "B1", "BL", "BL", "B3", "BL", "BL", "B1", "BL"], ["B1", "BL", "B2", "BL", "BL", "B2", "BL", "B1", "BL", "B2", "BL", "BL", "B1", "BL", "B2", "BL", "B2", "BL", "B3", "BL", "DS", "BL", "B1", "BL", "S7", "BL", "B1", "BL", "S7", "BL", "BL", "S7", "BL", "B1", "BL", "B1", "BL", "CH", "BL", "B3", "BL", "CH", "BL", "B3", "BL", "B3", "BL", "BL"]];
+const SL_BETS=[10,25,50];
+const SL_LEN=48, SL_REPS=5;
+let slBetIdx=0, slBusy=false, slCur=[0,0,0];
+function slMoney(v){return (Number(v)||0).toLocaleString("de-DE")+" Chips"}
+function slSym(k){
+ switch(k){
+  case "S7":return '<span class="sl-7">7</span>';
+  case "CH":return '<span class="sl-ch">🍒</span>';
+  case "B1":return '<span class="sl-bar g">BAR</span>';
+  case "B2":return '<span class="sl-bar p">BAR<br>BAR</span>';
+  case "B3":return '<span class="sl-bar y">BAR<br>BAR<br>BAR</span>';
+  case "DS":return '<div class="sl-ds"><i>💎</i><b>DOUBLE</b></div>';
+  default:return "";
+ }
+}
+function slColumnHTML(strip){
+ let h="";
+ for(let r=0;r<SL_REPS;r++)strip.forEach(k=>{h+='<div class="sl-cell">'+slSym(k)+'</div>'});
+ return h;
+}
+function slSetPos(i,center,animate,ms){
+ const col=document.getElementById("slCol"+i);if(!col)return;
+ col.style.transition=animate?"transform "+ms+"ms cubic-bezier(.12,.7,.18,1)":"none";
+ col.style.transform="translateY("+(-(center-1)/(SL_LEN*SL_REPS)*100)+"%)";
+}
+function slPaytableHTML(){
+ const bet=SL_BETS[slBetIdx];
+ const rows=[
+  ["3× 💎 Double Diamond",1000],["3× rote 7",80],["3× 🍒",80],["3× gelbe BAR (dreifach)",40],
+  ["3× lila BAR (doppelt)",25],["3× grüne BAR",10],["Beliebige 3 BAR gemischt",5],["Genau zwei 🍒",5],["Genau eine 🍒",2]
+ ];
+ return '<table><tbody>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'× = '+slMoney(r[1]*bet)+'</td></tr>').join("")+'</tbody></table>'+
+ '<p style="margin-top:10px;color:#9fb8c4">💎 ersetzt jedes andere Symbol auf der Gewinnlinie. Gewinne mit genau einem 💎 zahlen das 2-Fache, mit genau zwei 💎 das 4-Fache. Theoretischer RTP: 95 %.</p>';
+}
+function renderSlots(){
+ const area=document.getElementById("gameView");
+ area.innerHTML=`
+ <div class="sl-shell">
+  <div class="sl-top"><button class="sl-paybtn" id="slPayBtn">PAYTABLE</button><div class="sl-tag">VIRTUELLE CHIPS · KEIN GELDWERT</div></div>
+  <div class="sl-title">DOUBLE DIAMOND</div>
+  <div class="sl-rule"><span>GEWINNE MIT GENAU EINEM 💎 ZAHLEN 2×</span><span>GEWINNE MIT GENAU ZWEI 💎 ZAHLEN 4×</span></div>
+  <div class="sl-frame"><div class="sl-reels">
+   ${[0,1,2].map(i=>'<div class="sl-reel"><div class="sl-col" id="slCol'+i+'">'+slColumnHTML(SL_STRIPS[i])+'</div></div>').join("")}
+   <div class="sl-payline" id="slPayline"></div>
+  </div></div>
+  <div class="sl-bottom">
+   <div class="sl-betbox"><button id="slMinus" aria-label="Einsatz verringern">−</button><div><small>GESAMTEINSATZ</small><strong id="slBetValue">${SL_BETS[slBetIdx]}</strong></div><button id="slPlus" aria-label="Einsatz erhöhen">+</button></div>
+   <button class="sl-spin" id="slSpin">SPIN!</button>
+  </div>
+  <div class="sl-result" id="slResult">Wähle deinen Einsatz und drücke SPIN.</div>
+  <div class="sl-pay hidden" id="slPay"></div>
+  <div id="slMessage" class="message"></div>
+ </div>`;
+ for(let i=0;i<3;i++)slSetPos(i,144+slCur[i],false);
+ document.getElementById("slMinus").onclick=()=>slChangeBet(-1);
+ document.getElementById("slPlus").onclick=()=>slChangeBet(1);
+ document.getElementById("slSpin").onclick=slSpin;
+ document.getElementById("slPayBtn").onclick=()=>{const p=document.getElementById("slPay");p.innerHTML=slPaytableHTML();p.classList.toggle("hidden")};
+}
+function slChangeBet(d){
+ if(slBusy)return;
+ slBetIdx=Math.max(0,Math.min(SL_BETS.length-1,slBetIdx+d));
+ document.getElementById("slBetValue").textContent=SL_BETS[slBetIdx];
+ const p=document.getElementById("slPay");if(p&&!p.classList.contains("hidden"))p.innerHTML=slPaytableHTML();
+}
+async function slSpin(){
+ if(slBusy)return;
+ const bet=SL_BETS[slBetIdx];
+ slBusy=true;
+ const btn=document.getElementById("slSpin");btn.disabled=true;btn.textContent="…";
+ document.getElementById("slPayline").classList.remove("hit");
+ message("slMessage","");
+ const {data,error}=await supabaseClient.rpc("play_slots",{p_bet:bet});
+ const fail=text=>{slBusy=false;btn.disabled=false;btn.textContent="SPIN!";message("slMessage",text)};
+ if(error){fail("Fehler: "+error.message);return}
+ if(!data||!Array.isArray(data.stops)||data.stops.length!==3||typeof data.balance!=="number"){fail("Ungültige Serverantwort. Bitte Kontostand prüfen.");return}
+ const durations=[1500,2000,2500];
+ for(let i=0;i<3;i++){
+  slSetPos(i,144+slCur[i],false);
+  void document.getElementById("slCol"+i).offsetHeight;
+  slSetPos(i,48+data.stops[i],true,durations[i]);
+ }
+ await new Promise(r=>setTimeout(r,durations[2]+150));
+ for(let i=0;i<3;i++){slCur[i]=data.stops[i];slSetPos(i,144+slCur[i],false)}
+ if(currentProfile)currentProfile.balance=data.balance;
+ const balEl=document.getElementById("balanceValue");if(balEl)balEl.textContent=slMoney(data.balance);
+ const res=document.getElementById("slResult");
+ if(data.payout>0){
+  document.getElementById("slPayline").classList.add("hit");
+  res.innerHTML='<strong class="win">+'+slMoney(data.payout)+'</strong>'+data.multiplier+'× Einsatz · Netto '+(data.net_result>0?"+":"")+slMoney(data.net_result)+' · Kontostand '+slMoney(data.balance);
+ }else{
+  res.innerHTML='<strong class="lose">Kein Gewinn</strong>Einsatz '+slMoney(data.bet)+' verloren · Kontostand '+slMoney(data.balance);
+ }
+ slBusy=false;btn.disabled=false;btn.textContent="SPIN!";
 }
 
 // ======================================
