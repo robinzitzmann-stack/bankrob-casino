@@ -577,6 +577,35 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 .fl-result strong{display:block;font:bold 22px Arial;margin-bottom:2px}.fl-result .win{color:#6dffa8}.fl-result .lose{color:#ff9aa6}
 .fl-note{font:11px/1.6 Arial;color:#8fa6b6;margin-top:14px}
 @media(max-width:800px){.fl-layout{grid-template-columns:1fr}.fl-stage{order:-1}.fl-coin-wrap{width:150px;height:150px}.fl-step{min-width:64px}}
+/* WHEEL */
+.wl-shell{background:#1a2128;border:1px solid #2a343d;border-radius:14px;padding:14px;max-width:1000px;margin:0 auto;box-shadow:0 12px 35px #0007}
+.wl-layout{display:grid;grid-template-columns:290px 1fr;gap:0;background:#212a32;border-radius:12px;overflow:hidden}
+.wl-controls{background:#222b33;padding:16px;border-right:1px solid #2a343d}
+.wl-controls label{display:flex;justify-content:space-between;color:#8ea4b5;font:bold 12px Arial;margin:12px 0 6px}
+.wl-controls label:first-child{margin-top:0}
+.wl-bet{display:flex;background:#2f3b45;border-radius:8px;overflow:hidden}
+.wl-bet input{flex:1;min-width:0;padding:12px;margin:0;background:#171e24;color:#fff;border:1px solid #2f3b45;border-radius:8px 0 0 8px;font:15px Arial}
+.wl-bet button{background:#2f3b45;border:0;color:#fff;padding:0 14px;font:bold 13px Arial}
+.wl-bet button+button{border-left:1px solid #46555f}
+.wl-bet button:disabled,.wl-bet input:disabled{opacity:.5;cursor:not-allowed}
+.wl-controls select{width:100%;padding:12px;margin:0;background:#171e24;color:#fff;border:1px solid #2f3b45;border-radius:8px;font:15px Arial}
+.wl-controls select:disabled{opacity:.5}
+.wl-go{width:100%;margin-top:16px;padding:13px;border:0;border-radius:8px;background:#1475e1;color:#fff;font:bold 15px Arial}
+.wl-go:hover:not(:disabled){filter:brightness(1.12)}
+.wl-go:disabled{opacity:.55;cursor:wait}
+.wl-stage{padding:22px 16px 14px;background:#1a2128;display:flex;flex-direction:column;align-items:center;min-width:0}
+.wl-wheel{position:relative;width:min(100%,430px);aspect-ratio:1;margin:18px auto 14px}
+.wl-rotor{position:absolute;inset:0;transition:transform 5s cubic-bezier(.12,.6,.1,1);will-change:transform}
+.wl-rotor svg{width:100%;height:100%;display:block}
+.wl-pointer{position:absolute;top:-16px;left:50%;width:26px;height:36px;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 2px 3px #0008)}
+.wl-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:bold 38px Arial;color:#fff;pointer-events:none;z-index:2}
+.wl-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;width:100%;max-width:880px;margin-top:8px}
+.wl-chip{background:#2f3b45;border-radius:8px;padding:11px 6px 9px;text-align:center;color:#fff;font:bold 14px Arial;border-bottom:4px solid #34424d;transition:transform .15s,filter .15s}
+.wl-chip.hit{transform:translateY(-4px);filter:brightness(1.35);box-shadow:0 0 14px #ffffff55}
+.wl-result{margin-top:12px;text-align:center;min-height:24px;font:14px Arial;color:#cfe3f0}
+.wl-result strong{font-size:17px}.wl-result .win{color:#6dffa8}.wl-result .lose{color:#ff9aa6}
+.wl-note{font:11px/1.6 Arial;color:#8ea4b5;margin:12px 4px 0}
+@media(max-width:800px){.wl-layout{grid-template-columns:1fr}.wl-stage{order:-1}.wl-controls{border-right:0;border-top:1px solid #2a343d}.wl-center{font-size:28px}}
 </style>
 </head>
 
@@ -681,6 +710,10 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
      <div class="app-symbol">◉</div><h3>Flip</h3>
      <p>Münzwurf · Kopf oder Zahl · Serie ausbauen</p>
     </button>
+    <button class="app-card" onclick="openGame('wheel')">
+     <div class="app-symbol">◎</div><h3>Wheel</h3>
+     <p>Glücksrad · Risiko und Segmente wählen</p>
+    </button>
     <button class="app-card" onclick="openGame('statistics')">
      <div class="app-symbol">▥</div><h3>Statistik</h3>
      <p>Deine bisherigen Roulette-Ergebnisse</p>
@@ -774,6 +807,9 @@ function openGame(name){
  }else if(name==="flip"){
   setPage("Flip","Münzwurf · Kopf oder Zahl · jederzeit auszahlen · virtuelle Chips");
   renderFlip();
+ }else if(name==="wheel"){
+  setPage("Wheel","Glücksrad · 10–50 Segmente · Rücklauf 95 % · virtuelle Chips");
+  renderWheel();
 }else if(name==="statistics"){
   setPage("Spielstatistik","Deine letzten Roulette-Ergebnisse");
   renderStatistics();
@@ -2191,6 +2227,101 @@ async function flCashout(){
   flMsg='<strong class="win">+'+flMoney(data.payout)+'</strong>'+flX(data.multiplier)+' · Auszahlung erfolgt · Kontostand '+flMoney(data.balance);
  }catch(e){flErr(e)}
  flBusy=false;flRender();
+}
+
+// ======================================
+// WHEEL - Glücksrad (virtuelle Chips)
+// Das Ergebnis und die Kontobuchung kommen ausschließlich vom Supabase-Server (play_wheel).
+// Die Segment-Anordnung unten muss mit der SQL-Datei übereinstimmen (Rücklauf 95 %).
+// ======================================
+const WL_LAYOUTS={"low":{"10":[120,150,0,120,170,0,120,150,120,0],"20":[120,0,150,120,170,150,120,0,120,170,120,0,120,150,0,120,0,120,150,0],"30":[150,120,0,0,120,0,120,0,120,150,120,150,120,0,120,0,170,0,150,120,0,150,120,170,150,120,120,170,0,120],"40":[150,0,0,0,120,120,0,170,120,0,120,0,150,120,150,0,120,0,150,120,0,170,120,170,120,150,120,120,0,120,150,120,170,120,150,0,120,150,0,120],"50":[120,0,0,150,120,120,0,120,150,120,170,150,0,120,150,120,170,150,120,0,120,0,120,0,150,120,0,120,150,0,120,150,120,0,0,120,0,170,120,0,120,170,120,150,120,0,0,120,170,150]},"medium":{"10":[150,0,150,0,200,0,150,0,300,0],"20":[0,0,170,0,0,170,400,0,170,0,300,0,0,170,0,150,0,170,0,200],"30":[150,0,170,150,0,170,300,0,0,0,0,0,170,0,150,0,200,0,400,0,170,0,0,300,0,170,0,150,200,0],"40":[0,0,300,150,0,0,200,0,150,0,0,150,0,0,170,0,0,170,150,300,0,0,400,0,300,0,170,0,150,0,200,0,170,0,150,0,150,0,200,170],"50":[150,0,0,150,0,170,200,150,0,0,150,0,0,0,0,400,0,300,170,0,150,0,200,0,0,0,0,300,0,200,0,150,0,0,150,0,300,200,0,400,0,170,0,0,150,0,170,200,170,0]},"high":{"10":[0,0,0,0,0,950,0,0,0,0],"20":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1900,0,0],"30":[0,0,0,0,0,0,0,0,0,0,0,2850,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"40":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3800,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"50":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4750,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}};
+const WL_RISKS={low:"Niedrig",medium:"Mittel",high:"Hoch"};
+let wlBet=100, wlRisk="medium", wlSeg=30, wlBusy=false, wlRot=0, wlHit=null, wlMsg="", wlCenter="";
+function wlMoney(v){return (Number(v)||0).toLocaleString("de-DE")+" Chips"}
+function wlX(c){return (c/100).toFixed(2).replace(".",",")+"×"}
+function wlColor(c){
+ if(c===0)return "#34424d";if(c<140)return "#19c8ff";if(c<160)return "#31e01c";if(c<190)return "#c8ced6";
+ if(c<250)return "#ffe600";if(c<350)return "#a23cf5";if(c<600)return "#ff6a00";return "#ff3b6b";
+}
+function wlArc(r,a0,a1){
+ const p=a=>{const t=(a-90)*Math.PI/180;return [200+r*Math.cos(t),200+r*Math.sin(t)]};
+ const A=p(a0),B=p(a1);
+ return "M"+A[0].toFixed(2)+" "+A[1].toFixed(2)+" A"+r+" "+r+" 0 "+((a1-a0)>180?1:0)+" 1 "+B[0].toFixed(2)+" "+B[1].toFixed(2);
+}
+function wlWheelSvg(layout){
+ const n=layout.length,s=360/n,gap=Math.min(2.4,s*0.2);
+ let o='<svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="192" fill="#27313a"/><circle cx="200" cy="200" r="168" fill="none" stroke="#34424d" stroke-width="26"/><circle cx="200" cy="200" r="154" fill="#1a2128"/><circle cx="200" cy="200" r="104" fill="none" stroke="#2a343d" stroke-width="2"/>';
+ layout.forEach((c,i)=>{if(c>0)o+='<path d="'+wlArc(168,i*s+gap/2,(i+1)*s-gap/2)+'" stroke="'+wlColor(c)+'" stroke-width="22" fill="none"/>'});
+ return o+'</svg>';
+}
+function wlSetBalance(b){
+ if(typeof b!=="number")return;
+ if(currentProfile)currentProfile.balance=b;
+ const el=document.getElementById("balanceValue");if(el)el.textContent=wlMoney(b);
+}
+function renderWheel(){
+ wlRot=0;wlHit=null;wlMsg="";wlCenter="";
+ wlRenderAll();
+}
+function wlRenderAll(){
+ const area=document.getElementById("gameView");
+ const layout=WL_LAYOUTS[wlRisk][String(wlSeg)];
+ const tiers=[...new Set(layout)].sort((a,b)=>a-b);
+ const dis=wlBusy?" disabled":"";
+ area.innerHTML='<div class="wl-shell"><div class="wl-layout">'+
+ '<div class="wl-controls">'+
+  '<label>Wetteinsatz <span>10–2.000 Chips</span></label>'+
+  '<div class="wl-bet"><input id="wlBetInput" type="number" min="10" max="2000" step="1" value="'+wlBet+'"'+dis+'><button id="wlHalf"'+dis+'>½</button><button id="wlDouble"'+dis+'>2×</button></div>'+
+  '<label>Schwierigkeitsgrad</label>'+
+  '<select id="wlRiskSel"'+dis+'>'+Object.keys(WL_RISKS).map(k=>'<option value="'+k+'"'+(k===wlRisk?" selected":"")+'>'+WL_RISKS[k]+'</option>').join("")+'</select>'+
+  '<label>Segmente</label>'+
+  '<select id="wlSegSel"'+dis+'>'+[10,20,30,40,50].map(n=>'<option value="'+n+'"'+(n===wlSeg?" selected":"")+'>'+n+'</option>').join("")+'</select>'+
+  '<button class="wl-go" id="wlGo"'+dis+'>Wetten</button>'+
+  '<p class="wl-note">Virtuelle Chips, kein Geldwert. Rücklauf 95 %, Hausvorteil 5 %. Gewinne werden auf ganze Chips abgerundet.</p>'+
+ '</div>'+
+ '<div class="wl-stage"><div class="wl-wheel"><div class="wl-pointer"><svg viewBox="0 0 26 36"><path d="M13 35 L3 17 A12 12 0 1 1 23 17 Z" fill="#e8365a"/><circle cx="13" cy="12" r="5" fill="#b3203f"/></svg></div>'+
+  '<div class="wl-rotor" id="wlRotor">'+wlWheelSvg(layout)+'</div><div class="wl-center" id="wlCenter">'+wlCenter+'</div></div>'+
+  '<div class="wl-chips">'+tiers.map(c=>'<div class="wl-chip'+(wlHit===c?" hit":"")+'" data-c="'+c+'" style="border-bottom-color:'+wlColor(c)+'">'+wlX(c)+'</div>').join("")+'</div>'+
+  '<div class="wl-result" id="wlResult">'+(wlMsg||"Wähle Einsatz, Schwierigkeitsgrad und Segmente und drücke „Wetten“.")+'</div>'+
+ '</div></div></div>';
+ const rotor=document.getElementById("wlRotor");
+ rotor.style.transition="none";rotor.style.transform="rotate("+wlRot+"deg)";void rotor.offsetWidth;rotor.style.transition="";
+ const bi=document.getElementById("wlBetInput");bi.oninput=()=>{wlBet=Number(bi.value)};
+ document.getElementById("wlHalf").onclick=()=>{wlBet=Math.max(10,Math.floor((Number(wlBet)||10)/2));wlRenderAll()};
+ document.getElementById("wlDouble").onclick=()=>{wlBet=Math.min(2000,(Number(wlBet)||10)*2);wlRenderAll()};
+ document.getElementById("wlRiskSel").onchange=e=>{wlRisk=e.target.value;wlRot=0;wlHit=null;wlMsg="";wlCenter="";wlRenderAll()};
+ document.getElementById("wlSegSel").onchange=e=>{wlSeg=Number(e.target.value);wlRot=0;wlHit=null;wlMsg="";wlCenter="";wlRenderAll()};
+ document.getElementById("wlGo").onclick=wlPlay;
+}
+async function wlPlay(){
+ if(wlBusy)return;
+ const bet=Number(wlBet);
+ if(!Number.isSafeInteger(bet)||bet<10||bet>2000){wlMsg='<strong class="lose">Der Einsatz muss zwischen 10 und 2.000 Chips liegen.</strong>';wlRenderAll();return}
+ wlBusy=true;wlHit=null;wlMsg="Das Rad dreht sich …";wlCenter="";
+ const {risk,seg}={risk:wlRisk,seg:wlSeg};
+ wlRenderAll();
+ try{
+  const {data,error}=await supabaseClient.rpc("play_wheel",{p_bet:bet,p_risk:risk,p_segments:seg});
+  if(error)throw new Error(error.message);
+  if(!data||typeof data.segment!=="number"||typeof data.balance!=="number")throw new Error("Ungültige Serverantwort. Bitte Kontostand prüfen.");
+  const layout=WL_LAYOUTS[risk][String(seg)];
+  const rotor=document.getElementById("wlRotor");
+  const s=360/seg, jitter=(Math.random()-0.5)*s*0.6;
+  const T=((-((data.segment+0.5)*s+jitter))%360+360)%360;
+  wlRot=Math.ceil(wlRot/360)*360+360*5+T;
+  rotor.style.transform="rotate("+wlRot+"deg)";
+  await new Promise(r=>setTimeout(r,5200));
+  const cents=layout[data.segment];
+  wlSetBalance(data.balance);
+  wlHit=cents;wlCenter='<span style="color:'+wlColor(cents)+'">'+wlX(cents)+'</span>';
+  wlMsg=data.payout>0
+   ?'<strong class="win">+'+wlMoney(data.payout)+'</strong> · Netto '+(data.net_result>=0?"+":"")+wlMoney(data.net_result)+' · Kontostand '+wlMoney(data.balance)
+   :'<strong class="lose">Kein Gewinn (0,00×)</strong> · Einsatz '+wlMoney(data.bet)+' verloren · Kontostand '+wlMoney(data.balance);
+ }catch(e){
+  wlMsg='<strong class="lose">Fehler: '+String(e.message||e).replace(/</g,"&lt;")+'</strong>';
+ }
+ wlBusy=false;
+ wlRenderAll();
 }
 
 // ======================================
