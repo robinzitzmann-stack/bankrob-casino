@@ -539,6 +539,44 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 .mn-result strong{display:block;font:bold 24px Arial;margin-bottom:2px}.mn-result .win{color:#6dffa8}.mn-result .lose{color:#ff9aa6}
 .mn-note{font:11px/1.6 Arial;color:#8fa6b6;margin-top:14px}
 @media(max-width:800px){.mn-layout{grid-template-columns:1fr}.mn-board{order:-1}.mn-grid{gap:7px;padding:9px}}
+/* FLIP */
+.fl-shell{background:linear-gradient(160deg,#0f212e,#0b1822);border:1px solid #2f4553;border-radius:16px;padding:18px;max-width:900px;margin:0 auto;box-shadow:0 12px 35px #0007}
+.fl-top{margin-bottom:14px}
+.fl-brand{font:bold 22px Arial;letter-spacing:3px;color:#e7f3fa}
+.fl-tag{font:11px Arial;color:#8fa6b6;letter-spacing:1px}
+.fl-layout{display:grid;grid-template-columns:290px 1fr;gap:18px}
+.fl-controls{background:#1a2c38;border:1px solid #2f4553;border-radius:12px;padding:16px;align-self:start}
+.fl-controls label{display:block;color:#b1bad3;font:bold 12px Arial;margin:12px 0 6px}
+.fl-controls input{width:100%;padding:11px;margin:0;background:#0f212e;color:#fff;border:1px solid #2f4553;border-radius:7px;font:15px Arial}
+.fl-controls input:disabled{opacity:.55}
+.fl-quick,.fl-sides{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.fl-quick button{background:#2f4553;border:0;color:#fff;border-radius:7px;padding:9px;font:bold 13px Arial}
+.fl-sides button{background:#0f212e;border:2px solid #2f4553;color:#cfe3f0;border-radius:8px;padding:12px;font:bold 14px Arial;letter-spacing:1px}
+.fl-sides button.sel{border-color:#ffd23a;color:#ffe36a;box-shadow:0 0 12px #ffd23a44}
+.fl-quick button:disabled,.fl-sides button:disabled{opacity:.5;cursor:not-allowed}
+.fl-main-btn{width:100%;margin-top:14px;padding:15px;border:0;border-radius:8px;background:linear-gradient(#1fff20,#00c701);color:#06210a;font:900 15px Arial;letter-spacing:1px}
+.fl-main-btn.cash{background:linear-gradient(#ffe36a,#e7a900);color:#2a1d00}
+.fl-main-btn:disabled{opacity:.5;cursor:not-allowed}
+.fl-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.fl-stat{background:#0f212e;border:1px solid #2f4553;border-radius:8px;padding:10px;text-align:center}
+.fl-stat strong{display:block;color:#fff;font:bold 16px Arial}.fl-stat span{font:10px Arial;color:#8fa6b6;letter-spacing:.5px}
+.fl-stage{display:flex;flex-direction:column;align-items:center;min-width:0;background:#0f212e;border-radius:14px;padding:18px 12px}
+.fl-coin-wrap{perspective:900px;width:190px;height:190px;margin:8px auto 14px}
+.fl-coin{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 10px 14px #000a)}
+.fl-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:50%}
+.fl-face svg{width:100%;height:100%;display:block}
+.fl-back{transform:rotateY(180deg)}
+.fl-steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 12px;max-width:560px}
+.fl-step{min-width:78px;text-align:center;background:#1a2c38;border:1px solid #2f4553;border-radius:8px;padding:7px 6px}
+.fl-step span{display:block;font:10px Arial;color:#8fa6b6}.fl-step strong{font:bold 14px Arial;color:#cfe3f0}
+.fl-step.done{background:#0d3a1f;border-color:#2fe07a}.fl-step.done strong{color:#6dffa8}
+.fl-step.next{border-color:#ffd23a;box-shadow:0 0 10px #ffd23a44}.fl-step.next strong{color:#ffe36a}
+.fl-history{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:30px;margin-bottom:8px}
+.fl-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:bold 12px Arial;background:linear-gradient(#ffe27a,#c58a00);color:#3a2800;border:2px solid #8a6200}
+.fl-result{text-align:center;min-height:54px;width:100%;max-width:520px;background:#0b1822;border:1px solid #2f4553;border-radius:10px;padding:12px;font:14px Arial;color:#cfe3f0}
+.fl-result strong{display:block;font:bold 22px Arial;margin-bottom:2px}.fl-result .win{color:#6dffa8}.fl-result .lose{color:#ff9aa6}
+.fl-note{font:11px/1.6 Arial;color:#8fa6b6;margin-top:14px}
+@media(max-width:800px){.fl-layout{grid-template-columns:1fr}.fl-stage{order:-1}.fl-coin-wrap{width:150px;height:150px}.fl-step{min-width:64px}}
 </style>
 </head>
 
@@ -639,6 +677,10 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
      <div class="app-symbol">◆</div><h3>Mines</h3>
      <p>5×5 Felder · Minen vermeiden · jederzeit auszahlen</p>
     </button>
+    <button class="app-card" onclick="openGame('flip')">
+     <div class="app-symbol">◉</div><h3>Flip</h3>
+     <p>Münzwurf · Kopf oder Zahl · Serie ausbauen</p>
+    </button>
     <button class="app-card" onclick="openGame('statistics')">
      <div class="app-symbol">▥</div><h3>Statistik</h3>
      <p>Deine bisherigen Roulette-Ergebnisse</p>
@@ -729,6 +771,9 @@ function openGame(name){
  }else if(name==="mines"){
   setPage("Mines","5×5 Felder · 1–24 Minen · jederzeit auszahlen · virtuelle Chips");
   renderMines();
+ }else if(name==="flip"){
+  setPage("Flip","Münzwurf · Kopf oder Zahl · jederzeit auszahlen · virtuelle Chips");
+  renderFlip();
 }else if(name==="statistics"){
   setPage("Spielstatistik","Deine letzten Roulette-Ergebnisse");
   renderStatistics();
@@ -2016,6 +2061,136 @@ async function mnCashout(){
   mnFinish(data,-1);
  }catch(e){mnMsg='<strong class="lose">Fehler</strong>'+String(e.message||e).replace(/</g,"&lt;")}
  mnBusy=false;mnRender();
+}
+
+// ======================================
+// FLIP - Münzwurf (virtuelle Chips)
+// Würfe, Multiplikator und Kontobuchung liegen ausschließlich auf dem Supabase-Server.
+// ======================================
+const FL_RTP=0.95; // nur für die Anzeige der Stufen; muss zu flip_multiplier in der SQL-Datei passen
+let flRound=null, flBusy=false, flBet=100, flPick="heads", flRot=0, flMsg=null, flHist=[];
+function flMoney(v){return (Number(v)||0).toLocaleString("de-DE")+" Chips"}
+function flX(v){return (Number(v)||0).toFixed(2).replace(".",",")+"×"}
+function flMult(k){return Math.round(FL_RTP*Math.pow(2,k)*10000)/10000}
+function flSetBalance(b){
+ if(typeof b!=="number")return;
+ if(currentProfile)currentProfile.balance=b;
+ const el=document.getElementById("balanceValue");if(el)el.textContent=flMoney(b);
+}
+function flFace(side){
+ const heads=side==="heads";
+ return '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="url(#flg-gold)" stroke="#8a6200" stroke-width="3"/><circle cx="50" cy="50" r="38" fill="none" stroke="#fff3b0" stroke-width="2" opacity=".7"/><circle cx="50" cy="50" r="42" fill="none" stroke="#8a6200" stroke-width="1" opacity=".6"/>'+
+ '<text x="50" y="'+(heads?62:64)+'" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="'+(heads?44:46)+'" fill="#7a5200" stroke="#fff3b0" stroke-width=".8" paint-order="stroke">'+(heads?"♛":"1")+'</text>'+
+ '<text x="50" y="82" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="9" letter-spacing="2" fill="#7a5200">'+(heads?"KOPF":"ZAHL")+'</text></svg>';
+}
+function flDefs(){
+ return '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="flg-gold" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff4b8"/><stop offset=".45" stop-color="#ffd23a"/><stop offset="1" stop-color="#b57a00"/></radialGradient></defs></svg>';
+}
+async function renderFlip(){
+ const area=document.getElementById("gameView");
+ flRot=0;flMsg=null;flHist=[];
+ area.innerHTML='<div class="fl-shell">'+flDefs()+
+ '<div class="fl-top"><div class="fl-brand">◉ BANKROB FLIP</div><div class="fl-tag">VIRTUELLE CHIPS · KEIN GELDWERT · RÜCKLAUF 95 %</div></div>'+
+ '<div class="fl-layout"><div class="fl-controls" id="flControls"></div>'+
+ '<div class="fl-stage"><div class="fl-coin-wrap"><div class="fl-coin" id="flCoin"><div class="fl-face fl-front">'+flFace("heads")+'</div><div class="fl-face fl-back">'+flFace("tails")+'</div></div></div>'+
+ '<div class="fl-steps" id="flSteps"></div><div class="fl-history" id="flHistory"></div><div class="fl-result" id="flResult"></div></div></div>'+
+ '<p class="fl-note">Ausschließlich nicht auszahlbare virtuelle Spielchips. Jeder Wurf ist ein fairer 50:50-Zufall, der vom Server bestimmt wird. Jeder richtige Tipp verdoppelt den Multiplikator (0,95 × 2 hoch Anzahl Siege). Maximalgewinn: 500.000 Chips pro Runde.</p></div>';
+ flRender();
+ try{
+  const {data,error}=await supabaseClient.rpc("flip_get_active");
+  if(error)throw error;
+  flRound=data?{id:data.round_id,bet:data.bet,wins:data.wins,multiplier:Number(data.multiplier),next:Number(data.next_multiplier)}:null;
+  if(flRound){flBet=flRound.bet;flHist=data.history||[];flSnapCoin(flHist[flHist.length-1])}
+ }catch(e){flRound=null;console.warn("flip_get_active:",e.message||e)}
+ flRender();
+}
+function flSnapCoin(result){
+ const coin=document.getElementById("flCoin");if(!coin)return;
+ flRot=result==="tails"?180:0;
+ coin.style.transition="none";coin.style.transform="rotateY("+flRot+"deg)";
+ void coin.offsetWidth;coin.style.transition="";
+}
+function flSpinCoin(result){
+ return new Promise(resolve=>{
+  const coin=document.getElementById("flCoin");if(!coin){resolve();return}
+  const base=Math.ceil(flRot/360)*360;
+  flRot=base+1440+(result==="tails"?180:0);
+  coin.style.transform="rotateY("+flRot+"deg)";
+  setTimeout(resolve,1450);
+ });
+}
+function flRender(){
+ const active=!!flRound, wins=active?flRound.wins:0;
+ const c=document.getElementById("flControls");if(!c)return;
+ const lock=active||flBusy;
+ const potential=active&&wins>0?Math.min(500000,Math.floor(flRound.bet*flRound.multiplier)):0;
+ c.innerHTML=
+  '<label for="flBetInput">Einsatz (10–2.000 Chips)</label>'+
+  '<input id="flBetInput" type="number" min="10" max="2000" step="1" value="'+flBet+'"'+(lock?" disabled":"")+'>'+
+  '<div class="fl-quick"><button id="flHalf"'+(lock?" disabled":"")+'>½</button><button id="flDouble"'+(lock?" disabled":"")+'>2×</button></div>'+
+  '<label>Dein Tipp</label>'+
+  '<div class="fl-sides"><button id="flHeads" class="'+(flPick==="heads"?"sel":"")+'"'+(flBusy?" disabled":"")+'>♛ KOPF</button><button id="flTails" class="'+(flPick==="tails"?"sel":"")+'"'+(flBusy?" disabled":"")+'>1 ZAHL</button></div>'+
+  (active
+   ?'<button class="fl-main-btn" id="flNextBtn"'+(flBusy?" disabled":"")+'>WEITER: '+(flPick==="heads"?"KOPF":"ZAHL")+' · '+flX(flRound.next)+'</button><button class="fl-main-btn cash" id="flCashBtn"'+(flBusy||wins<1?" disabled":"")+'>AUSZAHLEN · '+flMoney(potential)+'</button>'
+   :'<button class="fl-main-btn" id="flStartBtn"'+(flBusy?" disabled":"")+'>WETTE PLATZIEREN</button>')+
+  '<div class="fl-stats"><div class="fl-stat"><strong>'+(active?flX(flRound.multiplier):"–")+'</strong><span>MULTIPLIKATOR</span></div>'+
+  '<div class="fl-stat"><strong>'+(active?flX(flRound.next):flX(flMult(1)))+'</strong><span>NÄCHSTER WURF</span></div>'+
+  '<div class="fl-stat"><strong>'+wins+'</strong><span>SIEGE IN FOLGE</span></div>'+
+  '<div class="fl-stat"><strong>'+(active?flMoney(flRound.bet):"–")+'</strong><span>EINSATZ</span></div></div>';
+ const start=Math.max(1,wins-1);let steps="";
+ for(let k=start;k<start+6;k++)steps+='<div class="fl-step '+(k<=wins?"done":k===wins+1?"next":"")+'"><span>'+k+'× richtig</span><strong>'+flX(flMult(k))+'</strong></div>';
+ document.getElementById("flSteps").innerHTML=steps;
+ document.getElementById("flHistory").innerHTML=flHist.map(h=>'<div class="fl-dot">'+(h==="heads"?"K":"Z")+'</div>').join("");
+ document.getElementById("flResult").innerHTML=flMsg||(active?"Richtig getippt! Wirf weiter oder zahle aus.":"Wähle Einsatz und Tipp und starte die Runde.");
+ const bi=document.getElementById("flBetInput");if(bi)bi.oninput=()=>{flBet=Number(bi.value)};
+ const hf=document.getElementById("flHalf");if(hf)hf.onclick=()=>{flBet=Math.max(10,Math.floor((Number(flBet)||10)/2));flRender()};
+ const db=document.getElementById("flDouble");if(db)db.onclick=()=>{flBet=Math.min(2000,(Number(flBet)||10)*2);flRender()};
+ document.getElementById("flHeads").onclick=()=>{flPick="heads";flRender()};
+ document.getElementById("flTails").onclick=()=>{flPick="tails";flRender()};
+ const sb=document.getElementById("flStartBtn");if(sb)sb.onclick=()=>flAction("start");
+ const nb=document.getElementById("flNextBtn");if(nb)nb.onclick=()=>flAction("next");
+ const cb=document.getElementById("flCashBtn");if(cb)cb.onclick=flCashout;
+}
+function flErr(e){flMsg='<strong class="lose">Fehler</strong>'+String(e.message||e).replace(/</g,"&lt;")}
+async function flAction(kind){
+ if(flBusy)return;
+ if(kind==="start"){
+  const bet=Number(flBet);
+  if(!Number.isSafeInteger(bet)||bet<10||bet>2000){flMsg='<strong class="lose">Ungültiger Einsatz</strong>Der Einsatz muss zwischen 10 und 2.000 Chips liegen.';flRender();return}
+ }else if(!flRound)return;
+ flBusy=true;flMsg=null;flRender();
+ try{
+  const call=kind==="start"?supabaseClient.rpc("flip_start",{p_bet:Number(flBet),p_pick:flPick}):supabaseClient.rpc("flip_next",{p_round_id:flRound.id,p_pick:flPick});
+  const {data,error}=await call;
+  if(error)throw new Error(error.message);
+  if(!data||!data.status)throw new Error("Ungültige Serverantwort. Bitte Kontostand prüfen.");
+  if(kind==="start"){flHist=[];flSetBalance(data.balance)}
+  await flSpinCoin(data.result);
+  flHist=data.history||[];
+  if(data.status==="active"){
+   flRound={id:data.round_id,bet:data.bet!=null?data.bet:flRound.bet,wins:data.wins,multiplier:Number(data.multiplier),next:Number(data.next_multiplier)};
+   flMsg='<strong class="win">Richtig!</strong>'+flX(flRound.multiplier)+' · mögliche Auszahlung '+flMoney(data.payout);
+  }else if(data.status==="won"){
+   flRound=null;flSetBalance(data.balance);
+   flMsg='<strong class="win">+'+flMoney(data.payout)+'</strong>'+flX(data.multiplier)+' · Maximalgewinn erreicht, automatisch ausgezahlt · Kontostand '+flMoney(data.balance);
+  }else{
+   flRound=null;flSetBalance(data.balance);
+   flMsg='<strong class="lose">Falsch getippt!</strong>Es war '+(data.result==="heads"?"Kopf":"Zahl")+'. Einsatz verloren · Kontostand '+flMoney(data.balance);
+  }
+ }catch(e){flErr(e)}
+ flBusy=false;flRender();
+}
+async function flCashout(){
+ if(flBusy||!flRound||flRound.wins<1)return;
+ flBusy=true;flRender();
+ try{
+  const {data,error}=await supabaseClient.rpc("flip_cashout",{p_round_id:flRound.id});
+  if(error)throw new Error(error.message);
+  if(!data||data.status!=="won")throw new Error("Ungültige Serverantwort. Bitte Kontostand prüfen.");
+  flRound=null;flSetBalance(data.balance);
+  flMsg='<strong class="win">+'+flMoney(data.payout)+'</strong>'+flX(data.multiplier)+' · Auszahlung erfolgt · Kontostand '+flMoney(data.balance);
+ }catch(e){flErr(e)}
+ flBusy=false;flRender();
 }
 
 // ======================================
