@@ -469,6 +469,76 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 @keyframes bjFade{from{opacity:0}to{opacity:1}}@keyframes bjOutcomeIn{from{opacity:0;transform:translateY(24px) scale(.86)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:650px){.bj-shell{padding:9px}.bj-table{min-height:450px;border-radius:22px;padding:15px 7px}.bj-payout-mini{position:relative;width:100%;max-width:390px;margin:0 auto 12px;font-size:11px}.bj-bet-stage{grid-template-columns:1fr 1.4fr 1fr;gap:7px}.bj-bet-spacer{display:none}.bj-bet-target{max-width:140px}.bj-bet-target.side{max-width:92px}.bj-chip{width:54px;height:54px;font-size:13px}.bj-dealer-banner{margin-top:8px}}
 
+/* SLOTS – DOUBLE DIAMOND */
+.sl-shell{background:linear-gradient(160deg,#0a0f1f,#150b2b 55%,#07131a);border:2px solid #2ee6c8;border-radius:16px;padding:16px;box-shadow:0 0 30px #2ee6c833,inset 0 0 40px #6b1fb533;max-width:760px;margin:0 auto}
+.sl-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.sl-paybtn{background:linear-gradient(#4b7dff,#2447b8);color:#fff;border:1px solid #9bb5ff;border-radius:6px;padding:8px 14px;font:bold 12px Arial;letter-spacing:1px}
+.sl-tag{font:10px Arial;color:#9fb8c4;letter-spacing:1px}
+.sl-title{text-align:center;font:bold 38px Georgia,serif;letter-spacing:3px;background:linear-gradient(#8ffff0,#18b89c);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 18px #2ee6c855;margin:6px 0 4px}
+.sl-rule{display:flex;justify-content:space-between;align-items:center;gap:12px;font:bold 11px Arial;letter-spacing:.5px;margin:4px 6px 12px}
+.sl-rule span:first-child{color:#8ffff0}.sl-rule span:last-child{color:#f09bff;text-align:right}
+.sl-rule .sl-mini svg{height:18px}
+.sl-mini{display:inline-flex;align-items:center;gap:2px;vertical-align:middle}
+.sl-mini svg{height:26px;width:auto}
+.sl-frame{border:3px solid #2ee6c8;border-radius:8px;padding:14px;background:#02070c;box-shadow:inset 0 0 25px #000}
+.sl-reels{--c:118px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative}
+.sl-reel{height:calc(var(--c)*2);overflow:hidden;border-radius:10px;border:3px solid #1c4fd6;background:linear-gradient(90deg,#5f9be0,#d4e9ff 50%,#5f9be0);box-shadow:inset 0 0 20px #0a2a6b,0 0 12px #2a5cff66;position:relative}
+.sl-reel:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0a2a6bb0,transparent 24%,transparent 76%,#0a2a6bb0),linear-gradient(90deg,#0a2a6b66,transparent 18%,transparent 82%,#0a2a6b66)}
+.sl-col{will-change:transform}
+.sl-cell{height:var(--c);display:flex;align-items:center;justify-content:center}
+.sl-cell svg{width:78%;height:auto;max-height:90%;filter:drop-shadow(0 3px 3px #0008)}
+.sl-payline{position:absolute;left:-8px;right:-8px;top:50%;height:0;border-top:3px solid #ffffffb0;pointer-events:none;z-index:5;box-shadow:0 0 8px #fff8}
+.sl-payline span{position:absolute;left:0;top:-11px;background:#0b2a8f;color:#fff;font:bold 9px Arial;letter-spacing:1px;padding:3px 5px;border:1px solid #7fa0ff;border-radius:3px;transform:translateY(-50%);display:none}
+.sl-payline.hit{border-top-color:#ffe36a;box-shadow:0 0 16px #ffd23a}
+.sl-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+.sl-betbox{display:flex;align-items:center;gap:10px;background:#1b1233;border:2px solid #7d4bd6;border-radius:40px;padding:6px 10px}
+.sl-betbox button{width:42px;height:42px;border-radius:50%;border:0;background:linear-gradient(#cfd3dc,#7d8594);font:bold 26px Arial;color:#222}
+.sl-betbox div{text-align:center;min-width:90px}.sl-betbox small{display:block;font:bold 11px Arial;color:#cdbfe8}.sl-betbox strong{font:bold 22px Arial;color:#fff}
+.sl-spin{flex:1;min-width:170px;padding:16px;border:2px solid #b6ffb0;border-radius:40px;background:linear-gradient(#58e03d,#1c9a1c);color:#fff;font:900 30px Arial;letter-spacing:2px;text-shadow:0 2px 3px #0a4a0a;box-shadow:0 0 18px #3be03d66}
+.sl-spin:disabled{opacity:.55;cursor:wait}
+.sl-result{margin-top:14px;text-align:center;background:#0b1522;border:1px solid #2a4a63;border-radius:10px;padding:12px;font:14px Arial;color:#cfe3f0;min-height:52px}
+.sl-result strong{display:block;font:bold 26px Arial;margin-bottom:2px}
+.sl-result .win{color:#ffe36a}.sl-result .lose{color:#ff9aa6}
+.sl-stats{margin-top:8px;text-align:center;font:11px Arial;color:#8fa6b6;letter-spacing:.5px}
+.sl-frame.flash{animation:slFlash .9s ease 2}
+@keyframes slFlash{0%,100%{box-shadow:inset 0 0 25px #000}50%{box-shadow:inset 0 0 25px #000,0 0 38px #ffd23a,0 0 12px #2ee6c8}}
+.sl-pay{margin-top:12px;background:#10192b;border:1px solid #3a58b0;border-radius:10px;padding:14px;font:13px Arial;color:#d5e1f5}
+.sl-pay table{min-width:0;width:100%}.sl-pay td{padding:7px 8px;border-bottom:1px solid #26385e}.sl-pay td:last-child{text-align:right;color:#ffe36a;font-weight:bold;white-space:nowrap}
+@media(max-width:650px){.sl-reels{--c:84px;gap:6px}.sl-frame{padding:8px}.sl-title{font-size:26px}.sl-rule{font-size:9px}.sl-rule .sl-mini svg{height:14px}.sl-spin{font-size:24px}.sl-mini svg{height:22px}}
+/* MINES */
+.mn-shell{background:linear-gradient(160deg,#0f212e,#0b1822);border:1px solid #2f4553;border-radius:16px;padding:18px;max-width:900px;margin:0 auto;box-shadow:0 12px 35px #0007}
+.mn-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.mn-brand{font:bold 22px Arial;letter-spacing:3px;color:#e7f3fa}
+.mn-tag{font:11px Arial;color:#8fa6b6;letter-spacing:1px}
+.mn-layout{display:grid;grid-template-columns:290px 1fr;gap:18px}
+.mn-controls{background:#1a2c38;border:1px solid #2f4553;border-radius:12px;padding:16px;align-self:start}
+.mn-controls label{display:block;color:#b1bad3;font:bold 12px Arial;margin:12px 0 6px}
+.mn-controls input,.mn-controls select{width:100%;padding:11px;margin:0;background:#0f212e;color:#fff;border:1px solid #2f4553;border-radius:7px;font:15px Arial}
+.mn-controls input:disabled,.mn-controls select:disabled{opacity:.55}
+.mn-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.mn-quick button{background:#2f4553;border:0;color:#fff;border-radius:7px;padding:9px;font:bold 13px Arial}
+.mn-quick button:disabled{opacity:.45;cursor:not-allowed}
+.mn-main-btn{width:100%;margin-top:16px;padding:15px;border:0;border-radius:8px;background:linear-gradient(#1fff20,#00c701);color:#06210a;font:900 16px Arial;letter-spacing:1px}
+.mn-main-btn.cash{background:linear-gradient(#ffe36a,#e7a900);color:#2a1d00}
+.mn-main-btn:disabled{opacity:.5;cursor:not-allowed}
+.mn-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.mn-stat{background:#0f212e;border:1px solid #2f4553;border-radius:8px;padding:10px;text-align:center}
+.mn-stat strong{display:block;color:#fff;font:bold 17px Arial}.mn-stat span{font:10px Arial;color:#8fa6b6;letter-spacing:.5px}
+.mn-board{display:flex;flex-direction:column;align-items:center;min-width:0}
+.mn-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;width:100%;max-width:520px;padding:14px;background:#0f212e;border-radius:14px}
+.mn-tile{aspect-ratio:1;border:0;border-radius:12px;background:linear-gradient(#34536f,#2a4259);box-shadow:0 5px 0 #14222f;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .12s,background .12s}
+.mn-tile:not(:disabled):hover{transform:translateY(-3px);background:linear-gradient(#4a6f92,#355673)}
+.mn-tile:disabled{cursor:default}
+.mn-tile svg{width:62%;height:62%;animation:mnPop .28s ease both}
+.mn-tile.gem{background:#0a1a24;box-shadow:inset 0 0 14px #00e70144}
+.mn-tile.boom{background:#5a1a22;box-shadow:inset 0 0 18px #ff4a4a99}
+.mn-tile.ghost svg{opacity:.35;animation:none}
+.mn-tile.ghost{background:#0f212e;box-shadow:none}
+@keyframes mnPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.mn-result{margin-top:14px;text-align:center;min-height:54px;width:100%;max-width:520px;background:#0b1822;border:1px solid #2f4553;border-radius:10px;padding:12px;font:14px Arial;color:#cfe3f0}
+.mn-result strong{display:block;font:bold 24px Arial;margin-bottom:2px}.mn-result .win{color:#6dffa8}.mn-result .lose{color:#ff9aa6}
+.mn-note{font:11px/1.6 Arial;color:#8fa6b6;margin-top:14px}
+@media(max-width:800px){.mn-layout{grid-template-columns:1fr}.mn-board{order:-1}.mn-grid{gap:7px;padding:9px}}
 </style>
 </head>
 
@@ -561,6 +631,14 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
      <div class="app-symbol">✧</div><h3>Plinko</h3>
      <p>Kugelpfad · 16 Reihen · Wahrscheinlichkeitsverteilung</p>
     </button>
+    <button class="app-card" onclick="openGame('slots')">
+     <div class="app-symbol">💎</div><h3>Slots</h3>
+     <p>Double Diamond · 3 Walzen · RTP 95 %</p>
+    </button>
+    <button class="app-card" onclick="openGame('mines')">
+     <div class="app-symbol">◆</div><h3>Mines</h3>
+     <p>5×5 Felder · Minen vermeiden · jederzeit auszahlen</p>
+    </button>
     <button class="app-card" onclick="openGame('statistics')">
      <div class="app-symbol">▥</div><h3>Statistik</h3>
      <p>Deine bisherigen Roulette-Ergebnisse</p>
@@ -645,7 +723,13 @@ function openGame(name){
  }else if(name==="plinko"){
   setPage("Plinko","16 Reihen · 17 Fächer · virtuelle Spielchips");
   renderPlinko();
-  }else if(name==="statistics"){
+  }else if(name==="slots"){
+  setPage("Slots – Double Diamond","3 Walzen · 1 Gewinnlinie · Einsatz 10 / 25 / 50 · RTP 95 %");
+  renderSlots();
+ }else if(name==="mines"){
+  setPage("Mines","5×5 Felder · 1–24 Minen · jederzeit auszahlen · virtuelle Chips");
+  renderMines();
+}else if(name==="statistics"){
   setPage("Spielstatistik","Deine letzten Roulette-Ergebnisse");
   renderStatistics();
  }
@@ -1663,6 +1747,275 @@ async function renderBlackjack(){
  bjRender();
  if(!bjRoundId)await bjRecoverRound();
  if(!bjRound)bjRender();
+}
+
+// ======================================
+// SLOTS - DOUBLE DIAMOND (virtuelle Chips)
+// Ergebnis und Kontobuchung kommen ausschließlich vom Supabase-Server (play_slots).
+// Jede Walze zeigt 2 Symbolhöhen. Die Gewinnlinie liegt in der Mitte:
+// entweder auf einem Symbol (oben/unten je eine Hälfte sichtbar) oder zwischen zwei Symbolen.
+// ======================================
+const SL_PHYS=[["B1", "B2", "B1", "CH", "B1", "CH", "B3", "CH", "B1", "S7", "B1", "DS", "CH", "B2", "B1", "B2", "B3"], ["B3", "DS", "B2", "S7", "B1", "CH", "B3", "CH", "B1", "CH", "B1", "B2", "CH", "B2", "B3", "B1", "B2", "B1", "B2", "B1"], ["CH", "B2", "CH", "B2", "B1", "DS", "S7", "B1", "B3", "CH", "B1", "B3", "B2", "B1", "B2", "B1", "B3", "CH", "B3", "B1"]];
+const SL_BETS=[10,25,50];
+const SL_REPS=6;
+let slBetIdx=0, slBusy=false, slCur=[0,0,0];
+let slStats={spins:0,wins:0,bet:0,paid:0};
+function slMoney(v){return (Number(v)||0).toLocaleString("de-DE")+" Chips"}
+function slBar(n,grad,stroke,edge){
+ const H=n===1?60:n===2?90:120, ph=n===1?44:n===2?78:108;
+ const ys=n===1?[43]:n===2?[38,74]:[37,71,105];
+ let t="";
+ ys.forEach(y=>{t+='<text x="60" y="'+y+'" text-anchor="middle" font-family="Arial Black,Impact,Arial,sans-serif" font-weight="900" font-size="'+(n===1?34:30)+'" textLength="92" lengthAdjust="spacingAndGlyphs" fill="url(#'+grad+')" stroke="'+stroke+'" stroke-width="1.5" paint-order="stroke">BAR</text>'});
+ return '<svg viewBox="0 0 120 '+H+'"><rect x="4" y="'+((H-ph)/2)+'" width="112" height="'+ph+'" rx="6" fill="url(#slg-plate)" stroke="'+edge+'" stroke-width="2.5"/>'+t+'</svg>';
+}
+const SL_SVG={
+ S7:'<svg viewBox="0 0 100 100"><polygon points="8,12 92,12 92,25 47,92 23,92 62,29 8,29" fill="url(#slg-red)" stroke="#5a0509" stroke-width="3" stroke-linejoin="round"/><polygon points="15,16 85,16 85,20 15,20" fill="#fff" opacity=".4"/></svg>',
+ CH:'<svg viewBox="0 0 100 100"><path d="M50 14 Q47 44 31 66" stroke="#2f8a2f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M50 14 Q57 42 70 64" stroke="#2f8a2f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M50 14 Q68 0 90 12 Q72 26 50 14Z" fill="#3fbf4a" stroke="#1d6a24" stroke-width="2"/><circle cx="30" cy="74" r="20" fill="url(#slg-cherry)" stroke="#5a0510" stroke-width="2"/><circle cx="70" cy="72" r="20" fill="url(#slg-cherry)" stroke="#5a0510" stroke-width="2"/><ellipse cx="23" cy="66" rx="6" ry="4" fill="#fff" opacity=".65" transform="rotate(-30 23 66)"/><ellipse cx="63" cy="64" rx="6" ry="4" fill="#fff" opacity=".65" transform="rotate(-30 63 64)"/></svg>',
+ B1:slBar(1,"slg-green","#0a4a24","#52e08a"),
+ B2:slBar(2,"slg-purple","#3d1580","#c58bff"),
+ B3:slBar(3,"slg-gold","#6b4800","#ffd23a"),
+ DS:'<svg viewBox="0 0 160 100"><ellipse cx="80" cy="50" rx="76" ry="46" fill="url(#slg-ring)" stroke="#0b3b36" stroke-width="2"/><ellipse cx="80" cy="50" rx="62" ry="33" fill="url(#slg-badge)" stroke="#d9b8ff" stroke-width="2"/><text font-family="Georgia,serif" font-weight="bold" font-size="11" letter-spacing="2" fill="#effffb" stroke="#0b3b36" stroke-width=".6" paint-order="stroke"><textPath href="#slp-top" startOffset="50%" text-anchor="middle">DOUBLE</textPath></text><text font-family="Georgia,serif" font-weight="bold" font-size="11" letter-spacing="2" fill="#effffb" stroke="#0b3b36" stroke-width=".6" paint-order="stroke"><textPath href="#slp-bot" startOffset="50%" text-anchor="middle">DIAMOND</textPath></text><polygon points="46,44 60,30 100,30 114,44 80,76" fill="url(#slg-gem)" stroke="#5a7fb0" stroke-width="1.5" stroke-linejoin="round"/><path d="M46 44H114M60 30L68 44L80 30L92 44L100 30M68 44L80 76L92 44" fill="none" stroke="#6f93c4" stroke-width="1"/><polygon points="62,31 76,31 70,43 60,43" fill="#fff" opacity=".55"/></svg>'
+};
+function slSym(k){return SL_SVG[k]||""}
+function slDefs(){
+ return '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+
+ '<linearGradient id="slg-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#e3141c"/><stop offset="1" stop-color="#8a0710"/></linearGradient>'+
+ '<linearGradient id="slg-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4ffd8"/><stop offset=".5" stop-color="#2fd36b"/><stop offset="1" stop-color="#0f7a37"/></linearGradient>'+
+ '<linearGradient id="slg-purple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dcff"/><stop offset=".5" stop-color="#a85cf0"/><stop offset="1" stop-color="#5a1fa8"/></linearGradient>'+
+ '<linearGradient id="slg-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff9b8"/><stop offset=".5" stop-color="#ffd23a"/><stop offset="1" stop-color="#c88a00"/></linearGradient>'+
+ '<linearGradient id="slg-plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4350"/><stop offset="1" stop-color="#07151b"/></linearGradient>'+
+ '<radialGradient id="slg-cherry" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".55" stop-color="#d3101e"/><stop offset="1" stop-color="#6a0510"/></radialGradient>'+
+ '<linearGradient id="slg-ring" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ff0d8"/><stop offset=".5" stop-color="#1fae98"/><stop offset="1" stop-color="#0d6b60"/></linearGradient>'+
+ '<radialGradient id="slg-badge" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#9a52d8"/><stop offset="1" stop-color="#3a1466"/></radialGradient>'+
+ '<linearGradient id="slg-gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#bfe9ff"/><stop offset="1" stop-color="#6bb6f0"/></linearGradient>'+
+ '<path id="slp-top" d="M14,50 A66,36 0 0 1 146,50"/><path id="slp-bot" d="M14,50 A66,43 0 0 0 146,50"/>'+
+ '</defs></svg>';
+}
+function slColumnHTML(strip){
+ let h="";
+ for(let r=0;r<SL_REPS;r++)strip.forEach(k=>{h+='<div class="sl-cell">'+slSym(k)+'</div>'});
+ return h;
+}
+// P = Halbschritt-Position: gerade = Symbol auf der Linie, ungerade = Linie zwischen zwei Symbolen
+function slSetPos(i,P,animate,ms){
+ const col=document.getElementById("slCol"+i);if(!col)return;
+ const M=SL_PHYS[i].length;
+ col.style.transition=animate?"transform "+ms+"ms cubic-bezier(.12,.7,.18,1)":"none";
+ col.style.transform="translateY("+(-((P-1)/2)/(M*SL_REPS)*100)+"%)";
+}
+function slMini(list){return '<span class="sl-mini">'+list.map(slSym).join("")+'</span>'}
+function slPaytableHTML(){
+ const bet=SL_BETS[slBetIdx];
+ const rows=[
+  [["DS","DS","DS"],"",1000],[["S7","S7","S7"],"",80],[["CH","CH","CH"],"",80],[["B3","B3","B3"],"",40],
+  [["B2","B2","B2"],"",25],[["B1","B1","B1"],"",10],[["B1","B2","B3"],"Beliebige BAR gemischt",5],
+  [["CH","CH"],"Genau zwei Kirschen",5],[["CH"],"Genau eine Kirsche",2]
+ ];
+ return '<table><tbody>'+rows.map(r=>'<tr><td>'+slMini(r[0])+(r[1]?' '+r[1]:'')+'</td><td>'+r[2]+'× = '+slMoney(r[2]*bet)+'</td></tr>').join("")+'</tbody></table>'+
+ '<p style="margin-top:10px;color:#9fb8c4">'+slMini(["DS"])+' ersetzt jedes andere Symbol auf der Gewinnlinie (allein zahlt es nichts). Gewinne mit genau einem '+slMini(["DS"])+' zahlen das 2-Fache, mit genau zwei das 4-Fache. Es zählt nur die Linie in der Mitte. Theoretischer RTP: 95 %.</p>';
+}
+function renderSlots(){
+ const area=document.getElementById("gameView");
+ area.innerHTML=`
+ <div class="sl-shell">
+  ${slDefs()}
+  <div class="sl-top"><button class="sl-paybtn" id="slPayBtn">PAYTABLE</button><div class="sl-tag">VIRTUELLE CHIPS · KEIN GELDWERT</div></div>
+  <div class="sl-title">DOUBLE DIAMOND</div>
+  <div class="sl-rule"><span>GEWINNE MIT GENAU EINEM ${slMini(["DS"])} ZAHLEN 2×</span><span>GEWINNE MIT GENAU ZWEI ${slMini(["DS","DS"])} ZAHLEN 4×</span></div>
+  <div class="sl-frame"><div class="sl-reels">
+   ${[0,1,2].map(i=>'<div class="sl-reel"><div class="sl-col" id="slCol'+i+'">'+slColumnHTML(SL_PHYS[i])+'</div></div>').join("")}
+   <div class="sl-payline" id="slPayline"><span>PAYLINE</span></div>
+  </div></div>
+  <div class="sl-bottom">
+   <div class="sl-betbox"><button id="slMinus" aria-label="Einsatz verringern">−</button><div><small>GESAMTEINSATZ</small><strong id="slBetValue">${SL_BETS[slBetIdx]}</strong></div><button id="slPlus" aria-label="Einsatz erhöhen">+</button></div>
+   <button class="sl-spin" id="slSpin">SPIN!</button>
+  </div>
+  <div class="sl-result" id="slResult">Wähle deinen Einsatz und drücke SPIN.</div>
+  <div class="sl-stats" id="slStatsBox"></div>
+  <div class="sl-pay hidden" id="slPay"></div>
+  <div id="slMessage" class="message"></div>
+ </div>`;
+ for(let i=0;i<3;i++)slSetPos(i,4*2*SL_PHYS[i].length+slCur[i],false);
+ slUpdateStats();
+ document.getElementById("slMinus").onclick=()=>slChangeBet(-1);
+ document.getElementById("slPlus").onclick=()=>slChangeBet(1);
+ document.getElementById("slSpin").onclick=slSpin;
+ document.getElementById("slPayBtn").onclick=()=>{const p=document.getElementById("slPay");p.innerHTML=slPaytableHTML();p.classList.toggle("hidden")};
+}
+function slChangeBet(d){
+ if(slBusy)return;
+ slBetIdx=Math.max(0,Math.min(SL_BETS.length-1,slBetIdx+d));
+ document.getElementById("slBetValue").textContent=SL_BETS[slBetIdx];
+ const p=document.getElementById("slPay");if(p&&!p.classList.contains("hidden"))p.innerHTML=slPaytableHTML();
+}
+function slUpdateStats(){
+ const el=document.getElementById("slStatsBox");if(!el||!slStats.spins)return;
+ const hit=(slStats.wins/slStats.spins*100).toFixed(1).replace(".",",");
+ const rtp=(slStats.paid/slStats.bet*100).toFixed(1).replace(".",",");
+ el.textContent="Diese Sitzung: "+slStats.spins+" Spins · "+slStats.wins+" Gewinne ("+hit+" %) · Rücklauf "+rtp+" %";
+}
+async function slSpin(){
+ if(slBusy)return;
+ const bet=SL_BETS[slBetIdx];
+ slBusy=true;
+ const btn=document.getElementById("slSpin");btn.disabled=true;btn.textContent="…";
+ document.getElementById("slPayline").classList.remove("hit");
+ message("slMessage","");
+ const {data,error}=await supabaseClient.rpc("play_slots",{p_bet:bet});
+ const fail=text=>{slBusy=false;btn.disabled=false;btn.textContent="SPIN!";message("slMessage",text)};
+ if(error){fail("Fehler: "+error.message);return}
+ if(!data||!Array.isArray(data.stops)||data.stops.length!==3||typeof data.balance!=="number"){fail("Ungültige Serverantwort. Bitte Kontostand prüfen.");return}
+ const durations=[1500,2000,2500];
+ for(let i=0;i<3;i++){
+  const M2=2*SL_PHYS[i].length;
+  slSetPos(i,4*M2+slCur[i],false);
+  void document.getElementById("slCol"+i).offsetHeight;
+  slSetPos(i,M2+data.stops[i],true,durations[i]);
+ }
+ await new Promise(r=>setTimeout(r,durations[2]+150));
+ for(let i=0;i<3;i++){slCur[i]=data.stops[i];slSetPos(i,4*2*SL_PHYS[i].length+slCur[i],false)}
+ if(currentProfile)currentProfile.balance=data.balance;
+ const balEl=document.getElementById("balanceValue");if(balEl)balEl.textContent=slMoney(data.balance);
+ slStats.spins++;slStats.bet+=data.bet;slStats.paid+=data.payout;if(data.payout>0)slStats.wins++;slUpdateStats();
+ const res=document.getElementById("slResult");
+ if(data.payout>0){
+  document.getElementById("slPayline").classList.add("hit");
+  const fr=document.querySelector(".sl-frame");if(fr){fr.classList.remove("flash");void fr.offsetWidth;fr.classList.add("flash")}
+  res.innerHTML='<strong class="win">'+(data.multiplier>=25?"★ GROSSER GEWINN ★ ":"")+'+'+slMoney(data.payout)+'</strong>'+data.multiplier+'× Einsatz · Netto '+(data.net_result>0?"+":"")+slMoney(data.net_result)+' · Kontostand '+slMoney(data.balance);
+ }else{
+  res.innerHTML='<strong class="lose">Kein Gewinn</strong>Einsatz '+slMoney(data.bet)+' verloren · Kontostand '+slMoney(data.balance);
+ }
+ slBusy=false;btn.disabled=false;btn.textContent="SPIN!";
+}
+
+// ======================================
+// MINES (virtuelle Chips)
+// Minenpositionen, Multiplikator und Kontobuchung liegen ausschließlich auf dem Supabase-Server.
+// ======================================
+let mnRound=null, mnBusy=false, mnBet=100, mnMineCount=3, mnEnd=null, mnLastTile=-1, mnMsg=null;
+function mnMoney(v){return (Number(v)||0).toLocaleString("de-DE")+" Chips"}
+function mnX(v){return (Number(v)||0).toFixed(2).replace(".",",")+"×"}
+function mnSetBalance(b){
+ if(typeof b!=="number")return;
+ if(currentProfile)currentProfile.balance=b;
+ const el=document.getElementById("balanceValue");if(el)el.textContent=mnMoney(b);
+}
+function mnGemSvg(){return '<svg viewBox="0 0 64 64"><polygon points="18,10 46,10 60,26 32,58 4,26" fill="url(#mng-gem)" stroke="#0b6a33" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 26H60M18 10L24 26L32 10L40 26L46 10M24 26L32 58L40 26" fill="none" stroke="#0b6a33" stroke-width="1.4" opacity=".7"/><polygon points="20,12 30,12 26,24 14,24" fill="#fff" opacity=".45"/></svg>'}
+function mnBombSvg(){return '<svg viewBox="0 0 64 64"><path d="M40 20Q46 12 54 12" stroke="#c9a35a" stroke-width="3.5" fill="none" stroke-linecap="round"/><polygon points="55,6 57,11 62,12 57,14 55,19 53,14 48,12 53,11" fill="#ffb347"/><circle cx="30" cy="38" r="20" fill="url(#mng-bomb)" stroke="#05070b" stroke-width="2.5"/><ellipse cx="23" cy="30" rx="6" ry="4" fill="#fff" opacity=".35" transform="rotate(-35 23 30)"/></svg>'}
+function mnDefs(){
+ return '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+
+ '<linearGradient id="mng-gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8ffd6"/><stop offset=".5" stop-color="#2fe07a"/><stop offset="1" stop-color="#0f8a42"/></linearGradient>'+
+ '<radialGradient id="mng-bomb" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#5a6070"/><stop offset=".6" stop-color="#1b1f2a"/><stop offset="1" stop-color="#05070b"/></radialGradient>'+
+ '</defs></svg>';
+}
+async function renderMines(){
+ const area=document.getElementById("gameView");
+ area.innerHTML='<div class="mn-shell" id="mnRoot"></div>';
+ mnEnd=null;mnMsg=null;mnLastTile=-1;
+ mnRender();
+ try{
+  const {data,error}=await supabaseClient.rpc("mines_get_active");
+  if(error)throw error;
+  mnRound=data?{id:data.round_id,bet:data.bet,mines:data.mine_count,revealed:data.revealed||[],multiplier:Number(data.multiplier),next:data.next_multiplier==null?null:Number(data.next_multiplier)}:null;
+  if(mnRound){mnBet=mnRound.bet;mnMineCount=mnRound.mines}
+ }catch(e){mnRound=null;console.warn("mines_get_active:",e.message||e)}
+ mnRender();
+}
+function mnRender(){
+ const root=document.getElementById("mnRoot");if(!root)return;
+ const active=!!mnRound;
+ const revealed=active?mnRound.revealed:(mnEnd?mnEnd.revealed:[]);
+ const mines=mnEnd?mnEnd.mines:[];
+ const k=revealed.length;
+ let tiles="";
+ for(let i=0;i<25;i++){
+  let cls="mn-tile",inner="",dis=" disabled";
+  if(active){
+   if(revealed.includes(i)){cls+=" gem";inner=mnGemSvg()}
+   else if(!mnBusy)dis="";
+  }else if(mnEnd){
+   if(mines.includes(i)){cls+=(i===mnLastTile?" boom":" ghost");inner=mnBombSvg()}
+   else if(revealed.includes(i)){cls+=" gem";inner=mnGemSvg()}
+   else{cls+=" ghost";inner=mnGemSvg()}
+  }
+  tiles+='<button class="'+cls+'" data-tile="'+i+'"'+dis+' aria-label="Feld '+(i+1)+'">'+inner+'</button>';
+ }
+ const potential=active&&k>0?Math.min(500000,Math.floor(mnRound.bet*mnRound.multiplier)):0;
+ const safeLeft=active?25-mnRound.mines-k:"–";
+ root.innerHTML=mnDefs()+
+ '<div class="mn-top"><div><div class="mn-brand">◆ BANKROB MINES</div><div class="mn-tag">VIRTUELLE CHIPS · KEIN GELDWERT</div></div></div>'+
+ '<div class="mn-layout"><div class="mn-controls">'+
+  '<label for="mnBetInput">Einsatz (10–2.000 Chips)</label>'+
+  '<input id="mnBetInput" type="number" min="10" max="2000" step="1" value="'+mnBet+'"'+(active||mnBusy?" disabled":"")+'>'+
+  '<div class="mn-quick"><button id="mnHalf"'+(active||mnBusy?" disabled":"")+'>½</button><button id="mnDouble"'+(active||mnBusy?" disabled":"")+'>2×</button></div>'+
+  '<label for="mnMinesSelect">Minen</label>'+
+  '<select id="mnMinesSelect"'+(active||mnBusy?" disabled":"")+'>'+Array.from({length:24},(_,i)=>'<option value="'+(i+1)+'"'+(i+1===mnMineCount?" selected":"")+'>'+(i+1)+'</option>').join("")+'</select>'+
+  (active
+   ?'<button class="mn-main-btn cash" id="mnMainBtn"'+(k<1||mnBusy?" disabled":"")+'>AUSZAHLEN'+(k>0?" · "+mnMoney(potential):"")+'</button>'
+   :'<button class="mn-main-btn" id="mnMainBtn"'+(mnBusy?" disabled":"")+'>WETTE PLATZIEREN</button>')+
+  '<div class="mn-stats">'+
+   '<div class="mn-stat"><strong>'+(active?mnX(mnRound.multiplier):"–")+'</strong><span>MULTIPLIKATOR</span></div>'+
+   '<div class="mn-stat"><strong>'+(active&&mnRound.next!=null?mnX(mnRound.next):"–")+'</strong><span>NÄCHSTES FELD</span></div>'+
+   '<div class="mn-stat"><strong>'+safeLeft+'</strong><span>SICHERE FELDER ÜBRIG</span></div>'+
+   '<div class="mn-stat"><strong>'+(active?mnMoney(mnRound.bet):"–")+'</strong><span>EINSATZ</span></div>'+
+  '</div>'+
+ '</div>'+
+ '<div class="mn-board"><div class="mn-grid" id="mnGrid">'+tiles+'</div><div class="mn-result" id="mnResult">'+(mnMsg||(active?"Decke Felder auf. Jeder Edelstein erhöht deinen Gewinn.":"Wähle Einsatz und Minen und starte die Runde."))+'</div></div></div>'+
+ '<p class="mn-note">Ausschließlich nicht auszahlbare virtuelle Spielchips. Die Minen werden vom Server bestimmt und erst am Rundenende gezeigt. Maximalgewinn: 500.000 Chips pro Runde.</p>';
+ const bi=document.getElementById("mnBetInput");if(bi)bi.oninput=()=>{mnBet=Number(bi.value)};
+ const ms=document.getElementById("mnMinesSelect");if(ms)ms.onchange=()=>{mnMineCount=Number(ms.value)};
+ const hf=document.getElementById("mnHalf");if(hf)hf.onclick=()=>{mnBet=Math.max(10,Math.floor((Number(mnBet)||10)/2));mnRender()};
+ const dbl=document.getElementById("mnDouble");if(dbl)dbl.onclick=()=>{mnBet=Math.min(2000,(Number(mnBet)||10)*2);mnRender()};
+ const mb=document.getElementById("mnMainBtn");if(mb)mb.onclick=active?mnCashout:mnStart;
+ root.querySelectorAll("[data-tile]").forEach(b=>b.onclick=()=>mnReveal(Number(b.dataset.tile)));
+}
+async function mnStart(){
+ if(mnBusy||mnRound)return;
+ const bet=Number(mnBet),mines=Number(mnMineCount);
+ if(!Number.isSafeInteger(bet)||bet<10||bet>2000){mnMsg='<strong class="lose">Ungültiger Einsatz</strong>Der Einsatz muss zwischen 10 und 2.000 Chips liegen.';mnRender();return}
+ mnBusy=true;mnMsg=null;mnRender();
+ try{
+  const {data,error}=await supabaseClient.rpc("mines_start",{p_bet:bet,p_mines:mines});
+  if(error)throw new Error(error.message);
+  if(!data||!data.round_id)throw new Error("Ungültige Serverantwort. Bitte Kontostand prüfen.");
+  mnEnd=null;mnLastTile=-1;
+  mnRound={id:data.round_id,bet:data.bet,mines:data.mine_count,revealed:[],multiplier:1,next:Number(data.next_multiplier)};
+  mnSetBalance(data.balance);
+ }catch(e){mnMsg='<strong class="lose">Fehler</strong>'+String(e.message||e).replace(/</g,"&lt;")}
+ mnBusy=false;mnRender();
+}
+function mnFinish(data,tile){
+ const won=data.status==="won";
+ mnEnd={revealed:data.revealed||[],mines:data.mines||[]};
+ mnLastTile=won?-1:tile;
+ mnRound=null;
+ mnSetBalance(data.balance);
+ if(won)mnMsg='<strong class="win">+'+mnMoney(data.payout)+'</strong>'+mnX(data.multiplier)+' · Auszahlung erfolgt · Kontostand '+mnMoney(data.balance);
+ else mnMsg='<strong class="lose">Mine getroffen!</strong>Einsatz verloren · Kontostand '+mnMoney(data.balance);
+}
+async function mnReveal(tile){
+ if(mnBusy||!mnRound||mnRound.revealed.includes(tile))return;
+ mnBusy=true;mnRender();
+ try{
+  const {data,error}=await supabaseClient.rpc("mines_reveal",{p_round_id:mnRound.id,p_tile:tile});
+  if(error)throw new Error(error.message);
+  if(!data||!data.status)throw new Error("Ungültige Serverantwort. Bitte Kontostand prüfen.");
+  if(data.status==="active"){
+   mnRound.revealed=data.revealed;mnRound.multiplier=Number(data.multiplier);mnRound.next=data.next_multiplier==null?null:Number(data.next_multiplier);mnMsg=null;
+  }else mnFinish(data,tile);
+ }catch(e){mnMsg='<strong class="lose">Fehler</strong>'+String(e.message||e).replace(/</g,"&lt;")}
+ mnBusy=false;mnRender();
+}
+async function mnCashout(){
+ if(mnBusy||!mnRound||mnRound.revealed.length<1)return;
+ mnBusy=true;mnRender();
+ try{
+  const {data,error}=await supabaseClient.rpc("mines_cashout",{p_round_id:mnRound.id});
+  if(error)throw new Error(error.message);
+  if(!data||data.status!=="won")throw new Error("Ungültige Serverantwort. Bitte Kontostand prüfen.");
+  mnFinish(data,-1);
+ }catch(e){mnMsg='<strong class="lose">Fehler</strong>'+String(e.message||e).replace(/</g,"&lt;")}
+ mnBusy=false;mnRender();
 }
 
 // ======================================
