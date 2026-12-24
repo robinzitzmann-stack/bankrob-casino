@@ -687,6 +687,67 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 .dt-msg strong{display:block;font-size:19px}.dt-msg .win{color:#6dffa8}.dt-msg .lose{color:#ff9aa6}
 .dt-note{font:11px/1.6 Arial;color:#8ea4b5;margin:12px 4px 0}
 @media(max-width:800px){.dt-layout{grid-template-columns:1fr}.dt-stage{order:-1}.dt-controls{border-right:0;border-top:1px solid #2a343d}}
+/* PUMP */
+.pp-shell,.ck-shell{background:#1a2128;border:1px solid #2a343d;border-radius:14px;padding:14px;max-width:1000px;margin:0 auto;box-shadow:0 12px 35px #0007}
+.pp-layout,.ck-layout{display:grid;grid-template-columns:290px 1fr;background:#212a32;border-radius:12px;overflow:hidden}
+.pp-controls,.ck-controls{background:#222b33;padding:14px;border-right:1px solid #2a343d}
+.pp-controls label,.ck-controls label{display:flex;justify-content:space-between;color:#8ea4b5;font:bold 12px Arial;margin:12px 0 6px}
+.pp-controls label:first-child,.ck-controls label:first-child{margin-top:0}
+.pp-bet,.ck-bet{display:flex;background:#2f3b45;border-radius:8px;overflow:hidden}
+.pp-bet input,.ck-bet input{flex:1;min-width:0;padding:11px;margin:0;background:#171e24;color:#fff;border:1px solid #2f3b45;border-radius:8px 0 0 8px;font:15px Arial}
+.pp-bet button,.ck-bet button{background:#2f3b45;border:0;color:#fff;padding:0 13px;font:bold 13px Arial}
+.pp-bet button+button,.ck-bet button+button{border-left:1px solid #46555f}
+.pp-bet button:disabled,.pp-bet input:disabled,.ck-bet button:disabled,.ck-bet input:disabled{opacity:.5;cursor:not-allowed}
+.pp-controls select,.ck-controls select{width:100%;padding:11px;margin:0;background:#171e24;color:#fff;border:1px solid #2f3b45;border-radius:8px;font:15px Arial}
+.pp-controls select:disabled,.ck-controls select:disabled{opacity:.5}
+.pp-btn,.ck-btn{width:100%;padding:13px;border:0;border-radius:8px;font:bold 14px Arial;color:#fff;background:#1475e1;margin-top:12px}
+.pp-btn.gold,.ck-btn.gold{background:#e7a900;color:#2a1d00}
+.pp-btn.grey,.ck-btn.grey{background:#2f3b45;color:#dfe9f0}
+.pp-btn:disabled,.ck-btn:disabled{opacity:.42;cursor:not-allowed}
+.pp-btn:not(:disabled):hover,.ck-btn:not(:disabled):hover{filter:brightness(1.12)}
+.pp-field,.ck-field{background:#171e24;border:1px solid #2f3b45;border-radius:8px;padding:11px;color:#fff;font:bold 15px Arial}
+.pp-field.pos,.ck-field.pos{color:#6dffa8}
+.pp-stage{padding:14px 12px 12px;background:#1a2128;display:flex;flex-direction:column;align-items:center;min-width:0}
+.pp-balloon-wrap{height:430px;width:100%;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.pp-balloon{width:220px;transition:transform .35s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 100%;position:relative}
+.pp-balloon svg{display:block;width:100%;height:auto}
+.pp-burst{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);text-align:center;animation:ppBurst .6s ease-out both;pointer-events:none}
+.pp-burst svg{width:260px;height:auto}
+.pp-burst div{font:900 26px Arial;color:#ff9aa6;margin-top:-8px;letter-spacing:2px}
+@keyframes ppBurst{from{transform:translateX(-50%) scale(.3);opacity:0}60%{transform:translateX(-50%) scale(1.15);opacity:1}to{transform:translateX(-50%) scale(1);opacity:1}}
+.pp-machine{width:min(100%,460px);margin-top:-16px}
+.pp-machine svg{display:block;width:100%;height:auto}
+.pp-chips{display:flex;gap:8px;overflow-x:auto;width:100%;padding:10px 2px 6px;scrollbar-width:thin}
+.pp-chip{flex:0 0 auto;min-width:78px;text-align:center;background:#2f3b45;border-radius:8px;padding:10px 6px;color:#cfe3f0;font:bold 13px Arial}
+.pp-chip.done{background:#0d3a1f;color:#6dffa8}
+.pp-chip.cur{background:#e7a900;color:#2a1d00}
+.pp-msg,.ck-msg{margin-top:8px;text-align:center;font:14px Arial;color:#cfe3f0;min-height:40px;width:100%}
+.pp-msg strong,.ck-msg strong{display:block;font-size:19px}.pp-msg .win,.ck-msg .win{color:#6dffa8}.pp-msg .lose,.ck-msg .lose{color:#ff9aa6}
+.pp-note,.ck-note{font:11px/1.6 Arial;color:#8ea4b5;margin:12px 4px 0}
+@media(max-width:800px){.pp-layout,.ck-layout{grid-template-columns:1fr}.pp-stage,.ck-stage{order:-1}.pp-controls,.ck-controls{border-right:0;border-top:1px solid #2a343d}.pp-balloon-wrap{height:380px}.pp-balloon{width:190px}}
+/* CHICKEN CROSS */
+.ck-stage{padding:14px 12px 12px;background:#1a2128;display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.ck-road{overflow-x:auto;border-radius:12px;background:#2b3138;scrollbar-width:thin;padding:0}
+.ck-track{position:relative;display:flex;height:270px}
+.ck-start{flex:0 0 92px;background:#3d6b34;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;color:#cfeccb;font:bold 11px Arial;letter-spacing:1px;border-right:4px solid #e7e0c8}
+.ck-lane{flex:0 0 78px;position:relative;border-right:2px dashed #5c6975;overflow:hidden;background:linear-gradient(#2b3138,#262c32)}
+.ck-lm{position:absolute;top:6px;left:0;right:0;text-align:center;font:bold 12px Arial;color:#8ea4b5;z-index:2}
+.ck-lane.ok .ck-lm{color:#6dffa8}
+.ck-lane.ok{background:linear-gradient(#1c3a2a,#17301f)}
+.ck-lane.hit{background:linear-gradient(#4a1a22,#3a1319)}
+.ck-lane.hit .ck-lm{color:#ff9aa6}
+.ck-car{position:absolute;left:50%;top:0;width:34px;margin-left:-17px;animation:ckDrive var(--d,3s) linear infinite;animation-delay:var(--dl,0s)}
+.ck-lane:nth-child(even) .ck-car{animation-direction:reverse}
+.ck-car svg{display:block;width:100%;height:auto}
+.ck-lane.ok .ck-car{display:none}
+.ck-lane.hit .ck-car{animation:none;top:120px;display:block}
+@keyframes ckDrive{from{transform:translateY(-80px)}to{transform:translateY(280px)}}
+.ck-chicken{position:absolute;top:138px;width:46px;margin-left:-23px;transition:left .5s cubic-bezier(.3,1,.4,1);z-index:5;pointer-events:none;filter:drop-shadow(0 3px 3px #0008)}
+.ck-chicken svg{display:block;width:100%;height:auto}
+.ck-chicken.hit{transform:rotate(80deg);opacity:.85}
+.ck-chicken.hop svg{animation:ckHop .5s ease}
+@keyframes ckHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+@media(max-width:800px){.ck-track{height:240px}}
 </style>
 </head>
 
@@ -803,6 +864,14 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
      <div class="app-symbol">▲</div><h3>Dragon Tower</h3>
      <p>9 Etagen · Eier finden, Drachen meiden</p>
     </button>
+    <button class="app-card" onclick="openGame('pump')">
+     <div class="app-symbol">◍</div><h3>Pump</h3>
+     <p>Ballon aufpumpen · rechtzeitig auszahlen</p>
+    </button>
+    <button class="app-card" onclick="openGame('chicken')">
+     <div class="app-symbol">♞</div><h3>Chicken Cross</h3>
+     <p>Fahrspuren überqueren · Autos meiden</p>
+    </button>
     <button class="app-card" onclick="openGame('statistics')">
      <div class="app-symbol">▥</div><h3>Statistik</h3>
      <p>Deine bisherigen Roulette-Ergebnisse</p>
@@ -900,11 +969,17 @@ function openGame(name){
   setPage("Wheel","Glücksrad · 10–50 Segmente · Rücklauf 95 % · virtuelle Chips");
   renderWheel();
  }else if(name==="highlow"){
-  setPage("High Low","Karten · höher, gleich oder niedriger · Rücklauf 90 % · virtuelle Chips");
+  setPage("High Low","Karten · höher, gleich oder niedriger · virtuelle Chips");
   renderHighLow();
  }else if(name==="dragon"){
-  setPage("Dragon Tower","9 Etagen · jederzeit auszahlen · Rücklauf 90 % · virtuelle Chips");
+  setPage("Dragon Tower","9 Etagen · jederzeit auszahlen · virtuelle Chips");
   renderDragon();
+ }else if(name==="pump"){
+  setPage("Pump","Ballon aufpumpen · jederzeit auszahlen · virtuelle Chips");
+  renderPump();
+ }else if(name==="chicken"){
+  setPage("Chicken Cross","Fahrspuren überqueren · jederzeit auszahlen · virtuelle Chips");
+  renderChicken();
 }else if(name==="statistics"){
   setPage("Spielstatistik","Deine letzten Roulette-Ergebnisse");
   renderStatistics();
@@ -2491,7 +2566,7 @@ function hlRender(){
   '<div class="hl-hist">'+histHTML+'</div>'+
   '<div class="hl-msg">'+(hlMsg||(active?"Tippe, ob die nächste Karte höher, gleich oder niedriger ist.":"Wähle deinen Einsatz und drücke „Wetten“."))+'</div>'+
  '</div></div>'+
- '<p class="hl-note">Virtuelle Chips, kein Geldwert. Rücklauf 90 %, Hausvorteil 10 %. Jede Karte wird unabhängig aus einem vollständigen Deck gezogen (Ass = niedrigste, König = höchste Karte). Maximalgewinn 500.000 Chips.</p>';
+ '<p class="hl-note">Virtuelle Chips, kein Geldwert. Jede Karte wird unabhängig aus einem vollständigen Deck gezogen (Ass = niedrigste, König = höchste Karte). Maximalgewinn 500.000 Chips.</p>';
  hlAnim=false;
  const bi=document.getElementById("hlBetInput");if(bi)bi.oninput=()=>{hlBet=Number(bi.value)};
  const hf=document.getElementById("hlHalf");if(hf)hf.onclick=()=>{hlBet=Math.max(10,Math.floor((Number(hlBet)||10)/2));hlRender()};
@@ -2631,7 +2706,7 @@ function dtRender(){
  '</div>'+
  '<div class="dt-stage"><div class="dt-tower">'+tower+'</div>'+
   '<div class="dt-msg">'+(dtMsg||(active?"Wähle auf der markierten Etage ein Feld. Ein Ei bringt dich nach oben, ein Drache beendet die Runde.":"Wähle Einsatz und Schwierigkeit und drücke „Wetten“."))+'</div></div></div>'+
- '<p class="dt-note">Virtuelle Chips, kein Geldwert. Rücklauf 90 %, Hausvorteil 10 %. Die Drachen werden vom Server bestimmt und erst am Rundenende gezeigt. Maximalgewinn 500.000 Chips pro Runde.</p>';
+ '<p class="dt-note">Virtuelle Chips, kein Geldwert. Die Drachen werden vom Server bestimmt und erst am Rundenende gezeigt. Maximalgewinn 500.000 Chips pro Runde.</p>';
  const bi=document.getElementById("dtBetInput");if(bi)bi.oninput=()=>{dtBet=Number(bi.value)};
  const hf=document.getElementById("dtHalf");if(hf)hf.onclick=()=>{dtBet=Math.max(10,Math.floor((Number(dtBet)||10)/2));dtRender()};
  const dbl=document.getElementById("dtDouble");if(dbl)dbl.onclick=()=>{dtBet=Math.min(2000,(Number(dtBet)||10)*2);dtRender()};
@@ -2684,6 +2759,266 @@ async function dtCashout(){
   dtFinish(data);
  }catch(e){dtErr(e)}
  dtBusy=false;dtRender();
+}
+
+// ======================================
+// PUMP (virtuelle Chips)
+// Platzpunkt, Multiplikatoren und Kontobuchung liegen auf dem Supabase-Server.
+// ======================================
+const PP_DIFFS={easy:{h:0.05,K:25,label:"Einfach",color:"#43b024"},medium:{h:0.10,K:20,label:"Mittel",color:"#f2b705"},hard:{h:0.20,K:15,label:"Schwer",color:"#f0562a"},expert:{h:0.35,K:10,label:"Experte",color:"#9d3df2"}};
+// Die Faktoren oben und in ppMult müssen zu pump_params / pump_multiplier in der SQL-Datei passen (nur Anzeige).
+let ppRound=null, ppBusy=false, ppBet=100, ppDiff="easy", ppMsg="", ppPopped=false, ppEnd=null, ppPrevScale=1;
+function ppMoney(v){return (Number(v)||0).toLocaleString("de-DE")+" Chips"}
+function ppX(v){return (Number(v)||0).toFixed(2).replace(".",",")+"×"}
+function ppMult(diff,k){const d=PP_DIFFS[diff];return k<=0?1:Math.round(0.90/Math.pow(1-d.h,k)*10000)/10000}
+function ppSetBalance(b){
+ if(typeof b!=="number")return;
+ if(currentProfile)currentProfile.balance=b;
+ const el=document.getElementById("balanceValue");if(el)el.textContent=ppMoney(b);
+}
+function ppBalloonSvg(color,text){
+ return '<svg viewBox="0 0 300 380"><path d="M150 12 C60 12 18 98 38 180 C52 238 110 290 135 318 L165 318 C190 290 248 238 262 180 C282 98 240 12 150 12 Z" fill="'+color+'"/><rect x="132" y="314" width="36" height="42" fill="'+color+'"/><ellipse cx="238" cy="58" rx="19" ry="12" fill="#fff" transform="rotate(25 238 58)"/><text x="150" y="172" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="'+(text.length>7?46:58)+'" fill="#fff" stroke="#00000030" stroke-width="2" paint-order="stroke">'+text+'</text></svg>';
+}
+function ppMachineSvg(idx){
+ let dots="";for(let i=0;i<4;i++)dots+='<circle cx="'+(62+i*22)+'" cy="58" r="5" fill="'+(i===idx?"#08c908":"#151b20")+'"/>';
+ return '<svg viewBox="0 0 460 112"><rect x="0" y="74" width="460" height="38" rx="16" fill="#2f3a42"/><path d="M0 112 V82 Q0 22 56 22 H150 Q182 22 182 56 V112 Z" fill="#2f3a42"/><rect x="196" y="30" width="68" height="48" rx="12" fill="#2f3a42"/><rect x="224" y="10" width="12" height="24" fill="#2a343c"/><rect x="219" y="4" width="22" height="10" rx="3" fill="#3a4650"/>'+dots+'</svg>';
+}
+async function renderPump(){
+ const area=document.getElementById("gameView");
+ area.innerHTML='<div class="pp-shell" id="ppRoot"></div>';
+ ppMsg="";ppPopped=false;ppEnd=null;ppPrevScale=1;
+ ppRender();
+ try{
+  const {data,error}=await supabaseClient.rpc("pump_get_active");
+  if(error)throw error;
+  ppRound=data?{id:data.round_id,bet:data.bet,diff:data.difficulty,pumps:data.pumps,multiplier:Number(data.multiplier),next:Number(data.next_multiplier)}:null;
+  if(ppRound){ppBet=ppRound.bet;ppDiff=ppRound.diff}
+ }catch(e){ppRound=null;console.warn("pump_get_active:",e.message||e)}
+ ppRender();
+}
+function ppRender(){
+ const root=document.getElementById("ppRoot");if(!root)return;
+ const active=!!ppRound;
+ const diff=active?ppRound.diff:ppDiff, d=PP_DIFFS[diff];
+ const pumps=active?ppRound.pumps:(ppEnd?ppEnd.pumps:0);
+ const mult=active?ppRound.multiplier:(ppEnd&&ppEnd.won?ppEnd.multiplier:1);
+ const lock=active||ppBusy;
+ const scale=1+0.55*Math.min(1,pumps/d.K);
+ const total=active?Math.floor(ppRound.bet*ppRound.multiplier)-ppRound.bet:0;
+ let chips="";
+ for(let k=0;k<=d.K;k++)chips+='<div class="pp-chip'+(k<pumps?" done":k===pumps&&!ppPopped?" cur":"")+'" data-k="'+k+'">'+ppX(ppMult(diff,k))+'</div>';
+ const idx=Object.keys(PP_DIFFS).indexOf(diff);
+ const potential=active&&pumps>0?Math.min(500000,Math.floor(ppRound.bet*ppRound.multiplier)):0;
+ root.innerHTML=
+ '<div class="pp-layout"><div class="pp-controls">'+
+  '<label>Wetteinsatz <span>10–2.000 Chips</span></label>'+
+  '<div class="pp-bet"><input id="ppBetInput" type="number" min="10" max="2000" step="1" value="'+ppBet+'"'+(lock?" disabled":"")+'><button id="ppHalf"'+(lock?" disabled":"")+'>½</button><button id="ppDouble"'+(lock?" disabled":"")+'>2×</button></div>'+
+  '<label>Schwierigkeitsgrad</label>'+
+  '<select id="ppDiffSel"'+(lock?" disabled":"")+'>'+Object.keys(PP_DIFFS).map(k=>'<option value="'+k+'"'+(k===diff?" selected":"")+'>'+PP_DIFFS[k].label+'</option>').join("")+'</select>'+
+  (active
+   ?'<button class="pp-btn gold" id="ppCash"'+(ppBusy||pumps<1?" disabled":"")+'>Auszahlen'+(pumps>0?" · "+ppMoney(potential):"")+'</button>'
+   :'<button class="pp-btn" id="ppStart"'+(ppBusy?" disabled":"")+'>Wetten</button>')+
+  '<button class="pp-btn grey" id="ppPump"'+(!active||ppBusy?" disabled":"")+'>Pump</button>'+
+  '<label>Gesamtgewinn <span>'+ppX(active?ppRound.multiplier:1)+'</span></label><div class="pp-field '+(total>0?"pos":"")+'">'+(total>0?"+":"")+ppMoney(total)+'</div>'+
+ '</div>'+
+ '<div class="pp-stage"><div class="pp-balloon-wrap">'+
+  (ppPopped?'<div class="pp-burst"><svg viewBox="0 0 200 200"><polygon points="100,6 118,60 170,30 148,84 196,100 148,116 170,170 118,140 100,194 82,140 30,170 52,116 4,100 52,84 30,30 82,60" fill="'+d.color+'"/><polygon points="100,40 110,76 142,60 128,92 160,100 128,108 142,140 110,124 100,160 90,124 58,140 72,108 40,100 72,92 58,60 90,76" fill="#fff" opacity=".35"/></svg><div>GEPLATZT!</div></div>'
+   :'<div class="pp-balloon" id="ppBalloon" style="transform:scale('+ppPrevScale+')">'+ppBalloonSvg(d.color,ppX(mult))+'</div>')+
+ '</div><div class="pp-machine">'+ppMachineSvg(idx)+'</div>'+
+ '<div class="pp-chips" id="ppChips">'+chips+'</div>'+
+ '<div class="pp-msg">'+(ppMsg||(active?"Drücke „Pump“ und zahle rechtzeitig aus, bevor der Ballon platzt.":"Wähle Einsatz und Schwierigkeitsgrad und drücke „Wetten“."))+'</div></div></div>'+
+ '<p class="pp-note">Virtuelle Chips, kein Geldwert. Der Platzpunkt wird beim Start vom Server festgelegt. Maximalgewinn 500.000 Chips pro Runde.</p>';
+ const b=document.getElementById("ppBalloon");
+ if(b){requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transform="scale("+scale+")"}))}
+ ppPrevScale=ppPopped?1:scale;
+ const cur=root.querySelector(".pp-chip.cur");if(cur)cur.scrollIntoView({block:"nearest",inline:"center"});
+ const bi=document.getElementById("ppBetInput");if(bi)bi.oninput=()=>{ppBet=Number(bi.value)};
+ const hf=document.getElementById("ppHalf");if(hf)hf.onclick=()=>{ppBet=Math.max(10,Math.floor((Number(ppBet)||10)/2));ppRender()};
+ const dbl=document.getElementById("ppDouble");if(dbl)dbl.onclick=()=>{ppBet=Math.min(2000,(Number(ppBet)||10)*2);ppRender()};
+ const ds=document.getElementById("ppDiffSel");if(ds)ds.onchange=e=>{ppDiff=e.target.value;ppEnd=null;ppPopped=false;ppMsg="";ppPrevScale=1;ppRender()};
+ const sb=document.getElementById("ppStart");if(sb)sb.onclick=ppStart;
+ const cb=document.getElementById("ppCash");if(cb)cb.onclick=ppCashout;
+ document.getElementById("ppPump").onclick=ppDoPump;
+}
+function ppErr(e){ppMsg='<strong class="lose">Fehler</strong>'+String(e.message||e).replace(/</g,"&lt;")}
+async function ppStart(){
+ if(ppBusy||ppRound)return;
+ const bet=Number(ppBet);
+ if(!Number.isSafeInteger(bet)||bet<10||bet>2000){ppMsg='<strong class="lose">Ungültiger Einsatz</strong>Der Einsatz muss zwischen 10 und 2.000 Chips liegen.';ppRender();return}
+ ppBusy=true;ppMsg="";ppPopped=false;ppEnd=null;ppPrevScale=1;ppRender();
+ try{
+  const {data,error}=await supabaseClient.rpc("pump_start",{p_bet:bet,p_diff:ppDiff});
+  if(error)throw new Error(error.message);
+  if(!data||!data.round_id)throw new Error("Ungültige Serverantwort. Bitte Kontostand prüfen.");
+  ppRound={id:data.round_id,bet:data.bet,diff:data.difficulty,pumps:0,multiplier:1,next:Number(data.next_multiplier)};
+  ppSetBalance(data.balance);
+ }catch(e){ppErr(e)}
+ ppBusy=false;ppRender();
+}
+async function ppDoPump(){
+ if(ppBusy||!ppRound)return;
+ ppBusy=true;ppRender();
+ try{
+  const {data,error}=await supabaseClient.rpc("pump_pump",{p_round_id:ppRound.id});
+  if(error)throw new Error(error.message);
+  if(!data||!data.status)throw new Error("Ungültige Serverantwort. Bitte Kontostand prüfen.");
+  if(data.status==="active"){ppRound.pumps=data.pumps;ppRound.multiplier=Number(data.multiplier);ppRound.next=Number(data.next_multiplier);ppMsg=""}
+  else if(data.status==="lost"){
+   ppEnd={pumps:data.pumps,won:false};ppRound=null;ppPopped=true;ppSetBalance(data.balance);
+   ppMsg='<strong class="lose">Der Ballon ist geplatzt!</strong>Einsatz verloren · Kontostand '+ppMoney(data.balance);
+  }else ppFinishWin(data);
+ }catch(e){ppErr(e)}
+ ppBusy=false;ppRender();
+}
+function ppFinishWin(data){
+ ppEnd={pumps:data.pumps,won:true,multiplier:Number(data.multiplier)};ppRound=null;ppSetBalance(data.balance);
+ ppMsg='<strong class="win">+'+ppMoney(data.payout)+'</strong>'+ppX(data.multiplier)+' · Auszahlung erfolgt · Kontostand '+ppMoney(data.balance);
+}
+async function ppCashout(){
+ if(ppBusy||!ppRound||ppRound.pumps<1)return;
+ ppBusy=true;ppRender();
+ try{
+  const {data,error}=await supabaseClient.rpc("pump_cashout",{p_round_id:ppRound.id});
+  if(error)throw new Error(error.message);
+  if(!data||data.status!=="won")throw new Error("Ungültige Serverantwort. Bitte Kontostand prüfen.");
+  ppFinishWin(data);
+ }catch(e){ppErr(e)}
+ ppBusy=false;ppRender();
+}
+
+// ======================================
+// CHICKEN CROSS (virtuelle Chips)
+// Die Spur mit dem Auto, Multiplikatoren und Kontobuchung liegen auf dem Supabase-Server.
+// ======================================
+const CK_DIFFS={easy:{h:0.04,K:24,label:"Einfach"},medium:{h:0.15,K:20,label:"Mittel"},hard:{h:0.25,K:16,label:"Schwer"},expert:{h:0.40,K:12,label:"Experte"}};
+// Diese Werte und ckMult müssen zu chicken_params / chicken_multiplier in der SQL-Datei passen (nur Anzeige).
+const CK_LW=78, CK_START=92;
+let ckRound=null, ckBusy=false, ckBet=100, ckDiff="easy", ckMsg="", ckEnd=null, ckBuiltDiff=null;
+function ckMoney(v){return (Number(v)||0).toLocaleString("de-DE")+" Chips"}
+function ckX(v){return (Number(v)||0).toFixed(2).replace(".",",")+"×"}
+function ckMult(diff,k){const d=CK_DIFFS[diff];return k<=0?1:Math.round(0.90/Math.pow(1-d.h,k)*10000)/10000}
+function ckSetBalance(b){
+ if(typeof b!=="number")return;
+ if(currentProfile)currentProfile.balance=b;
+ const el=document.getElementById("balanceValue");if(el)el.textContent=ckMoney(b);
+}
+function ckChickenSvg(){return '<svg viewBox="0 0 48 58"><path d="M17 50 L15 57 M31 50 L33 57" stroke="#f0a020" stroke-width="3" stroke-linecap="round"/><ellipse cx="24" cy="36" rx="16" ry="16" fill="#fff" stroke="#c9d1d8" stroke-width="2"/><path d="M10 34 Q4 30 8 24 Q16 28 14 38 Z" fill="#e8eef2"/><circle cx="24" cy="16" r="11" fill="#fff" stroke="#c9d1d8" stroke-width="2"/><path d="M19 6 Q21 0 24 5 Q27 0 29 6 Z" fill="#e8365a"/><path d="M33 16 L43 19 L33 22 Z" fill="#f0a020"/><circle cx="28" cy="14" r="2.2" fill="#111"/><path d="M30 24 Q32 30 28 29 Z" fill="#e8365a"/></svg>'}
+function ckCarSvg(hue){return '<svg viewBox="0 0 36 66"><rect x="3" y="2" width="30" height="62" rx="9" fill="hsl('+hue+',70%,50%)" stroke="#0d1216" stroke-width="2"/><rect x="7" y="16" width="22" height="12" rx="3" fill="#bfe3f7"/><rect x="8" y="42" width="20" height="10" rx="3" fill="#8fb8cf"/><rect x="6" y="3" width="6" height="4" rx="1" fill="#ffe66a"/><rect x="24" y="3" width="6" height="4" rx="1" fill="#ffe66a"/><rect x="0" y="12" width="4" height="12" rx="2" fill="#111"/><rect x="32" y="12" width="4" height="12" rx="2" fill="#111"/><rect x="0" y="42" width="4" height="12" rx="2" fill="#111"/><rect x="32" y="42" width="4" height="12" rx="2" fill="#111"/></svg>'}
+function ckLaneX(i){return i<=0?CK_START/2:CK_START+(i-1)*CK_LW+CK_LW/2}
+async function renderChicken(){
+ const area=document.getElementById("gameView");
+ area.innerHTML='<div class="ck-shell"><div class="ck-layout"><div class="ck-controls" id="ckControls"></div><div class="ck-stage"><div class="ck-road" id="ckRoad"></div><div class="ck-msg" id="ckMsg"></div></div></div><p class="ck-note">Virtuelle Chips, kein Geldwert. Die Spur mit dem Auto wird beim Start vom Server festgelegt. Maximalgewinn 500.000 Chips pro Runde.</p></div>';
+ ckMsg="";ckEnd=null;ckBuiltDiff=null;
+ ckBuildRoad();ckRenderControls();ckUpdateRoad(false);
+ try{
+  const {data,error}=await supabaseClient.rpc("chicken_get_active");
+  if(error)throw error;
+  ckRound=data?{id:data.round_id,bet:data.bet,diff:data.difficulty,steps:data.steps,multiplier:Number(data.multiplier),next:Number(data.next_multiplier)}:null;
+  if(ckRound){ckBet=ckRound.bet;ckDiff=ckRound.diff}
+ }catch(e){ckRound=null;console.warn("chicken_get_active:",e.message||e)}
+ ckBuildRoad();ckRenderControls();ckUpdateRoad(false);
+}
+function ckCurDiff(){return ckRound?ckRound.diff:ckDiff}
+function ckBuildRoad(){
+ const road=document.getElementById("ckRoad");if(!road)return;
+ const diff=ckCurDiff(), d=CK_DIFFS[diff];
+ let lanes="";
+ for(let i=1;i<=d.K;i++){
+  const dur=(2.2+((i*37)%17)/6).toFixed(2), dl=(-((i*53)%23)/5).toFixed(2), hue=(i*47)%360;
+  lanes+='<div class="ck-lane" data-i="'+i+'"><div class="ck-lm">'+ckX(ckMult(diff,i))+'</div><div class="ck-car" style="--d:'+dur+'s;--dl:'+dl+'s">'+ckCarSvg(hue)+'</div></div>';
+ }
+ road.innerHTML='<div class="ck-track" style="width:'+(CK_START+d.K*CK_LW)+'px"><div class="ck-start">START</div>'+lanes+'<div class="ck-chicken" id="ckChicken" style="left:'+ckLaneX(0)+'px">'+ckChickenSvg()+'</div></div>';
+ ckBuiltDiff=diff;
+}
+function ckUpdateRoad(animate){
+ if(ckBuiltDiff!==ckCurDiff())ckBuildRoad();
+ const road=document.getElementById("ckRoad"),chick=document.getElementById("ckChicken");if(!road||!chick)return;
+ const steps=ckRound?ckRound.steps:(ckEnd?ckEnd.steps:0);
+ const lost=!!ckEnd&&!ckEnd.won&&!ckRound;
+ const pos=lost?steps+1:steps;
+ road.querySelectorAll(".ck-lane").forEach(l=>{
+  const i=Number(l.dataset.i);
+  l.classList.toggle("ok",i<=steps&&(!!ckRound||!!ckEnd));
+  l.classList.toggle("hit",lost&&i===steps+1);
+ });
+ if(!animate)chick.style.transition="none";
+ chick.style.left=ckLaneX(pos)+"px";
+ chick.classList.toggle("hit",lost);
+ if(!animate){void chick.offsetWidth;chick.style.transition=""}
+ else{chick.classList.remove("hop");void chick.offsetWidth;chick.classList.add("hop")}
+ road.scrollTo({left:Math.max(0,ckLaneX(pos)-road.clientWidth/2),behavior:animate?"smooth":"auto"});
+}
+function ckRenderControls(){
+ const c=document.getElementById("ckControls");if(!c)return;
+ const active=!!ckRound, diff=ckCurDiff();
+ const steps=active?ckRound.steps:0;
+ const lock=active||ckBusy;
+ const total=active?Math.floor(ckRound.bet*ckRound.multiplier)-ckRound.bet:0;
+ const potential=active&&steps>0?Math.min(500000,Math.floor(ckRound.bet*ckRound.multiplier)):0;
+ c.innerHTML=
+  '<label>Wetteinsatz <span>10–2.000 Chips</span></label>'+
+  '<div class="ck-bet"><input id="ckBetInput" type="number" min="10" max="2000" step="1" value="'+ckBet+'"'+(lock?" disabled":"")+'><button id="ckHalf"'+(lock?" disabled":"")+'>½</button><button id="ckDouble"'+(lock?" disabled":"")+'>2×</button></div>'+
+  '<label>Schwierigkeitsgrad</label>'+
+  '<select id="ckDiffSel"'+(lock?" disabled":"")+'>'+Object.keys(CK_DIFFS).map(k=>'<option value="'+k+'"'+(k===diff?" selected":"")+'>'+CK_DIFFS[k].label+'</option>').join("")+'</select>'+
+  (active
+   ?'<button class="ck-btn gold" id="ckCash"'+(ckBusy||steps<1?" disabled":"")+'>Auszahlen'+(steps>0?" · "+ckMoney(potential):"")+'</button>'
+   :'<button class="ck-btn" id="ckStart"'+(ckBusy?" disabled":"")+'>Wetten</button>')+
+  '<button class="ck-btn grey" id="ckGo"'+(!active||ckBusy?" disabled":"")+'>Los! (nächste Spur)</button>'+
+  '<label>Gesamtgewinn <span>'+ckX(active?ckRound.multiplier:1)+'</span></label><div class="ck-field '+(total>0?"pos":"")+'">'+(total>0?"+":"")+ckMoney(total)+'</div>'+
+  '<label>Nächste Spur <span>'+(active?ckX(ckRound.next):ckX(ckMult(diff,1)))+'</span></label>';
+ document.getElementById("ckMsg").innerHTML=ckMsg||(active?"Drücke „Los!“, um die nächste Spur zu überqueren, oder zahle aus.":"Wähle Einsatz und Schwierigkeitsgrad und drücke „Wetten“.");
+ const bi=document.getElementById("ckBetInput");if(bi)bi.oninput=()=>{ckBet=Number(bi.value)};
+ const hf=document.getElementById("ckHalf");if(hf)hf.onclick=()=>{ckBet=Math.max(10,Math.floor((Number(ckBet)||10)/2));ckRenderControls()};
+ const dbl=document.getElementById("ckDouble");if(dbl)dbl.onclick=()=>{ckBet=Math.min(2000,(Number(ckBet)||10)*2);ckRenderControls()};
+ const ds=document.getElementById("ckDiffSel");if(ds)ds.onchange=e=>{ckDiff=e.target.value;ckEnd=null;ckMsg="";ckBuildRoad();ckUpdateRoad(false);ckRenderControls()};
+ const sb=document.getElementById("ckStart");if(sb)sb.onclick=ckStart;
+ const cb=document.getElementById("ckCash");if(cb)cb.onclick=ckCashout;
+ document.getElementById("ckGo").onclick=ckGo;
+}
+function ckErr(e){ckMsg='<strong class="lose">Fehler</strong>'+String(e.message||e).replace(/</g,"&lt;")}
+async function ckStart(){
+ if(ckBusy||ckRound)return;
+ const bet=Number(ckBet);
+ if(!Number.isSafeInteger(bet)||bet<10||bet>2000){ckMsg='<strong class="lose">Ungültiger Einsatz</strong>Der Einsatz muss zwischen 10 und 2.000 Chips liegen.';ckRenderControls();return}
+ ckBusy=true;ckMsg="";ckRenderControls();
+ try{
+  const {data,error}=await supabaseClient.rpc("chicken_start",{p_bet:bet,p_diff:ckDiff});
+  if(error)throw new Error(error.message);
+  if(!data||!data.round_id)throw new Error("Ungültige Serverantwort. Bitte Kontostand prüfen.");
+  ckEnd=null;ckRound={id:data.round_id,bet:data.bet,diff:data.difficulty,steps:0,multiplier:1,next:Number(data.next_multiplier)};
+  ckSetBalance(data.balance);ckBuildRoad();ckUpdateRoad(false);
+ }catch(e){ckErr(e)}
+ ckBusy=false;ckRenderControls();
+}
+function ckFinish(data){
+ const won=data.status==="won";
+ ckEnd={steps:data.steps,won};ckRound=null;ckSetBalance(data.balance);
+ ckMsg=won?'<strong class="win">+'+ckMoney(data.payout)+'</strong>'+ckX(data.multiplier)+' · Auszahlung erfolgt · Kontostand '+ckMoney(data.balance)
+          :'<strong class="lose">Vom Auto erwischt!</strong>Einsatz verloren · Kontostand '+ckMoney(data.balance);
+}
+async function ckGo(){
+ if(ckBusy||!ckRound)return;
+ ckBusy=true;ckRenderControls();
+ try{
+  const {data,error}=await supabaseClient.rpc("chicken_step",{p_round_id:ckRound.id});
+  if(error)throw new Error(error.message);
+  if(!data||!data.status)throw new Error("Ungültige Serverantwort. Bitte Kontostand prüfen.");
+  if(data.status==="active"){ckRound.steps=data.steps;ckRound.multiplier=Number(data.multiplier);ckRound.next=Number(data.next_multiplier);ckMsg=""}
+  else ckFinish(data);
+  ckUpdateRoad(true);
+ }catch(e){ckErr(e)}
+ ckBusy=false;ckRenderControls();
+}
+async function ckCashout(){
+ if(ckBusy||!ckRound||ckRound.steps<1)return;
+ ckBusy=true;ckRenderControls();
+ try{
+  const {data,error}=await supabaseClient.rpc("chicken_cashout",{p_round_id:ckRound.id});
+  if(error)throw new Error(error.message);
+  if(!data||data.status!=="won")throw new Error("Ungültige Serverantwort. Bitte Kontostand prüfen.");
+  ckFinish(data);ckUpdateRoad(false);
+ }catch(e){ckErr(e)}
+ ckBusy=false;ckRenderControls();
 }
 
 // ======================================
