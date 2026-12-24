@@ -748,6 +748,54 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 .ck-chicken.hop svg{animation:ckHop .5s ease}
 @keyframes ckHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
 @media(max-width:800px){.ck-track{height:240px}}
+/* LIMBO + KENO */
+.lb-shell,.kn-shell{background:#1a2128;border:1px solid #2a343d;border-radius:14px;padding:14px;max-width:1000px;margin:0 auto;box-shadow:0 12px 35px #0007}
+.lb-layout,.kn-layout{display:grid;grid-template-columns:290px 1fr;background:#212a32;border-radius:12px;overflow:hidden}
+.lb-controls,.kn-controls{background:#222b33;padding:14px;border-right:1px solid #2a343d}
+.lb-controls label,.kn-controls label,.lb-panel label{display:flex;justify-content:space-between;color:#8ea4b5;font:bold 12px Arial;margin:12px 0 6px}
+.lb-controls label:first-child,.kn-controls label:first-child{margin-top:0}
+.lb-bet,.kn-bet{display:flex;background:#2f3b45;border-radius:8px;overflow:hidden}
+.lb-bet input,.kn-bet input{flex:1;min-width:0;padding:11px;margin:0;background:#171e24;color:#fff;border:1px solid #2f3b45;border-radius:8px 0 0 8px;font:15px Arial}
+.lb-bet button,.kn-bet button{background:#2f3b45;border:0;color:#fff;padding:0 13px;font:bold 13px Arial}
+.lb-bet button+button,.kn-bet button+button{border-left:1px solid #46555f}
+.lb-bet button:disabled,.lb-bet input:disabled,.kn-bet button:disabled,.kn-bet input:disabled{opacity:.5;cursor:not-allowed}
+.lb-controls select,.kn-controls select{width:100%;padding:11px;margin:0;background:#171e24;color:#fff;border:1px solid #2f3b45;border-radius:8px;font:15px Arial}
+.lb-controls select:disabled,.kn-controls select:disabled{opacity:.5}
+.lb-btn,.kn-btn{width:100%;padding:13px;border:0;border-radius:8px;font:bold 14px Arial;color:#fff;background:#1475e1;margin-top:12px}
+.lb-btn:disabled,.kn-btn:disabled{opacity:.45;cursor:not-allowed}
+.lb-btn:not(:disabled):hover,.kn-btn:not(:disabled):hover{filter:brightness(1.12)}
+.kn-btn.grey{background:#2f3b45;color:#dfe9f0;padding:11px 6px;font-size:13px;margin-top:0}
+.kn-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.lb-field{background:#171e24;border:1px solid #2f3b45;border-radius:8px;padding:11px;color:#fff;font:bold 15px Arial}
+.lb-field.pos{color:#6dffa8}
+.lb-stage{padding:14px;background:#1a2128;display:flex;flex-direction:column;min-width:0}
+.lb-hist{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;min-height:30px}
+.lb-h{padding:5px 9px;border-radius:12px;font:bold 12px Arial;background:#2f3b45;color:#cfe3f0}
+.lb-h.w{background:#0d3a1f;color:#6dffa8}.lb-h.l{background:#2f3b45;color:#cfe3f0}
+.lb-big{flex:1;display:flex;align-items:center;justify-content:center;min-height:260px;font:bold clamp(64px,14vw,150px) Arial;color:#f1f4f7;letter-spacing:-2px}
+.lb-big.win{color:#6dffa8}.lb-big.lose{color:#ff9aa6}
+.lb-panel{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#212a32;border-radius:10px;padding:14px}
+.lb-panel input{width:100%;padding:11px;margin:0;background:#171e24;color:#fff;border:1px solid #2f3b45;border-radius:8px;font:15px Arial}
+.lb-panel label{margin-top:0}
+.lb-msg,.kn-msg{margin-top:12px;text-align:center;font:14px Arial;color:#cfe3f0;min-height:40px}
+.lb-msg strong,.kn-msg strong{display:block;font-size:19px}.lb-msg .win,.kn-msg .win{color:#6dffa8}.lb-msg .lose,.kn-msg .lose{color:#ff9aa6}
+.lb-note,.kn-note{font:11px/1.6 Arial;color:#8ea4b5;margin:12px 4px 0}
+.kn-stage{padding:16px;background:#1a2128;min-width:0}
+.kn-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;max-width:640px;margin:0 auto}
+.kn-tile{aspect-ratio:1;border:0;border-radius:8px;background:#2a343d;color:#7e909e;font:bold 18px Arial;box-shadow:0 4px 0 #1c242b;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;transition:transform .1s}
+.kn-tile:not(:disabled):hover{transform:translateY(-2px);background:#33404b}
+.kn-tile:disabled{cursor:default}
+.kn-tile.sel{background:#a82be0;color:#fff;box-shadow:0 4px 0 #6f1a98}
+.kn-tile.drawn{background:#2a343d;color:#ffe36a;box-shadow:inset 0 0 0 2px #ffe36a88,0 4px 0 #1c242b}
+.kn-tile.hit{background:#1fbf4a;color:#fff;box-shadow:0 4px 0 #0f7a2c;animation:knPop .3s ease}
+.kn-tile.hit b{font-size:22px;line-height:1}.kn-tile.hit small{font:bold 10px Arial;opacity:.85}
+@keyframes knPop{from{transform:scale(.7)}to{transform:scale(1)}}
+.kn-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.kn-chip{background:#222b33;border-radius:8px;padding:8px 10px;text-align:center;min-width:70px}
+.kn-chip .m{display:block;background:#11171c;border-radius:10px;padding:3px 8px;color:#fff;font:bold 12px Arial}
+.kn-chip .h{display:block;margin-top:6px;color:#8ea4b5;font:bold 12px Arial}
+.kn-chip.on{background:#0d3a1f;box-shadow:0 0 0 2px #2fe07a}.kn-chip.on .h{color:#6dffa8}
+@media(max-width:800px){.lb-layout,.kn-layout{grid-template-columns:1fr}.lb-stage,.kn-stage{order:-1}.lb-controls,.kn-controls{border-right:0;border-top:1px solid #2a343d}.kn-grid{gap:5px}.kn-tile{font-size:14px;border-radius:6px}.lb-panel{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -872,6 +920,14 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
      <div class="app-symbol">♞</div><h3>Chicken Cross</h3>
      <p>Fahrspuren überqueren · Autos meiden</p>
     </button>
+    <button class="app-card" onclick="openGame('limbo')">
+     <div class="app-symbol">×</div><h3>Limbo</h3>
+     <p>Ziel-Multiplikator wählen · Gewinnchance einstellen</p>
+    </button>
+    <button class="app-card" onclick="openGame('keno')">
+     <div class="app-symbol">▦</div><h3>Keno</h3>
+     <p>40 Zahlen · bis zu 10 wählen · 10 werden gezogen</p>
+    </button>
     <button class="app-card" onclick="openGame('statistics')">
      <div class="app-symbol">▥</div><h3>Statistik</h3>
      <p>Deine bisherigen Roulette-Ergebnisse</p>
@@ -980,6 +1036,12 @@ function openGame(name){
  }else if(name==="chicken"){
   setPage("Chicken Cross","Fahrspuren überqueren · jederzeit auszahlen · virtuelle Chips");
   renderChicken();
+ }else if(name==="limbo"){
+  setPage("Limbo","Ziel-Multiplikator wählen · virtuelle Chips");
+  renderLimbo();
+ }else if(name==="keno"){
+  setPage("Keno","40 Zahlen · bis zu 10 wählen · virtuelle Chips");
+  renderKeno();
 }else if(name==="statistics"){
   setPage("Spielstatistik","Deine letzten Roulette-Ergebnisse");
   renderStatistics();
@@ -3019,6 +3081,186 @@ async function ckCashout(){
   ckFinish(data);ckUpdateRoad(false);
  }catch(e){ckErr(e)}
  ckBusy=false;ckRenderControls();
+}
+
+// ======================================
+// LIMBO (virtuelle Chips)
+// Das Ergebnis und die Kontobuchung kommen ausschließlich vom Supabase-Server (limbo_play).
+// ======================================
+const LB_RTP=0.90; // nur für die Anzeige der Gewinnchance; muss zu limbo_play in der SQL-Datei passen
+let lbBet=100, lbTarget=2, lbBusy=false, lbHist=[], lbMsg="";
+function lbMoney(v){return (Number(v)||0).toLocaleString("de-DE")+" Chips"}
+function lbFmt(x,d){return Number(x).toFixed(d).replace(".",",")}
+function lbParse(s){return Number(String(s).replace(",","."))}
+function lbSetBalance(b){
+ if(typeof b!=="number")return;
+ if(currentProfile)currentProfile.balance=b;
+ const el=document.getElementById("balanceValue");if(el)el.textContent=lbMoney(b);
+}
+function lbClampTarget(t){if(!Number.isFinite(t))return 2;return Math.min(1000,Math.max(1.01,Math.round(t*100)/100))}
+function renderLimbo(){
+ const area=document.getElementById("gameView");
+ lbMsg="";
+ area.innerHTML='<div class="lb-shell"><div class="lb-layout"><div class="lb-controls">'+
+  '<label>Wetteinsatz <span>10–2.000 Chips</span></label>'+
+  '<div class="lb-bet"><input id="lbBetInput" type="number" min="10" max="2000" step="1" value="'+lbBet+'"><button id="lbHalf">½</button><button id="lbDouble">2×</button></div>'+
+  '<button class="lb-btn" id="lbGo">Wetten</button>'+
+  '<label>Profit bei Gewinn <span id="lbProfitLbl"></span></label><div class="lb-field" id="lbProfit"></div>'+
+  '</div><div class="lb-stage"><div class="lb-hist" id="lbHist"></div><div class="lb-big" id="lbBig">1,00×</div>'+
+  '<div class="lb-panel"><div><label for="lbTargetInput">Ziel-Multiplikator</label><input id="lbTargetInput" value="'+lbFmt(lbTarget,2)+'" inputmode="decimal"></div>'+
+  '<div><label for="lbChanceInput">Gewinnchance (%)</label><input id="lbChanceInput" value="'+lbFmt(LB_RTP/lbTarget*100,4)+'" inputmode="decimal"></div></div>'+
+  '<div class="lb-msg" id="lbMsg">Wähle Einsatz und Ziel-Multiplikator und drücke „Wetten“.</div></div></div>'+
+  '<p class="lb-note">Virtuelle Chips, kein Geldwert. Je höher das Ziel, desto kleiner die Gewinnchance. Der Gewinn ist Einsatz × Ziel, der Maximalgewinn beträgt 500.000 Chips pro Runde.</p></div>';
+ const bet=document.getElementById("lbBetInput"),tg=document.getElementById("lbTargetInput"),ch=document.getElementById("lbChanceInput");
+ bet.oninput=()=>{lbBet=Number(bet.value);lbUpdateProfit()};
+ document.getElementById("lbHalf").onclick=()=>{lbBet=Math.max(10,Math.floor((Number(lbBet)||10)/2));bet.value=lbBet;lbUpdateProfit()};
+ document.getElementById("lbDouble").onclick=()=>{lbBet=Math.min(2000,(Number(lbBet)||10)*2);bet.value=lbBet;lbUpdateProfit()};
+ tg.oninput=()=>{const t=lbParse(tg.value);if(Number.isFinite(t)&&t>0){lbTarget=t;ch.value=lbFmt(LB_RTP/Math.min(1000,Math.max(1.01,t))*100,4);lbUpdateProfit()}};
+ tg.onblur=()=>{lbTarget=lbClampTarget(lbParse(tg.value));tg.value=lbFmt(lbTarget,2);ch.value=lbFmt(LB_RTP/lbTarget*100,4);lbUpdateProfit()};
+ ch.oninput=()=>{const c=lbParse(ch.value);if(Number.isFinite(c)&&c>0){lbTarget=lbClampTarget(LB_RTP*100/c);tg.value=lbFmt(lbTarget,2);lbUpdateProfit()}};
+ ch.onblur=()=>{ch.value=lbFmt(LB_RTP/lbTarget*100,4)};
+ document.getElementById("lbGo").onclick=lbPlay;
+ lbUpdateProfit();lbRenderHist();
+}
+function lbUpdateProfit(){
+ const el=document.getElementById("lbProfit");if(!el)return;
+ const t=lbClampTarget(lbTarget),bet=Number(lbBet)||0,pr=Math.floor(bet*t)-bet;
+ el.textContent="+"+lbMoney(pr);el.classList.toggle("pos",pr>0);
+ const l=document.getElementById("lbProfitLbl");if(l)l.textContent=lbFmt(t,2)+"×";
+}
+function lbRenderHist(){
+ const el=document.getElementById("lbHist");if(!el)return;
+ el.innerHTML=lbHist.slice(0,8).map(h=>'<span class="lb-h '+(h.win?"w":"l")+'">'+lbFmt(h.res,2)+'×</span>').join("");
+}
+function lbAnimate(res){
+ return new Promise(resolve=>{
+  const big=document.getElementById("lbBig");if(!big){resolve();return}
+  big.classList.remove("win","lose");
+  const dur=Math.min(1600,700+Math.log10(Math.max(res,1))*350),t0=performance.now(),L=Math.log(Math.max(res,1));
+  const step=now=>{
+   const t=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-t,3);
+   big.textContent=lbFmt(Math.exp(L*e),2)+"×";
+   if(t<1)requestAnimationFrame(step);else resolve();
+  };
+  requestAnimationFrame(step);
+ });
+}
+async function lbPlay(){
+ if(lbBusy)return;
+ const bet=Number(lbBet),target=lbClampTarget(lbTarget);
+ const msg=document.getElementById("lbMsg");
+ if(!Number.isSafeInteger(bet)||bet<10||bet>2000){msg.innerHTML='<strong class="lose">Der Einsatz muss zwischen 10 und 2.000 Chips liegen.</strong>';return}
+ if(Math.floor(bet*target)>500000){msg.innerHTML='<strong class="lose">Maximalgewinn 500.000 Chips: senke Einsatz oder Ziel.</strong>';return}
+ lbBusy=true;
+ const go=document.getElementById("lbGo");go.disabled=true;msg.textContent="…";
+ try{
+  const {data,error}=await supabaseClient.rpc("limbo_play",{p_bet:bet,p_target:target});
+  if(error)throw new Error(error.message);
+  if(!data||typeof data.result!=="number"||typeof data.balance!=="number")throw new Error("Ungültige Serverantwort. Bitte Kontostand prüfen.");
+  await lbAnimate(data.result);
+  const big=document.getElementById("lbBig");
+  if(big){big.textContent=lbFmt(data.result,2)+"×";big.classList.add(data.win?"win":"lose")}
+  lbSetBalance(data.balance);
+  lbHist.unshift({res:data.result,win:data.win});lbRenderHist();
+  msg.innerHTML=data.win?'<strong class="win">+'+lbMoney(data.payout)+'</strong>Ziel '+lbFmt(target,2)+'× erreicht · Kontostand '+lbMoney(data.balance)
+                       :'<strong class="lose">Ziel verfehlt</strong>Einsatz verloren (Ergebnis '+lbFmt(data.result,2)+'×) · Kontostand '+lbMoney(data.balance);
+ }catch(e){msg.innerHTML='<strong class="lose">Fehler</strong>'+String(e.message||e).replace(/</g,"&lt;")}
+ lbBusy=false;go.disabled=false;
+}
+
+// ======================================
+// KENO (virtuelle Chips)
+// Ziehung, Auszahlung und Kontobuchung kommen ausschließlich vom Supabase-Server (keno_play).
+// Die Tabellen unten müssen mit der SQL-Datei übereinstimmen.
+// ======================================
+const KN_TABLES={"low":{"1":[0,360],"2":[0,189,300],"3":[0,138,184,338],"4":[0,0,320,487,990],"5":[0,0,219,300,518,1135],"6":[0,0,168,212,329,611,1489],"7":[0,0,139,165,231,381,787,2104],"8":[0,0,0,255,336,521,942,2127,6374],"9":[0,0,0,199,247,356,601,1211,3021,10347],"10":[0,0,0,163,193,267,418,768,1730,4893,11916]},"medium":{"1":[0,360],"2":[0,161,487],"3":[0,0,484,1965],"4":[0,0,256,685,3561],"5":[0,0,171,353,1205,7781],"6":[0,0,0,415,1097,4662,37193],"7":[0,0,0,270,589,1932,10164,99983],"8":[0,0,0,195,366,990,4029,26387,100040],"9":[0,0,0,152,251,581,1969,9987,40030,99978],"10":[0,0,0,0,313,644,1858,6395,15989,39972,99867]},"high":{"1":[0,360],"2":[0,0,1560],"3":[0,0,400,2910],"4":[0,0,193,772,7942],"5":[0,0,0,549,3109,43556],"6":[0,0,0,288,1138,8780,165750],"7":[0,0,0,0,868,4669,48579,1000001],"8":[0,0,0,0,483,1993,14454,204800,1000032],"9":[0,0,0,0,308,1023,5681,56201,399999,1000029],"10":[0,0,0,0,0,933,4185,31704,159997,399975,999999]}};
+const KN_RISKS={low:"Niedrig",medium:"Mittel",high:"Hoch"};
+let knBet=100, knRisk="medium", knPicks=[], knBusy=false, knDraw=[], knShown=0, knHits=null, knMsg="";
+function knMoney(v){return (Number(v)||0).toLocaleString("de-DE")+" Chips"}
+function knX(c){const v=c/100;return (v>=100?v.toFixed(0):v>=10?v.toFixed(1):v.toFixed(2)).replace(".",",")+"×"}
+function knSetBalance(b){
+ if(typeof b!=="number")return;
+ if(currentProfile)currentProfile.balance=b;
+ const el=document.getElementById("balanceValue");if(el)el.textContent=knMoney(b);
+}
+function renderKeno(){
+ knDraw=[];knShown=0;knHits=null;knMsg="";
+ knRender();
+}
+function knRender(){
+ const area=document.getElementById("gameView");
+ const dis=knBusy?" disabled":"";
+ let tiles="";for(let n=1;n<=40;n++)tiles+='<button class="kn-tile" data-n="'+n+'"'+dis+'>'+n+'</button>';
+ area.innerHTML='<div class="kn-shell"><div class="kn-layout"><div class="kn-controls">'+
+  '<label>Wetteinsatz <span>10–2.000 Chips</span></label>'+
+  '<div class="kn-bet"><input id="knBetInput" type="number" min="10" max="2000" step="1" value="'+knBet+'"'+dis+'><button id="knHalf"'+dis+'>½</button><button id="knDouble"'+dis+'>2×</button></div>'+
+  '<label>Schwierigkeitsgrad</label>'+
+  '<select id="knRiskSel"'+dis+'>'+Object.keys(KN_RISKS).map(k=>'<option value="'+k+'"'+(k===knRisk?" selected":"")+'>'+KN_RISKS[k]+'</option>').join("")+'</select>'+
+  '<div class="kn-two"><button class="kn-btn grey" id="knRandom"'+dis+'>Zufällige Auswahl</button><button class="kn-btn grey" id="knClear"'+dis+'>Auswahl entfernen</button></div>'+
+  '<button class="kn-btn" id="knGo"'+(knBusy||!knPicks.length?" disabled":"")+'>Wetten</button>'+
+  '<label>Gewählte Zahlen <span>'+knPicks.length+' / 10</span></label>'+
+ '</div><div class="kn-stage"><div class="kn-grid" id="knGrid">'+tiles+'</div><div class="kn-chips" id="knChips"></div>'+
+  '<div class="kn-msg" id="knMsg">'+(knMsg||"Wähle 1 bis 10 Zahlen und drücke „Wetten“. Es werden 10 von 40 Zahlen gezogen.")+'</div></div></div>'+
+  '<p class="kn-note">Virtuelle Chips, kein Geldwert. Je mehr Zahlen du richtig hast, desto höher die Auszahlung. Maximalgewinn 500.000 Chips pro Runde.</p></div>';
+ knPaint();
+ document.getElementById("knGrid").querySelectorAll(".kn-tile").forEach(b=>b.onclick=()=>knToggle(Number(b.dataset.n)));
+ const bi=document.getElementById("knBetInput");bi.oninput=()=>{knBet=Number(bi.value)};
+ document.getElementById("knHalf").onclick=()=>{knBet=Math.max(10,Math.floor((Number(knBet)||10)/2));bi.value=knBet};
+ document.getElementById("knDouble").onclick=()=>{knBet=Math.min(2000,(Number(knBet)||10)*2);bi.value=knBet};
+ document.getElementById("knRiskSel").onchange=e=>{knRisk=e.target.value;knResetResult();knRender()};
+ document.getElementById("knRandom").onclick=()=>{
+  const all=[];for(let i=1;i<=40;i++)all.push(i);
+  for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
+  knPicks=all.slice(0,10).sort((a,b)=>a-b);knResetResult();knRender();
+ };
+ document.getElementById("knClear").onclick=()=>{knPicks=[];knResetResult();knRender()};
+ document.getElementById("knGo").onclick=knPlay;
+}
+function knResetResult(){knDraw=[];knShown=0;knHits=null;knMsg=""}
+function knToggle(n){
+ if(knBusy)return;
+ if(knDraw.length)knResetResult();
+ const i=knPicks.indexOf(n);
+ if(i>=0)knPicks.splice(i,1);else if(knPicks.length<10)knPicks.push(n);else return;
+ knRender();
+}
+function knPaint(){
+ const grid=document.getElementById("knGrid");if(!grid)return;
+ const shown=knDraw.slice(0,knShown);
+ grid.querySelectorAll(".kn-tile").forEach(b=>{
+  const n=Number(b.dataset.n),picked=knPicks.includes(n),drawn=shown.includes(n);
+  b.className="kn-tile"+(picked&&drawn?" hit":drawn?" drawn":picked?" sel":"");
+  b.innerHTML=(picked&&drawn)?'<b>◆</b><small>'+n+'</small>':String(n);
+ });
+ const chips=document.getElementById("knChips");
+ const k=knPicks.length;
+ if(!k){chips.innerHTML="";return}
+ const arr=KN_TABLES[knRisk][String(k)];
+ const fp=arr.findIndex(m=>m>0);
+ let html="";
+ if(fp>0)html+='<div class="kn-chip'+(knHits!==null&&knHits<fp?" on":"")+'"><span class="m">0,00×</span><span class="h">'+(fp===1?"0":"0–"+(fp-1))+' ◆</span></div>';
+ for(let h=Math.max(fp,0);h<=k;h++)html+='<div class="kn-chip'+(knHits===h?" on":"")+'"><span class="m">'+knX(arr[h])+'</span><span class="h">'+h+' ◆</span></div>';
+ chips.innerHTML=html;
+}
+async function knPlay(){
+ if(knBusy||!knPicks.length)return;
+ const bet=Number(knBet);
+ if(!Number.isSafeInteger(bet)||bet<10||bet>2000){document.getElementById("knMsg").innerHTML='<strong class="lose">Der Einsatz muss zwischen 10 und 2.000 Chips liegen.</strong>';return}
+ knBusy=true;knResetResult();knRender();
+ try{
+  const {data,error}=await supabaseClient.rpc("keno_play",{p_bet:bet,p_risk:knRisk,p_picks:knPicks});
+  if(error)throw new Error(error.message);
+  if(!data||!Array.isArray(data.draw)||typeof data.balance!=="number")throw new Error("Ungültige Serverantwort. Bitte Kontostand prüfen.");
+  knDraw=data.draw;
+  for(let i=1;i<=knDraw.length;i++){knShown=i;knPaint();await new Promise(r=>setTimeout(r,140))}
+  knHits=data.hits;knSetBalance(data.balance);
+  knMsg=data.payout>0?'<strong class="win">+'+knMoney(data.payout)+'</strong>'+data.hits+' Treffer · '+knX(Math.round(data.multiplier*100))+' · Kontostand '+knMoney(data.balance)
+                     :'<strong class="lose">Kein Gewinn</strong>'+data.hits+' Treffer · Einsatz verloren · Kontostand '+knMoney(data.balance);
+ }catch(e){knMsg='<strong class="lose">Fehler</strong>'+String(e.message||e).replace(/</g,"&lt;");knDraw=[];knShown=0}
+ knBusy=false;
+ const keepDraw=knDraw,keepShown=knShown,keepHits=knHits,keepMsg=knMsg;
+ knRender();knDraw=keepDraw;knShown=keepShown;knHits=keepHits;knMsg=keepMsg;knPaint();
+ document.getElementById("knMsg").innerHTML=knMsg;
 }
 
 // ======================================
