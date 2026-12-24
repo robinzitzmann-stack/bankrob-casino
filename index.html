@@ -562,8 +562,8 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 .fl-stat strong{display:block;color:#fff;font:bold 16px Arial}.fl-stat span{font:10px Arial;color:#8fa6b6;letter-spacing:.5px}
 .fl-stage{display:flex;flex-direction:column;align-items:center;min-width:0;background:#0f212e;border-radius:14px;padding:18px 12px}
 .fl-coin-wrap{perspective:900px;width:190px;height:190px;margin:8px auto 14px}
-.fl-coin{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 10px 14px #000a)}
-.fl-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:50%}
+.fl-coin{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.2,.7,.2,1)}
+.fl-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:50%;box-shadow:0 10px 18px #000a}
 .fl-face svg{width:100%;height:100%;display:block}
 .fl-back{transform:rotateY(180deg)}
 .fl-steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 12px;max-width:560px}
@@ -606,6 +606,87 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 .wl-result strong{font-size:17px}.wl-result .win{color:#6dffa8}.wl-result .lose{color:#ff9aa6}
 .wl-note{font:11px/1.6 Arial;color:#8ea4b5;margin:12px 4px 0}
 @media(max-width:800px){.wl-layout{grid-template-columns:1fr}.wl-stage{order:-1}.wl-controls{border-right:0;border-top:1px solid #2a343d}.wl-center{font-size:28px}}
+/* HIGH LOW */
+.hl-shell{background:#1a2128;border:1px solid #2a343d;border-radius:14px;padding:14px;max-width:1000px;margin:0 auto;box-shadow:0 12px 35px #0007}
+.hl-layout{display:grid;grid-template-columns:290px 1fr;background:#212a32;border-radius:12px;overflow:hidden}
+.hl-controls{background:#222b33;padding:14px;border-right:1px solid #2a343d}
+.hl-controls label{display:flex;justify-content:space-between;color:#8ea4b5;font:bold 12px Arial;margin:0 0 6px}
+.hl-bet{display:flex;background:#2f3b45;border-radius:8px;overflow:hidden}
+.hl-bet input{flex:1;min-width:0;padding:11px;margin:0;background:#171e24;color:#fff;border:1px solid #2f3b45;border-radius:8px 0 0 8px;font:15px Arial}
+.hl-bet button{background:#2f3b45;border:0;color:#fff;padding:0 13px;font:bold 13px Arial}
+.hl-bet button+button{border-left:1px solid #46555f}
+.hl-bet button:disabled,.hl-bet input:disabled{opacity:.5;cursor:not-allowed}
+.hl-btn{width:100%;padding:12px;border:0;border-radius:8px;font:bold 14px Arial;color:#fff;background:#2f3b45;margin-top:10px;display:flex;justify-content:center;gap:10px;align-items:center}
+.hl-btn.blue{background:#1475e1}.hl-btn.gold{background:#e7a900;color:#2a1d00}
+.hl-btn:disabled{opacity:.42;cursor:not-allowed}
+.hl-btn:not(:disabled):hover{filter:brightness(1.12)}
+.hl-btn small{font:bold 13px Arial;opacity:.9}
+.hl-total{margin-top:14px}
+.hl-field{background:#171e24;border:1px solid #2f3b45;border-radius:8px;padding:11px;color:#fff;font:bold 15px Arial}
+.hl-field.pos{color:#6dffa8}.hl-field.neg{color:#ff9aa6}
+.hl-stage{padding:20px 16px;background:#1a2128;min-width:0}
+.hl-table{display:flex;align-items:flex-start;justify-content:center;gap:clamp(14px,6vw,70px);margin-top:6px}
+.hl-side{width:76px;text-align:center;color:#5b6b77;font:bold 10px Arial;letter-spacing:.3px;padding-top:26px}
+.hl-slot{width:58px;height:86px;border:1.5px solid #3a4852;border-radius:8px;margin:0 auto 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:bold 16px Arial;color:#5b6b77}
+.hl-deck{position:relative;width:122px;height:176px}
+.hl-card{width:120px;height:160px;background:#fff;border-radius:9px;position:relative;box-shadow:0 3px 0 #d6dce1,0 6px 0 #c4ccd2,0 9px 0 #b0b9c1;color:#1c232a}
+.hl-card.red{color:#ff1d5a}
+.hl-rank{position:absolute;top:10px;left:16px;font:bold 40px Arial;line-height:1}
+.hl-suit{position:absolute;top:60px;left:13px;font-size:54px;line-height:1}
+.hl-card.pop{animation:hlPop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes hlPop{from{transform:rotateY(90deg) scale(.9);opacity:.2}to{transform:rotateY(0) scale(1);opacity:1}}
+.hl-boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:#212a32;border-radius:10px;padding:14px;margin-top:22px}
+.hl-boxes label{margin-bottom:6px}
+.hl-hist{margin-top:14px;background:#12181d;border-radius:10px;padding:14px 12px 10px;min-height:150px;display:flex;gap:10px;flex-wrap:wrap;align-content:flex-start}
+.hl-mini{width:64px;text-align:center}
+.hl-mini .hl-card{width:62px;height:88px;box-shadow:none;border-radius:6px;position:relative}
+.hl-mini .hl-rank{font-size:22px;top:6px;left:8px}.hl-mini .hl-suit{font-size:28px;top:34px;left:7px}
+.hl-badge{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:#2f3b45;color:#fff;font:bold 9px Arial;border-radius:8px;padding:1px 6px;z-index:2}
+.hl-tag{display:block;margin-top:6px;border-radius:10px;font:bold 9px Arial;padding:3px 2px;background:#2f3b45;color:#cfe3f0}
+.hl-tag.start{background:#1fe01f;color:#06210a}.hl-tag.win{background:#0d3a1f;color:#6dffa8}.hl-tag.lose{background:#4a1a22;color:#ff9aa6}
+.hl-msg{margin-top:12px;text-align:center;font:14px Arial;color:#cfe3f0;min-height:22px}
+.hl-msg strong{font-size:17px}.hl-msg .win{color:#6dffa8}.hl-msg .lose{color:#ff9aa6}
+.hl-note{font:11px/1.6 Arial;color:#8ea4b5;margin:12px 4px 0}
+@media(max-width:800px){.hl-layout{grid-template-columns:1fr}.hl-stage{order:-1}.hl-controls{border-right:0;border-top:1px solid #2a343d}.hl-boxes{grid-template-columns:1fr}.hl-side{width:60px}}
+/* DRAGON TOWER */
+.dt-shell{background:#1a2128;border:1px solid #2a343d;border-radius:14px;padding:14px;max-width:1000px;margin:0 auto;box-shadow:0 12px 35px #0007}
+.dt-layout{display:grid;grid-template-columns:290px 1fr;background:#212a32;border-radius:12px;overflow:hidden}
+.dt-controls{background:#222b33;padding:14px;border-right:1px solid #2a343d}
+.dt-controls label{display:flex;justify-content:space-between;color:#8ea4b5;font:bold 12px Arial;margin:12px 0 6px}
+.dt-controls label:first-child{margin-top:0}
+.dt-bet{display:flex;background:#2f3b45;border-radius:8px;overflow:hidden}
+.dt-bet input{flex:1;min-width:0;padding:11px;margin:0;background:#171e24;color:#fff;border:1px solid #2f3b45;border-radius:8px 0 0 8px;font:15px Arial}
+.dt-bet button{background:#2f3b45;border:0;color:#fff;padding:0 13px;font:bold 13px Arial}
+.dt-bet button+button{border-left:1px solid #46555f}
+.dt-bet button:disabled,.dt-bet input:disabled{opacity:.5;cursor:not-allowed}
+.dt-controls select{width:100%;padding:11px;margin:0;background:#171e24;color:#fff;border:1px solid #2f3b45;border-radius:8px;font:15px Arial}
+.dt-controls select:disabled{opacity:.5}
+.dt-btn{width:100%;padding:13px;border:0;border-radius:8px;font:bold 14px Arial;color:#fff;background:#1475e1;margin-top:14px}
+.dt-btn.gold{background:#e7a900;color:#2a1d00}
+.dt-btn:disabled{opacity:.45;cursor:not-allowed}
+.dt-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.dt-stat{background:#171e24;border:1px solid #2f3b45;border-radius:8px;padding:9px;text-align:center}
+.dt-stat strong{display:block;color:#fff;font:bold 15px Arial}.dt-stat span{font:10px Arial;color:#8ea4b5}
+.dt-stage{padding:16px;background:#1a2128;display:flex;flex-direction:column;align-items:center;min-width:0}
+.dt-tower{width:100%;max-width:520px;background:#12181d;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:7px}
+.dt-row{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:center}
+.dt-mult{text-align:center;font:bold 12px Arial;color:#6b7c88;background:#1a2128;border-radius:6px;padding:6px 2px}
+.dt-row.cur .dt-mult{color:#ffe36a}.dt-row.done .dt-mult{color:#6dffa8}
+.dt-tiles{display:grid;gap:7px}
+.dt-tile{height:46px;border:0;border-radius:8px;background:linear-gradient(#3b4a56,#2c3842);box-shadow:0 3px 0 #11171c;display:flex;align-items:center;justify-content:center;padding:0}
+.dt-tile svg{height:30px;width:auto;animation:dtPop .25s ease both}
+.dt-tile:disabled{cursor:default}
+.dt-row.cur .dt-tile:not(:disabled){background:linear-gradient(#52687a,#3e5160);box-shadow:0 3px 0 #11171c,0 0 10px #ffe36a33}
+.dt-row.cur .dt-tile:not(:disabled):hover{filter:brightness(1.2);transform:translateY(-2px)}
+.dt-tile.egg{background:#0d3a1f;box-shadow:inset 0 0 10px #2fe07a55}
+.dt-tile.dragon{background:#4a1a22;box-shadow:inset 0 0 12px #ff4a4a77}
+.dt-tile.ghost{background:#171e24;box-shadow:none}.dt-tile.ghost svg{opacity:.4}
+.dt-tile.lock{opacity:.55}
+@keyframes dtPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dt-msg{margin-top:12px;text-align:center;font:14px Arial;color:#cfe3f0;min-height:40px;width:100%;max-width:520px}
+.dt-msg strong{display:block;font-size:19px}.dt-msg .win{color:#6dffa8}.dt-msg .lose{color:#ff9aa6}
+.dt-note{font:11px/1.6 Arial;color:#8ea4b5;margin:12px 4px 0}
+@media(max-width:800px){.dt-layout{grid-template-columns:1fr}.dt-stage{order:-1}.dt-controls{border-right:0;border-top:1px solid #2a343d}}
 </style>
 </head>
 
@@ -714,6 +795,14 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
      <div class="app-symbol">◎</div><h3>Wheel</h3>
      <p>Glücksrad · Risiko und Segmente wählen</p>
     </button>
+    <button class="app-card" onclick="openGame('highlow')">
+     <div class="app-symbol">♠</div><h3>High Low</h3>
+     <p>Karten · höher, gleich oder niedriger</p>
+    </button>
+    <button class="app-card" onclick="openGame('dragon')">
+     <div class="app-symbol">▲</div><h3>Dragon Tower</h3>
+     <p>9 Etagen · Eier finden, Drachen meiden</p>
+    </button>
     <button class="app-card" onclick="openGame('statistics')">
      <div class="app-symbol">▥</div><h3>Statistik</h3>
      <p>Deine bisherigen Roulette-Ergebnisse</p>
@@ -810,6 +899,12 @@ function openGame(name){
  }else if(name==="wheel"){
   setPage("Wheel","Glücksrad · 10–50 Segmente · Rücklauf 95 % · virtuelle Chips");
   renderWheel();
+ }else if(name==="highlow"){
+  setPage("High Low","Karten · höher, gleich oder niedriger · Rücklauf 90 % · virtuelle Chips");
+  renderHighLow();
+ }else if(name==="dragon"){
+  setPage("Dragon Tower","9 Etagen · jederzeit auszahlen · Rücklauf 90 % · virtuelle Chips");
+  renderDragon();
 }else if(name==="statistics"){
   setPage("Spielstatistik","Deine letzten Roulette-Ergebnisse");
   renderStatistics();
@@ -2116,7 +2211,7 @@ function flSetBalance(b){
 function flFace(side){
  const heads=side==="heads";
  return '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="url(#flg-gold)" stroke="#8a6200" stroke-width="3"/><circle cx="50" cy="50" r="38" fill="none" stroke="#fff3b0" stroke-width="2" opacity=".7"/><circle cx="50" cy="50" r="42" fill="none" stroke="#8a6200" stroke-width="1" opacity=".6"/>'+
- '<text x="50" y="'+(heads?62:64)+'" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="'+(heads?44:46)+'" fill="#7a5200" stroke="#fff3b0" stroke-width=".8" paint-order="stroke">'+(heads?"♛":"1")+'</text>'+
+ '<text x="50" y="'+(heads?62:68)+'" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="'+(heads?44:58)+'" fill="#7a5200" stroke="#fff3b0" stroke-width=".8" paint-order="stroke">'+(heads?"♛":"1")+'</text>'+
  '<text x="50" y="82" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="9" letter-spacing="2" fill="#7a5200">'+(heads?"KOPF":"ZAHL")+'</text></svg>';
 }
 function flDefs(){
@@ -2322,6 +2417,273 @@ async function wlPlay(){
  }
  wlBusy=false;
  wlRenderAll();
+}
+
+// ======================================
+// HIGH LOW (virtuelle Chips)
+// Karten, Multiplikatoren und Kontobuchung kommen vom Supabase-Server.
+// ======================================
+const HL_RTP=0.90; // nur für die Anzeige vor der Wette; muss zu hilo_options in der SQL-Datei passen
+const HL_NAMES={1:"A",11:"J",12:"Q",13:"K"};
+const HL_SUITS=[{s:"♥",red:true},{s:"♦",red:true},{s:"♣",red:false},{s:"♠",red:false}];
+let hlRound=null, hlBusy=false, hlBet=100, hlPreview=null, hlMsg="", hlHist=[], hlAnim=false;
+function hlRand(){return {rank:1+Math.floor(Math.random()*13),suit:Math.floor(Math.random()*4)}}
+function hlMoney(v){return (Number(v)||0).toLocaleString("de-DE")+" Chips"}
+function hlX(v){return (Number(v)||0).toFixed(2).replace(".",",")+"×"}
+function hlPct(count){return (count/13*100).toFixed(2).replace(".",",")+"%"}
+function hlCardHTML(c,cls){
+ const s=HL_SUITS[c.suit];
+ return '<div class="hl-card'+(s.red?" red":"")+(cls?" "+cls:"")+'"><span class="hl-rank">'+(HL_NAMES[c.rank]||c.rank)+'</span><span class="hl-suit">'+s.s+'</span></div>';
+}
+function hlOptionsLocal(rank){
+ return {higher:rank<13?{count:13-rank,mult:HL_RTP*13/(13-rank)}:null,equal:{count:1,mult:HL_RTP*13},lower:rank>1?{count:rank-1,mult:HL_RTP*13/(rank-1)}:null};
+}
+function hlSetBalance(b){
+ if(typeof b!=="number")return;
+ if(currentProfile)currentProfile.balance=b;
+ const el=document.getElementById("balanceValue");if(el)el.textContent=hlMoney(b);
+}
+async function renderHighLow(){
+ const area=document.getElementById("gameView");
+ area.innerHTML='<div class="hl-shell" id="hlRoot"></div>';
+ hlMsg="";hlHist=[];hlAnim=false;
+ if(!hlPreview)hlPreview=hlRand();
+ hlRender();
+ try{
+  const {data,error}=await supabaseClient.rpc("hilo_get_active");
+  if(error)throw error;
+  hlRound=data?hlFromServer(data):null;
+  if(hlRound)hlBet=hlRound.bet;
+ }catch(e){hlRound=null;console.warn("hilo_get_active:",e.message||e)}
+ hlRender();
+}
+function hlFromServer(d){return {id:d.round_id,bet:d.bet,card:d.card,mult:Number(d.mult),wins:d.wins,skips:d.skips,history:d.history||[],options:d.options}}
+function hlRender(){
+ const root=document.getElementById("hlRoot");if(!root)return;
+ const active=!!hlRound;
+ const card=active?hlRound.card:hlPreview;
+ const opts=active?hlRound.options:hlOptionsLocal(card.rank);
+ const bet=active?hlRound.bet:(Number(hlBet)||0);
+ const mult=active?hlRound.mult:1;
+ const dis=hlBusy?" disabled":"";
+ const total=active?Math.floor(bet*mult)-bet:0;
+ const profit=(o)=>o?Math.floor(bet*mult*Number(o.mult))-bet:0;
+ const box=(label,o)=>{const pr=o?profit(o):0;return '<div><label>'+label+(o?' ('+hlX(o.mult)+')':'')+'</label><div class="hl-field '+(pr>0?"pos":pr<0?"neg":"")+'">'+(o?(pr>0?"+":"")+hlMoney(pr):"–")+'</div></div>'};
+ const choiceBtn=(key,label,icon,o)=>'<button class="hl-btn" id="hlC_'+key+'"'+((!active||hlBusy||!o)?" disabled":"")+'>'+label+' <small>'+icon+(o?" "+hlPct(o.count):" –")+'</small></button>';
+ const hist=active?hlRound.history:hlHist;
+ const tagOf=(h,i)=>i===0?'<span class="hl-tag start">Startkarte</span>':h.pick==="skip"?'<span class="hl-tag">Übersprungen</span>':'<span class="hl-tag '+(h.win?"win":"lose")+'">'+({higher:"Höher",equal:"Gleich",lower:"Niedriger"}[h.pick]||"")+'</span>';
+ const histHTML=hist.length?hist.map((h,i)=>'<div class="hl-mini"><div style="position:relative"><span class="hl-badge">'+(i+1)+'</span>'+hlCardHTML(h)+'</div>'+tagOf(h,i)+'</div>').join(""):'<span style="color:#5b6b77;font:12px Arial">Hier erscheinen die Karten dieser Runde.</span>';
+ root.innerHTML=
+ '<div class="hl-layout"><div class="hl-controls">'+
+  '<label>Wetteinsatz <span>10–2.000 Chips</span></label>'+
+  '<div class="hl-bet"><input id="hlBetInput" type="number" min="10" max="2000" step="1" value="'+hlBet+'"'+(active||hlBusy?" disabled":"")+'><button id="hlHalf"'+(active||hlBusy?" disabled":"")+'>½</button><button id="hlDouble"'+(active||hlBusy?" disabled":"")+'>2×</button></div>'+
+  (active
+   ?'<button class="hl-btn gold" id="hlCash"'+(hlBusy||hlRound.wins<1?" disabled":"")+'>Auszahlen'+(hlRound.wins>0?' · '+hlMoney(Math.min(500000,Math.floor(bet*mult))):"")+'</button>'
+   :'<button class="hl-btn blue" id="hlStart"'+dis+'>Wetten</button>')+
+  '<button class="hl-btn" id="hlSkip"'+dis+'>Karte überspringen »</button>'+
+  choiceBtn("higher","Höher","▲",opts.higher)+choiceBtn("equal","Gleich","=",opts.equal)+choiceBtn("lower","Niedriger","▼",opts.lower)+
+  '<div class="hl-total"><label>Gesamtgewinn <span>'+hlX(mult)+'</span></label><div class="hl-field '+(total>0?"pos":total<0?"neg":"")+'">'+(total>0?"+":"")+hlMoney(total)+'</div></div>'+
+ '</div>'+
+ '<div class="hl-stage"><div class="hl-table"><div class="hl-side"><div class="hl-slot"><span>K</span><span>↑</span></div>KÖNIG IST DIE HÖCHSTE KARTE</div>'+
+  '<div class="hl-deck">'+hlCardHTML(card,hlAnim?"pop":"")+'</div>'+
+  '<div class="hl-side"><div class="hl-slot"><span>A</span><span>↓</span></div>ASS IST DIE NIEDRIGSTE KARTE</div></div>'+
+  '<div class="hl-boxes">'+box("Gewinn über",opts.higher)+box("Gewinn Gleich",opts.equal)+box("Gewinn unter",opts.lower)+'</div>'+
+  '<div class="hl-hist">'+histHTML+'</div>'+
+  '<div class="hl-msg">'+(hlMsg||(active?"Tippe, ob die nächste Karte höher, gleich oder niedriger ist.":"Wähle deinen Einsatz und drücke „Wetten“."))+'</div>'+
+ '</div></div>'+
+ '<p class="hl-note">Virtuelle Chips, kein Geldwert. Rücklauf 90 %, Hausvorteil 10 %. Jede Karte wird unabhängig aus einem vollständigen Deck gezogen (Ass = niedrigste, König = höchste Karte). Maximalgewinn 500.000 Chips.</p>';
+ hlAnim=false;
+ const bi=document.getElementById("hlBetInput");if(bi)bi.oninput=()=>{hlBet=Number(bi.value)};
+ const hf=document.getElementById("hlHalf");if(hf)hf.onclick=()=>{hlBet=Math.max(10,Math.floor((Number(hlBet)||10)/2));hlRender()};
+ const dbl=document.getElementById("hlDouble");if(dbl)dbl.onclick=()=>{hlBet=Math.min(2000,(Number(hlBet)||10)*2);hlRender()};
+ const st=document.getElementById("hlStart");if(st)st.onclick=hlStart;
+ const ca=document.getElementById("hlCash");if(ca)ca.onclick=hlCashout;
+ document.getElementById("hlSkip").onclick=hlSkip;
+ ["higher","equal","lower"].forEach(k=>{const b=document.getElementById("hlC_"+k);if(b)b.onclick=()=>hlGuess(k)});
+}
+function hlErr(e){hlMsg='<strong class="lose">Fehler: '+String(e.message||e).replace(/</g,"&lt;")+'</strong>'}
+async function hlStart(){
+ if(hlBusy||hlRound)return;
+ const bet=Number(hlBet);
+ if(!Number.isSafeInteger(bet)||bet<10||bet>2000){hlMsg='<strong class="lose">Der Einsatz muss zwischen 10 und 2.000 Chips liegen.</strong>';hlRender();return}
+ hlBusy=true;hlMsg="";hlRender();
+ try{
+  const {data,error}=await supabaseClient.rpc("hilo_start",{p_bet:bet,p_rank:hlPreview.rank,p_suit:hlPreview.suit});
+  if(error)throw new Error(error.message);
+  if(!data||!data.round_id)throw new Error("Ungültige Serverantwort. Bitte Kontostand prüfen.");
+  hlHist=[];hlRound=hlFromServer(data);hlSetBalance(data.balance);
+ }catch(e){hlErr(e)}
+ hlBusy=false;hlRender();
+}
+function hlFinish(data,won){
+ hlHist=data.history||[];hlRound=null;hlPreview=data.card;hlSetBalance(data.balance);
+ hlMsg=won?'<strong class="win">+'+hlMoney(data.payout)+'</strong> · '+hlX(data.mult)+' · Kontostand '+hlMoney(data.balance)
+          :'<strong class="lose">Falsch getippt!</strong> Einsatz verloren · Kontostand '+hlMoney(data.balance);
+}
+async function hlGuess(choice){
+ if(hlBusy||!hlRound)return;
+ hlBusy=true;hlRender();
+ try{
+  const {data,error}=await supabaseClient.rpc("hilo_guess",{p_round_id:hlRound.id,p_choice:choice});
+  if(error)throw new Error(error.message);
+  if(!data||!data.status)throw new Error("Ungültige Serverantwort. Bitte Kontostand prüfen.");
+  hlAnim=true;
+  if(data.status==="active"){hlRound=hlFromServer(data);hlMsg='<strong class="win">Richtig!</strong> '+hlX(hlRound.mult)+' · mögliche Auszahlung '+hlMoney(data.payout)}
+  else hlFinish(data,data.status==="won");
+ }catch(e){hlErr(e)}
+ hlBusy=false;hlRender();
+}
+async function hlSkip(){
+ if(hlBusy)return;
+ if(!hlRound){hlPreview=hlRand();hlAnim=true;hlRender();return}
+ hlBusy=true;hlRender();
+ try{
+  const {data,error}=await supabaseClient.rpc("hilo_skip",{p_round_id:hlRound.id});
+  if(error)throw new Error(error.message);
+  hlRound=hlFromServer(data);hlAnim=true;hlMsg="";
+ }catch(e){hlErr(e)}
+ hlBusy=false;hlRender();
+}
+async function hlCashout(){
+ if(hlBusy||!hlRound||hlRound.wins<1)return;
+ hlBusy=true;hlRender();
+ try{
+  const {data,error}=await supabaseClient.rpc("hilo_cashout",{p_round_id:hlRound.id});
+  if(error)throw new Error(error.message);
+  hlFinish(data,true);
+ }catch(e){hlErr(e)}
+ hlBusy=false;hlRender();
+}
+
+// ======================================
+// DRAGON TOWER (virtuelle Chips)
+// Drachen-Positionen, Multiplikatoren und Kontobuchung liegen auf dem Supabase-Server.
+// ======================================
+const DT_RTP=0.90; // nur für die Anzeige der Etagen-Multiplikatoren; muss zu dragon_multiplier (SQL) passen
+const DT_DIFFS={easy:{n:4,bad:1,label:"Leicht"},medium:{n:3,bad:1,label:"Mittel"},hard:{n:2,bad:1,label:"Schwer"},expert:{n:3,bad:2,label:"Experte"},master:{n:4,bad:3,label:"Meister"}};
+const DT_ROWS=9;
+let dtRound=null, dtBusy=false, dtBet=100, dtDiff="easy", dtMsg="", dtEnd=null;
+function dtMoney(v){return (Number(v)||0).toLocaleString("de-DE")+" Chips"}
+function dtX(v){return (Number(v)||0).toFixed(2).replace(".",",")+"×"}
+function dtMult(diff,rows){const d=DT_DIFFS[diff];return rows<=0?1:Math.round(DT_RTP*Math.pow(d.n/(d.n-d.bad),rows)*10000)/10000}
+function dtSetBalance(b){
+ if(typeof b!=="number")return;
+ if(currentProfile)currentProfile.balance=b;
+ const el=document.getElementById("balanceValue");if(el)el.textContent=dtMoney(b);
+}
+function dtEggSvg(){return '<svg viewBox="0 0 40 52"><ellipse cx="20" cy="30" rx="15" ry="19" fill="url(#dtg-egg)" stroke="#8a6200" stroke-width="2"/><ellipse cx="14" cy="22" rx="4" ry="6" fill="#fff" opacity=".55" transform="rotate(-20 14 22)"/><circle cx="25" cy="36" r="2.4" fill="#b57a00" opacity=".7"/><circle cx="15" cy="40" r="1.8" fill="#b57a00" opacity=".7"/><circle cx="26" cy="25" r="1.6" fill="#b57a00" opacity=".7"/></svg>'}
+function dtDragonSvg(){return '<svg viewBox="0 0 64 56"><path d="M12 22 L6 4 L22 14 M52 22 L58 4 L42 14" fill="#d9b36a" stroke="#7a5a1a" stroke-width="2" stroke-linejoin="round"/><path d="M10 28 Q32 6 54 28 L50 44 Q32 56 14 44 Z" fill="#2e9d57" stroke="#14502a" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="22" cy="28" rx="6" ry="4" fill="#ffd23a" transform="rotate(14 22 28)"/><ellipse cx="42" cy="28" rx="6" ry="4" fill="#ffd23a" transform="rotate(-14 42 28)"/><rect x="21" y="24" width="2.6" height="8" rx="1" fill="#111" transform="rotate(14 22 28)"/><rect x="40.6" y="24" width="2.6" height="8" rx="1" fill="#111" transform="rotate(-14 42 28)"/><circle cx="28" cy="38" r="1.8" fill="#14502a"/><circle cx="36" cy="38" r="1.8" fill="#14502a"/><path d="M22 44 L25 48 L28 44 M36 44 L39 48 L42 44" fill="#fff" stroke="#14502a" stroke-width="1"/></svg>'}
+function dtDefs(){return '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="dtg-egg" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fffbe0"/><stop offset=".5" stop-color="#ffd86a"/><stop offset="1" stop-color="#d99a1c"/></radialGradient></defs></svg>'}
+async function renderDragon(){
+ const area=document.getElementById("gameView");
+ area.innerHTML='<div class="dt-shell" id="dtRoot"></div>';
+ dtMsg="";dtEnd=null;
+ dtRender();
+ try{
+  const {data,error}=await supabaseClient.rpc("dragon_get_active");
+  if(error)throw error;
+  dtRound=data?{id:data.round_id,bet:data.bet,diff:data.difficulty,rows:data.rows_done,picks:data.picks||[],multiplier:Number(data.multiplier),next:Number(data.next_multiplier)}:null;
+  if(dtRound){dtBet=dtRound.bet;dtDiff=dtRound.diff}
+ }catch(e){dtRound=null;console.warn("dragon_get_active:",e.message||e)}
+ dtRender();
+}
+function dtRender(){
+ const root=document.getElementById("dtRoot");if(!root)return;
+ const active=!!dtRound;
+ const diff=active?dtRound.diff:dtDiff, d=DT_DIFFS[diff];
+ const rows=active?dtRound.rows:(dtEnd?dtEnd.rows:0);
+ const picks=active?dtRound.picks:(dtEnd?dtEnd.picks:[]);
+ const lock=active||dtBusy;
+ let tower="";
+ for(let r=DT_ROWS-1;r>=0;r--){
+  const isCur=active&&r===rows, isDone=r<rows||(!!dtEnd&&!active&&r<rows);
+  let tiles="";
+  for(let t=0;t<d.n;t++){
+   let cls="dt-tile",inner="",disabled=" disabled";
+   if(active){
+    if(r<rows){if(picks[r]===t){cls+=" egg";inner=dtEggSvg()}else cls+=" ghost"}
+    else if(r===rows){if(!dtBusy)disabled=""}
+    else cls+=" lock";
+   }else if(dtEnd){
+    const bad=(dtEnd.tower[r]||[]).includes(t);
+    if(bad){cls+=(picks[r]===t?" dragon":" ghost");inner=dtDragonSvg()}
+    else if(picks[r]===t&&r<(dtEnd.won?rows:rows)){cls+=" egg";inner=dtEggSvg()}
+    else cls+=" ghost";
+   }else cls+=" lock";
+   tiles+='<button class="'+cls+'" data-r="'+r+'" data-t="'+t+'"'+disabled+'>'+inner+'</button>';
+  }
+  tower+='<div class="dt-row'+(isCur?" cur":"")+(isDone?" done":"")+'"><div class="dt-mult">'+dtX(dtMult(diff,r+1))+'</div><div class="dt-tiles" style="grid-template-columns:repeat('+d.n+',1fr)">'+tiles+'</div></div>';
+ }
+ const potential=active&&rows>0?Math.min(500000,Math.floor(dtRound.bet*dtRound.multiplier)):0;
+ root.innerHTML=dtDefs()+
+ '<div class="dt-layout"><div class="dt-controls">'+
+  '<label>Wetteinsatz <span>10–2.000 Chips</span></label>'+
+  '<div class="dt-bet"><input id="dtBetInput" type="number" min="10" max="2000" step="1" value="'+dtBet+'"'+(lock?" disabled":"")+'><button id="dtHalf"'+(lock?" disabled":"")+'>½</button><button id="dtDouble"'+(lock?" disabled":"")+'>2×</button></div>'+
+  '<label>Schwierigkeitsgrad</label>'+
+  '<select id="dtDiffSel"'+(lock?" disabled":"")+'>'+Object.keys(DT_DIFFS).map(k=>'<option value="'+k+'"'+(k===diff?" selected":"")+'>'+DT_DIFFS[k].label+' ('+DT_DIFFS[k].n+' Felder, '+DT_DIFFS[k].bad+' Drache'+(DT_DIFFS[k].bad>1?"n":"")+')</option>').join("")+'</select>'+
+  (active
+   ?'<button class="dt-btn gold" id="dtCash"'+(dtBusy||rows<1?" disabled":"")+'>Auszahlen'+(rows>0?" · "+dtMoney(potential):"")+'</button>'
+   :'<button class="dt-btn" id="dtStart"'+(dtBusy?" disabled":"")+'>Wetten</button>')+
+  '<div class="dt-stats"><div class="dt-stat"><strong>'+(active?dtX(dtRound.multiplier):"–")+'</strong><span>MULTIPLIKATOR</span></div>'+
+  '<div class="dt-stat"><strong>'+(active?dtX(dtRound.next):dtX(dtMult(diff,1)))+'</strong><span>NÄCHSTE ETAGE</span></div>'+
+  '<div class="dt-stat"><strong>'+rows+' / '+DT_ROWS+'</strong><span>ETAGEN</span></div>'+
+  '<div class="dt-stat"><strong>'+(active?dtMoney(dtRound.bet):"–")+'</strong><span>EINSATZ</span></div></div>'+
+ '</div>'+
+ '<div class="dt-stage"><div class="dt-tower">'+tower+'</div>'+
+  '<div class="dt-msg">'+(dtMsg||(active?"Wähle auf der markierten Etage ein Feld. Ein Ei bringt dich nach oben, ein Drache beendet die Runde.":"Wähle Einsatz und Schwierigkeit und drücke „Wetten“."))+'</div></div></div>'+
+ '<p class="dt-note">Virtuelle Chips, kein Geldwert. Rücklauf 90 %, Hausvorteil 10 %. Die Drachen werden vom Server bestimmt und erst am Rundenende gezeigt. Maximalgewinn 500.000 Chips pro Runde.</p>';
+ const bi=document.getElementById("dtBetInput");if(bi)bi.oninput=()=>{dtBet=Number(bi.value)};
+ const hf=document.getElementById("dtHalf");if(hf)hf.onclick=()=>{dtBet=Math.max(10,Math.floor((Number(dtBet)||10)/2));dtRender()};
+ const dbl=document.getElementById("dtDouble");if(dbl)dbl.onclick=()=>{dtBet=Math.min(2000,(Number(dtBet)||10)*2);dtRender()};
+ const ds=document.getElementById("dtDiffSel");if(ds)ds.onchange=e=>{dtDiff=e.target.value;dtEnd=null;dtMsg="";dtRender()};
+ const sb=document.getElementById("dtStart");if(sb)sb.onclick=dtStart;
+ const cb=document.getElementById("dtCash");if(cb)cb.onclick=dtCashout;
+ root.querySelectorAll(".dt-tile:not(:disabled)").forEach(b=>b.onclick=()=>dtPick(Number(b.dataset.t)));
+}
+function dtErr(e){dtMsg='<strong class="lose">Fehler</strong>'+String(e.message||e).replace(/</g,"&lt;")}
+async function dtStart(){
+ if(dtBusy||dtRound)return;
+ const bet=Number(dtBet);
+ if(!Number.isSafeInteger(bet)||bet<10||bet>2000){dtMsg='<strong class="lose">Ungültiger Einsatz</strong>Der Einsatz muss zwischen 10 und 2.000 Chips liegen.';dtRender();return}
+ dtBusy=true;dtMsg="";dtRender();
+ try{
+  const {data,error}=await supabaseClient.rpc("dragon_start",{p_bet:bet,p_diff:dtDiff});
+  if(error)throw new Error(error.message);
+  if(!data||!data.round_id)throw new Error("Ungültige Serverantwort. Bitte Kontostand prüfen.");
+  dtEnd=null;dtRound={id:data.round_id,bet:data.bet,diff:data.difficulty,rows:0,picks:[],multiplier:1,next:Number(data.next_multiplier)};
+  dtSetBalance(data.balance);
+ }catch(e){dtErr(e)}
+ dtBusy=false;dtRender();
+}
+function dtFinish(data){
+ const won=data.status==="won";
+ dtEnd={tower:data.tower||[],picks:data.picks||[],rows:data.rows_done,won};
+ dtRound=null;dtSetBalance(data.balance);
+ dtMsg=won?'<strong class="win">+'+dtMoney(data.payout)+'</strong>'+dtX(data.multiplier)+' · Kontostand '+dtMoney(data.balance)
+          :'<strong class="lose">Drache getroffen!</strong>Einsatz verloren · Kontostand '+dtMoney(data.balance);
+}
+async function dtPick(tile){
+ if(dtBusy||!dtRound)return;
+ dtBusy=true;dtRender();
+ try{
+  const {data,error}=await supabaseClient.rpc("dragon_pick",{p_round_id:dtRound.id,p_tile:tile});
+  if(error)throw new Error(error.message);
+  if(!data||!data.status)throw new Error("Ungültige Serverantwort. Bitte Kontostand prüfen.");
+  if(data.status==="active"){dtRound.rows=data.rows_done;dtRound.picks=data.picks||[];dtRound.multiplier=Number(data.multiplier);dtRound.next=Number(data.next_multiplier);dtMsg=""}
+  else dtFinish(data);
+ }catch(e){dtErr(e)}
+ dtBusy=false;dtRender();
+}
+async function dtCashout(){
+ if(dtBusy||!dtRound||dtRound.rows<1)return;
+ dtBusy=true;dtRender();
+ try{
+  const {data,error}=await supabaseClient.rpc("dragon_cashout",{p_round_id:dtRound.id});
+  if(error)throw new Error(error.message);
+  if(!data||data.status!=="won")throw new Error("Ungültige Serverantwort. Bitte Kontostand prüfen.");
+  dtFinish(data);
+ }catch(e){dtErr(e)}
+ dtBusy=false;dtRender();
 }
 
 // ======================================
