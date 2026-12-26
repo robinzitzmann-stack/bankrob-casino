@@ -825,6 +825,36 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 .chip-1000{background:#7a5a00;border-color:#ffd23a}
 .board-chip-marker.chip-1000{background:#7a5a00;border-color:#ffd23a}
 @media(max-width:800px){.pk-layout{grid-template-columns:1fr}.pk-stage{order:-1}.pk-controls{border-right:0;border-top:1px solid #2a343d}}
+/* LIVE-TICKER, TOASTS, GESCHENKE, RANG, EFFEKTE */
+.ticker{position:sticky;top:72px;z-index:19;height:30px;background:#0c140e;border-bottom:1px solid #2d3d2f;overflow:hidden;display:flex;align-items:center}
+.ticker-label{flex:0 0 auto;background:#a52a30;color:#fff;font:bold 10px Arial;letter-spacing:2px;padding:0 10px;height:100%;display:flex;align-items:center;z-index:2}
+.ticker-view{flex:1;overflow:hidden;position:relative;height:100%}
+.ticker-track{position:absolute;white-space:nowrap;top:0;height:100%;display:flex;align-items:center;font:12px Arial;color:#cdd8c9;animation:tickerMove 60s linear infinite}
+.ticker-track:hover{animation-play-state:paused}
+.ticker-track span.it{padding:0 26px;position:relative}
+.ticker-track span.it:after{content:"◆";position:absolute;right:-4px;color:#5d6e5a;font-size:8px}
+.tk-win{color:#6ed78a;font-weight:bold}.tk-lose{color:#ff8585;font-weight:bold}
+@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#toastBox{position:fixed;top:84px;right:14px;z-index:2500;display:flex;flex-direction:column;gap:8px;max-width:min(360px,calc(100vw - 28px))}
+.toast{background:#1b2b20;border:1px solid var(--gold);border-radius:10px;padding:12px 14px;font:13px/1.5 Arial;color:var(--text);box-shadow:0 6px 24px #000a;animation:toastIn .3s ease both}
+.toast b{color:var(--goldlight)}
+@keyframes toastIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+#giftModal{position:fixed;inset:0;z-index:2600;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px}
+.gift-card{width:min(400px,100%);background:var(--panel);border:1px solid var(--gold);border-radius:12px;padding:22px}
+.gift-card h2{margin-bottom:6px}.gift-card p{color:var(--muted);font:12px Arial;margin-bottom:6px}
+.gift-card input{margin-bottom:8px}
+.gift-actions{display:flex;gap:8px;margin-top:10px}.gift-actions button{flex:1}
+.rank-box{margin-top:10px;padding-top:10px;border-top:1px solid #3a5a42}
+.rank-name{font:bold 14px Arial;color:var(--goldlight)}
+.rank-sub{font:11px Arial;color:#b9c5b5;margin:3px 0 6px}
+.rank-bar{height:6px;background:#12301c;border-radius:6px;overflow:hidden}.rank-bar>div{height:100%;background:linear-gradient(90deg,#b99a57,#e5d49f);transition:width .6s}
+.rank-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.rank-badges span{font:10px Arial;background:#12301c;border:1px solid #3d6a49;border-radius:10px;padding:2px 7px;color:#cfe3d0}
+#balanceValue{transition:color .3s,text-shadow .3s}
+#balanceValue.bal-up{color:#6ed78a;text-shadow:0 0 14px #36d36a}
+#balanceValue.bal-down{color:#ff8585;text-shadow:0 0 14px #e04040}
+#confettiCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:3000;pointer-events:none}
+@media(max-width:650px){#toastBox{top:110px}}
 </style>
 </head>
 
@@ -836,9 +866,11 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
  </div>
  <div class="header-right">
   <span>VIRTUELLES SCHULPROJEKT</span>
+  <button id="muteBtn" class="dark-button" onclick="toggleMute()" aria-label="Ton an oder aus">🔊</button>
   <button id="logoutButton" class="dark-button hidden" onclick="logout()">Abmelden</button>
  </div>
 </header>
+<div id="tickerBar" class="ticker hidden"><div class="ticker-label">LIVE</div><div class="ticker-view"><div class="ticker-track" id="tickerTrack"></div></div></div>
 
 <div id="authArea">
  <h1>BANKROB CASINO</h1>
@@ -868,6 +900,7 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
    <div class="account-label">VERFÜGBARES SPIELGELD</div>
    <div class="account-balance" id="balanceValue">0 €</div>
    <div class="account-name" id="usernameDisplay"></div>
+   <div id="rankBox"></div>
    <label>Gutscheincode</label>
    <input id="voucherInput" placeholder="BANK-XXXX-XXXX" maxlength="30">
    <button class="gold-button" id="redeemButton" onclick="redeemVoucher()">Code einlösen</button>
@@ -875,6 +908,7 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
   </div>
   <div class="side-heading">SPIELHALLE</div>
   <button class="side-button active" onclick="showHome()"><span class="side-icon">⌂</span> Spielhalle</button>
+  <button class="side-button" onclick="openGift()"><span class="side-icon">♥</span> Chips verschenken</button>
   <div id="adminSidebar" class="hidden">
    <div class="side-heading">ADMINISTRATION</div>
    <button class="side-button" onclick="openAdminApp('vouchers')"><span class="side-icon">▤</span> Gutscheine</button>
@@ -975,6 +1009,18 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 
 <footer>BANKROB CASINO · SCHULPROJEKT · AUSSCHLIESSLICH VIRTUELLES SPIELGELD</footer>
 
+<div id="toastBox"></div>
+<div id="giftModal" class="hidden" onclick="if(event.target===this)closeGift()">
+ <div class="gift-card">
+  <h2>Chips verschenken</h2>
+  <p>Schick einem Freund bis zu 1.000 virtuelle Chips, zum Beispiel wenn er gerade bei 0 ist.</p>
+  <label>Benutzername des Empfängers</label><input id="giftTo" maxlength="20" autocomplete="off">
+  <label>Betrag (1–1.000)</label><input id="giftAmount" type="number" min="1" max="1000" value="50">
+  <label>Kleine Nachricht (optional)</label><input id="giftText" maxlength="80" placeholder="Viel Glück!">
+  <div class="gift-actions"><button class="dark-button" onclick="closeGift()">Abbrechen</button><button class="main-button" id="giftSend" onclick="sendGift()">Verschenken</button></div>
+  <div id="giftMsgBox" class="message"></div>
+ </div>
+</div>
 <script>
 // ======================================
 // SUPABASE
@@ -1122,6 +1168,7 @@ async function loadDashboard(session){
  document.getElementById("appShell").classList.remove("hidden");
  document.getElementById("logoutButton").classList.remove("hidden");
  document.getElementById("balanceValue").textContent=money(profile.balance);
+ socialInit();
  document.getElementById("usernameDisplay").textContent="Angemeldet als "+profile.username;
  document.getElementById("adminSidebar").classList.toggle("hidden",profile.role!=="admin");
  showHome();
@@ -1139,6 +1186,7 @@ async function logout(){
  const {error}=await supabaseClient.auth.signOut();
  if(error){alert(error.message);return;}
  currentProfile=null;currentBets=[];previousBets=[];
+ socialStop();
  bjRound=null;bjShoe=[];
  document.getElementById("appShell").classList.add("hidden");
  document.getElementById("authArea").classList.remove("hidden");
@@ -3295,6 +3343,232 @@ async function knPlay(){
  knRender();knDraw=keepDraw;knShown=keepShown;knHits=keepHits;knMsg=keepMsg;knPaint();
  document.getElementById("knMsg").innerHTML=knMsg;
 }
+
+// ======================================
+// LIVE-TICKER · GESCHENKE · RÄNGE · SOUNDS · ANIMATIONEN
+// ======================================
+function socEsc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+// ---------- Sounds (werden im Browser erzeugt, keine Dateien nötig) ----------
+let sndCtx=null, sndMuted=false;
+try{sndMuted=localStorage.getItem("bankrob_mute")==="1"}catch(e){}
+function sndEnsure(){
+ if(!sndCtx){try{sndCtx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}
+ if(sndCtx.state==="suspended")sndCtx.resume();
+ return sndCtx;
+}
+function sndTone(freq,dur,type,vol,delay,slideTo){
+ const c=sndCtx,t=c.currentTime+(delay||0),o=c.createOscillator(),g=c.createGain();
+ o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+ if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.05,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+0.02);
+}
+function sndNoise(dur,vol,delay,freq){
+ const c=sndCtx,n=Math.floor(c.sampleRate*dur),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+ const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime+(delay||0);
+ f.type="bandpass";f.frequency.value=freq||2500;g.gain.value=vol||0.06;
+ s.buffer=buf;s.connect(f);f.connect(g);g.connect(c.destination);s.start(t);
+}
+const SND={
+ click:()=>sndTone(620,0.035,"square",0.025),
+ coin:()=>{sndTone(988,0.07,"square",0.03);sndTone(1319,0.16,"square",0.03,0.07)},
+ win:()=>[523,659,784].forEach((f,i)=>sndTone(f,0.18,"triangle",0.07,i*0.08)),
+ big:()=>[523,659,784,1047,1319,1568].forEach((f,i)=>sndTone(f,0.22,"triangle",0.08,i*0.08)),
+ lose:()=>sndTone(220,0.28,"sawtooth",0.035,0,110),
+ shuffle:()=>{for(let i=0;i<9;i++)sndNoise(0.05,0.05,i*0.045,2200+(i%3)*500)},
+ rank:()=>[392,494,587,784,988].forEach((f,i)=>sndTone(f,0.25,"triangle",0.08,i*0.1))
+};
+function playSound(n){if(sndMuted)return;if(!sndEnsure())return;try{SND[n]()}catch(e){}}
+function updateMuteButton(){const b=document.getElementById("muteBtn");if(b){b.textContent=sndMuted?"🔇":"🔊";b.title=sndMuted?"Ton einschalten":"Ton ausschalten"}}
+function toggleMute(){
+ sndMuted=!sndMuted;
+ try{localStorage.setItem("bankrob_mute",sndMuted?"1":"0")}catch(e){}
+ updateMuteButton();
+ if(!sndMuted)playSound("coin");
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest&&e.target.closest("button");
+ if(!b||b.id==="muteBtn"||b.disabled)return;
+ if(b.classList.contains("bj-deal"))playSound("shuffle");else playSound("click");
+},true);
+// ---------- Toasts ----------
+function toast(html,ms){
+ const box=document.getElementById("toastBox");if(!box)return;
+ const t=document.createElement("div");t.className="toast";t.innerHTML=html;box.appendChild(t);
+ setTimeout(()=>{t.style.transition="opacity .4s";t.style.opacity="0";setTimeout(()=>t.remove(),450)},ms||6000);
+}
+// ---------- Konfetti ----------
+function celebrate(){
+ if(document.getElementById("confettiCanvas"))return;
+ const cv=document.createElement("canvas");cv.id="confettiCanvas";document.body.appendChild(cv);
+ const ctx=cv.getContext("2d");let W=cv.width=window.innerWidth,H=cv.height=window.innerHeight;
+ const cols=["#e2c984","#6ed78a","#ff6b6b","#7fd0ff","#c58bff","#ffffff"];
+ const ps=[];for(let i=0;i<140;i++)ps.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+3,c:cols[i%cols.length],a:Math.random()*6,va:(Math.random()-.5)*.4});
+ const t0=performance.now();
+ (function frame(now){
+  const t=now-t0;ctx.clearRect(0,0,W,H);
+  ps.forEach(p=>{p.vy+=0.38;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.globalAlpha=Math.max(0,1-t/2600);ctx.fillRect(-p.r,-p.r/2,p.r*2,p.r);ctx.restore()});
+  if(t<2600)requestAnimationFrame(frame);else cv.remove();
+ })(t0);
+}
+// ---------- Kontostand: hochzählen, aufleuchten, Töne ----------
+let balShown=null, balSuppress=false, balRaf=null, balFlashTimer=null, lastBet=0, statsTimer=null;
+const balEl=document.getElementById("balanceValue");
+function parseBal(t){const m=String(t).trim().match(/^(-?)([\d.]+)\s*(.*)$/);if(!m)return null;return {v:Number(m[2].replace(/\./g,""))*(m[1]?-1:1),suffix:m[3]?" "+m[3]:""}}
+function fmtBal(v,suffix){return (v<0?"-":"")+Math.abs(Math.round(v)).toLocaleString("de-DE")+suffix}
+const balObs=new MutationObserver(()=>{
+ const p=parseBal(balEl.textContent);if(!p)return;
+ if(balSuppress||balShown===null){balSuppress=false;balShown=p.v;return}
+ if(p.v===balShown)return;
+ animateBalance(balShown,p.v,p.suffix);
+});
+function balObserve(){balObs.observe(balEl,{childList:true,characterData:true,subtree:true})}
+balObserve();
+function balWrite(text){balObs.disconnect();balEl.textContent=text;balObserve()}
+function animateBalance(from,to,suffix){
+ if(balRaf)cancelAnimationFrame(balRaf);
+ const delta=to-from,t0=performance.now(),dur=Math.min(1100,450+Math.abs(delta)/20);
+ balEl.classList.remove("bal-up","bal-down");void balEl.offsetWidth;balEl.classList.add(delta>0?"bal-up":"bal-down");
+ if(balFlashTimer)clearTimeout(balFlashTimer);balFlashTimer=setTimeout(()=>balEl.classList.remove("bal-up","bal-down"),dur+500);
+ if(delta>0){
+  const big=delta>=Math.max(3000,8*lastBet);
+  playSound(big?"big":"win");if(big)celebrate();
+ }
+ const step=now=>{
+  const t=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-t,3),v=from+delta*e;
+  balShown=v;balWrite(fmtBal(v,suffix));
+  if(t<1)balRaf=requestAnimationFrame(step);else{balShown=to;balWrite(fmtBal(to,suffix));balRaf=null;socialQueueStats()}
+ };
+ balRaf=requestAnimationFrame(step);
+}
+// rpc beobachten: letzten Einsatz merken (für "großer Gewinn") und Verlust-Ton
+(function(){
+ const orig=supabaseClient.rpc.bind(supabaseClient);
+ supabaseClient.rpc=function(name,args){
+  if(args){
+   if(typeof args.p_bet==="number")lastBet=args.p_bet;
+   else if(typeof args.p_main_bet==="number")lastBet=args.p_main_bet+(args.p_side_bet||0);
+   else if(Array.isArray(args.p_bets))lastBet=args.p_bets.reduce((s,b)=>s+(Number(b.amount)||0),0);
+  }
+  return Promise.resolve(orig(name,args)).then(res=>{
+   try{
+    const d=res&&res.data;
+    if(d&&typeof d==="object"&&!Array.isArray(d)){
+     if(d.status==="lost"||(typeof d.payout==="number"&&d.payout===0&&Number(d.bet)>0)||(d.win===false&&typeof d.payout==="number"))setTimeout(()=>playSound("lose"),250);
+    }
+   }catch(e){}
+   return res;
+  });
+ };
+})();
+// ---------- Ränge und Abzeichen ----------
+const RANKS=[{n:"Rookie",min:0,i:"♟"},{n:"Zocker",min:50,i:"♠"},{n:"Highroller",min:250,i:"♛"},{n:"Bankrob-Legende",min:1000,i:"★"}];
+let socStats=null, socTimers=[];
+function rankIndex(r){let k=0;RANKS.forEach((x,i)=>{if(r>=x.min)k=i});return k}
+function renderRank(announce){
+ const box=document.getElementById("rankBox");if(!box||!socStats)return;
+ const rounds=Number(socStats.rounds)||0,k=rankIndex(rounds),cur=RANKS[k],next=RANKS[k+1];
+ const pct=next?Math.min(100,Math.round((rounds-cur.min)/(next.min-cur.min)*100)):100;
+ const badges=[];
+ if(socStats.wins>=1)badges.push("Erster Gewinn");
+ if(Number(socStats.best_win)>=5000)badges.push("Großgewinn");
+ if(Number(socStats.gifts_sent)>=1)badges.push("Spender");
+ if(rounds>=100)badges.push("100 Runden");
+ box.innerHTML='<div class="rank-box"><div class="rank-name">'+cur.i+' '+cur.n+'</div><div class="rank-sub">'+rounds.toLocaleString("de-DE")+' Runden'+(next?' · noch '+(next.min-rounds).toLocaleString("de-DE")+' bis '+next.n:' · höchster Rang')+'</div><div class="rank-bar"><div style="width:'+pct+'%"></div></div>'+(badges.length?'<div class="rank-badges">'+badges.map(b=>'<span>'+socEsc(b)+'</span>').join("")+'</div>':"")+'</div>';
+ if(announce&&currentProfile){
+  const key="bankrob_rank_"+currentProfile.id;let last=-1;
+  try{const s=localStorage.getItem(key);if(s!==null)last=Number(s)}catch(e){}
+  if(last>=0&&k>last){playSound("rank");celebrate();toast('<b>Rang aufgestiegen!</b><br>Du bist jetzt '+cur.i+' '+cur.n+'.')}
+  try{localStorage.setItem(key,String(k))}catch(e){}
+ }
+}
+async function socialRefreshStats(announce){
+ try{
+  const {data,error}=await supabaseClient.rpc("my_player_stats");
+  if(error)throw error;
+  socStats=data;renderRank(announce);
+ }catch(e){console.warn("my_player_stats:",e.message||e)}
+}
+function socialQueueStats(){if(statsTimer)clearTimeout(statsTimer);statsTimer=setTimeout(()=>socialRefreshStats(true),2000)}
+// ---------- Live-Ticker ----------
+const TK_NAMES={slots:"Slots",mines:"Mines",flip:"Flip",wheel:"Wheel",highlow:"High Low",dragon:"Dragon Tower",pump:"Pump",chicken:"Chicken Cross",limbo:"Limbo",keno:"Keno",roulette:"Roulette",dice:"Dice",plinko:"Plinko",blackjack:"Blackjack"};
+function tickerText(e){
+ const n=TK_NAMES[e.type]||e.type,u="<b>"+socEsc(e.username)+"</b>",a=Math.abs(Number(e.amount)).toLocaleString("de-DE");
+ if(Number(e.amount)>0)return u+' hat gerade <span class="tk-win">'+a+' Chips</span> bei '+n+' abgeräumt';
+ const L={mines:"ist bei Mines auf eine Mine getreten",chicken:"ist bei Chicken Cross gecrasht",pump:"hat bei Pump den Ballon platzen lassen",dragon:"wurde im Dragon Tower vom Drachen erwischt",limbo:"hat bei Limbo das Ziel verfehlt",flip:"lag beim Flip falsch"};
+ return u+' '+(L[e.type]||'hat bei '+n+' verloren')+' <span class="tk-lose">−'+a+'</span>';
+}
+async function socialRefreshTicker(){
+ const bar=document.getElementById("tickerBar"),track=document.getElementById("tickerTrack");if(!bar||!track)return;
+ try{
+  const {data,error}=await supabaseClient.rpc("ticker_feed");
+  if(error)throw error;
+  const items=(data&&data.length)?data.map(tickerText):['Noch ruhig am Tisch – wer gewinnt als Nächstes?'];
+  const html=items.map(t=>'<span class="it">'+t+'</span>').join("");
+  track.innerHTML=html+html;
+  track.style.animationDuration=Math.max(30,items.join(" ").length*0.16)+"s";
+ }catch(e){console.warn("ticker_feed:",e.message||e)}
+}
+// ---------- Geschenke ----------
+function openGift(){
+ const m=document.getElementById("giftModal");if(!m)return;
+ m.classList.remove("hidden");
+ document.getElementById("giftMsgBox").textContent="";
+ document.getElementById("giftTo").focus();
+}
+function closeGift(){const m=document.getElementById("giftModal");if(m)m.classList.add("hidden")}
+async function sendGift(){
+ const to=document.getElementById("giftTo").value.trim(),amount=Number(document.getElementById("giftAmount").value),msg=document.getElementById("giftText").value;
+ const out=document.getElementById("giftMsgBox");
+ if(!to){out.textContent="Bitte einen Benutzernamen eingeben.";return}
+ if(!Number.isSafeInteger(amount)||amount<1||amount>1000){out.textContent="Der Betrag muss zwischen 1 und 1.000 Chips liegen.";return}
+ const btn=document.getElementById("giftSend");btn.disabled=true;out.textContent="…";
+ try{
+  const {data,error}=await supabaseClient.rpc("gift_tokens",{p_to:to,p_amount:amount,p_message:msg});
+  if(error)throw new Error(error.message);
+  out.textContent="";closeGift();
+  document.getElementById("giftAmount").value="50";document.getElementById("giftText").value="";
+  toast('Du hast <b>'+socEsc(data.to)+'</b> '+Number(data.amount).toLocaleString("de-DE")+' Chips geschenkt.');
+  playSound("coin");await refreshBalance();socialQueueStats();
+ }catch(e){out.textContent=String(e.message||e)}
+ btn.disabled=false;
+}
+async function socialCheckGifts(){
+ if(!currentProfile)return;
+ const key="bankrob_gifts_seen_"+currentProfile.id;let since=null;
+ try{since=localStorage.getItem(key)}catch(e){}
+ if(!since){since=new Date().toISOString();try{localStorage.setItem(key,since)}catch(e){}return}
+ try{
+  const {data,error}=await supabaseClient.rpc("my_recent_gifts",{p_since:since});
+  if(error)throw error;
+  if(data&&data.length){
+   data.forEach(g=>{
+    toast('🎁 <b>'+socEsc(g.from_name)+'</b> hat dir '+Number(g.amount).toLocaleString("de-DE")+' Chips geschenkt'+(g.message&&g.message.trim()?':<br>„'+socEsc(g.message)+'“':'.'),9000);
+   });
+   playSound("big");
+   try{localStorage.setItem(key,data[data.length-1].created_at)}catch(e){}
+   await refreshBalance();
+  }
+ }catch(e){console.warn("my_recent_gifts:",e.message||e)}
+}
+// ---------- Start / Stopp (beim An- und Abmelden) ----------
+function socialInit(){
+ socialStop();
+ balSuppress=true;balShown=currentProfile?Number(currentProfile.balance):null;
+ const bar=document.getElementById("tickerBar");if(bar)bar.classList.remove("hidden");
+ updateMuteButton();
+ socialRefreshTicker();socialRefreshStats(true);socialCheckGifts();
+ socTimers=[setInterval(socialRefreshTicker,25000),setInterval(socialCheckGifts,20000)];
+}
+function socialStop(){
+ socTimers.forEach(clearInterval);socTimers=[];
+ if(balRaf){cancelAnimationFrame(balRaf);balRaf=null}
+ balShown=null;socStats=null;
+ const bar=document.getElementById("tickerBar");if(bar)bar.classList.add("hidden");
+ const rb=document.getElementById("rankBox");if(rb)rb.innerHTML="";
+}
+updateMuteButton();
 
 // ======================================
 // SESSION
