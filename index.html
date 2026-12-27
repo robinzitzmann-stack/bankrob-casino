@@ -855,6 +855,30 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 #balanceValue.bal-down{color:#ff8585;text-shadow:0 0 14px #e04040}
 #confettiCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:3000;pointer-events:none}
 @media(max-width:650px){#toastBox{top:110px}}
+/* QUESTS */
+.q-shell{max-width:1000px;margin:0 auto}
+.q-top{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.q-stat{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 18px;min-width:130px}
+.q-stat strong{display:block;color:var(--goldlight);font:bold 22px Arial}.q-stat span{font:11px Arial;color:var(--muted);letter-spacing:.5px}
+.q-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+.q-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px}
+.q-card.done{border-color:#3d9a58;background:#16301f}
+.q-title{font:15px/1.5 Arial;color:var(--text)}
+.q-meta{display:flex;justify-content:space-between;font:12px Arial;color:var(--muted);margin:10px 0 6px}
+.q-bar{height:8px;background:#102316;border-radius:8px;overflow:hidden}.q-bar>div{height:100%;background:linear-gradient(90deg,#3d9a58,#7ee09a);transition:width .5s}
+.q-reward{font:bold 12px Arial;color:var(--goldlight)}
+.q-info{font:12px/1.6 Arial;color:var(--muted)}
+.q-wheel-wrap{position:relative;width:min(100%,300px);aspect-ratio:1;margin:8px auto 14px}
+.q-rotor{position:absolute;inset:0;transition:transform 4.6s cubic-bezier(.12,.6,.1,1)}
+.q-rotor svg{width:100%;height:100%;display:block}
+.q-pointer{position:absolute;top:-12px;left:50%;width:26px;height:34px;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 2px 3px #0008)}
+.q-hub{position:absolute;inset:40%;border-radius:50%;background:radial-gradient(circle,#e5ce91,#81602c);border:3px solid #e4c985;z-index:2}
+.q-shop{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.q-odds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px;font:12px Arial;color:var(--muted)}
+.q-odds span{background:#12301c;border:1px solid #2d4d37;border-radius:6px;padding:6px 8px;display:flex;justify-content:space-between}
+.quest-mini{margin-top:8px;font:11px Arial;color:#cfe3d0;background:#12301c;border:1px solid #3d6a49;border-radius:8px;padding:7px 9px;cursor:pointer;text-align:left;width:100%}
+.quest-mini:hover{border-color:var(--gold)}
+@media(max-width:800px){.q-grid{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -901,6 +925,7 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
    <div class="account-balance" id="balanceValue">0 €</div>
    <div class="account-name" id="usernameDisplay"></div>
    <div id="rankBox"></div>
+   <div id="questMini"></div>
    <label>Gutscheincode</label>
    <input id="voucherInput" placeholder="BANK-XXXX-XXXX" maxlength="30">
    <button class="gold-button" id="redeemButton" onclick="redeemVoucher()">Code einlösen</button>
@@ -908,6 +933,7 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
   </div>
   <div class="side-heading">SPIELHALLE</div>
   <button class="side-button active" onclick="showHome()"><span class="side-icon">⌂</span> Spielhalle</button>
+  <button class="side-button" onclick="openGame('quests')"><span class="side-icon">◆</span> Quests &amp; Glücksrad</button>
   <button class="side-button" onclick="openGift()"><span class="side-icon">♥</span> Chips verschenken</button>
   <div id="adminSidebar" class="hidden">
    <div class="side-heading">ADMINISTRATION</div>
@@ -990,6 +1016,10 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
     <button class="app-card" onclick="openGame('keno')">
      <div class="app-symbol">▦</div><h3>Keno</h3>
      <p>40 Zahlen · bis zu 10 wählen · 10 werden gezogen</p>
+    </button>
+    <button class="app-card" onclick="openGame('quests')">
+     <div class="app-symbol">◆</div><h3>Quests &amp; Glücksrad</h3>
+     <p>3 Quests pro Tag · Gems sammeln · Rad drehen</p>
     </button>
     <button class="app-card" onclick="openGame('statistics')">
      <div class="app-symbol">▥</div><h3>Statistik</h3>
@@ -1117,6 +1147,9 @@ function openGame(name){
  }else if(name==="keno"){
   setPage("Keno","40 Zahlen · bis zu 10 wählen · virtuelle Chips");
   renderKeno();
+ }else if(name==="quests"){
+  setPage("Quests & Glücksrad","3 Quests pro Tag · Gems sammeln · Glücksrad");
+  renderQuests();
 }else if(name==="statistics"){
   setPage("Spielstatistik","Deine letzten Roulette-Ergebnisse");
   renderStatistics();
@@ -3490,7 +3523,7 @@ async function socialRefreshStats(announce){
   socStats=data;renderRank(announce);
  }catch(e){console.warn("my_player_stats:",e.message||e)}
 }
-function socialQueueStats(){if(statsTimer)clearTimeout(statsTimer);statsTimer=setTimeout(()=>socialRefreshStats(true),2000)}
+function socialQueueStats(){if(statsTimer)clearTimeout(statsTimer);statsTimer=setTimeout(()=>{socialRefreshStats(true);questRefresh(true)},2000)}
 // ---------- Live-Ticker ----------
 const TK_NAMES={slots:"Slots",mines:"Mines",flip:"Flip",wheel:"Wheel",highlow:"High Low",dragon:"Dragon Tower",pump:"Pump",chicken:"Chicken Cross",limbo:"Limbo",keno:"Keno",roulette:"Roulette",dice:"Dice",plinko:"Plinko",blackjack:"Blackjack"};
 function tickerText(e){
@@ -3558,17 +3591,123 @@ function socialInit(){
  balSuppress=true;balShown=currentProfile?Number(currentProfile.balance):null;
  const bar=document.getElementById("tickerBar");if(bar)bar.classList.remove("hidden");
  updateMuteButton();
- socialRefreshTicker();socialRefreshStats(true);socialCheckGifts();
- socTimers=[setInterval(socialRefreshTicker,25000),setInterval(socialCheckGifts,20000)];
+ socialRefreshTicker();socialRefreshStats(true);socialCheckGifts();questRefresh(false);
+ socTimers=[setInterval(socialRefreshTicker,25000),setInterval(socialCheckGifts,20000),setInterval(()=>questRefresh(true),60000)];
 }
 function socialStop(){
  socTimers.forEach(clearInterval);socTimers=[];
  if(balRaf){cancelAnimationFrame(balRaf);balRaf=null}
- balShown=null;socStats=null;
+ balShown=null;socStats=null;qState=null;{const qm=document.getElementById("questMini");if(qm)qm.innerHTML=""}
  const bar=document.getElementById("tickerBar");if(bar)bar.classList.add("hidden");
  const rb=document.getElementById("rankBox");if(rb)rb.innerHTML="";
 }
 updateMuteButton();
+
+// ======================================
+// QUESTS · GEMS · GLÜCKSRAD
+// Quests, Fortschritt, Gems und das Rad laufen ausschließlich auf dem Supabase-Server.
+// ======================================
+const Q_SEGS=[{p:0,l:"Niete",c:"#3a4852"},{p:150,l:"150",c:"#2fb34a"},{p:250,l:"250",c:"#2f7fe0"},{p:300,l:"300",c:"#8f3fe0"},{p:500,l:"500",c:"#e8861c"},{p:1000,l:"1.000",c:"#d9a92a"}];
+const Q_ODDS=[["Niete","50 %"],["150","25 %"],["250","12,5 %"],["300","6 %"],["500","4 %"],["1.000","2,5 %"]];
+let qState=null, qBusy=false, qWheelRot=0, qFetchedAt=0, qMsg="", qTick=null;
+function qArc(r,a0,a1){
+ const p=a=>{const t=(a-90)*Math.PI/180;return [150+r*Math.cos(t),150+r*Math.sin(t)]};
+ const A=p(a0),B=p(a1);
+ return "M150 150 L"+A[0].toFixed(2)+" "+A[1].toFixed(2)+" A"+r+" "+r+" 0 0 1 "+B[0].toFixed(2)+" "+B[1].toFixed(2)+" Z";
+}
+function qWheelSvg(){
+ let o='<svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="146" fill="#27313a"/>';
+ Q_SEGS.forEach((s,i)=>{
+  const a0=i*60,mid=a0+30;
+  o+='<path d="'+qArc(138,a0,a0+60)+'" fill="'+s.c+'" stroke="#0e1a12" stroke-width="2"/>';
+  o+='<text x="150" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="'+(s.l==="Niete"?17:24)+'" fill="#fff" stroke="#00000055" stroke-width="1" paint-order="stroke" transform="rotate('+mid+' 150 150)">'+s.l+'</text>';
+ });
+ return o+'</svg>';
+}
+function qMiniUpdate(){
+ const el=document.getElementById("questMini");if(!el||!qState)return;
+ const done=qState.quests.filter(q=>q.done).length;
+ el.innerHTML='<button class="quest-mini" onclick="openGame(\'quests\')">Quests heute: '+done+' / '+qState.quests.length+' · ◆ '+qState.gems+' Gems · '+qState.spins+' Spin'+(qState.spins===1?"":"s")+'</button>';
+}
+async function questRefresh(announce){
+ try{
+  const {data,error}=await supabaseClient.rpc("get_quest_state");
+  if(error)throw error;
+  const prev=qState;qState=data;qFetchedAt=Date.now();
+  qMiniUpdate();
+  if(announce&&prev&&data.gems>prev.gems){toast('<b>Quest erledigt!</b><br>Du hast '+(data.gems-prev.gems)+' Gem'+(data.gems-prev.gems>1?"s":"")+' bekommen. Du hast jetzt '+data.gems+'.');playSound("win")}
+  if(document.getElementById("qRoot"))qRender();
+ }catch(e){console.warn("get_quest_state:",e.message||e)}
+}
+function qSetBalance(b){
+ if(typeof b!=="number")return;
+ if(currentProfile)currentProfile.balance=b;
+ const el=document.getElementById("balanceValue");if(el)el.textContent=(Number(b)||0).toLocaleString("de-DE")+" Chips";
+}
+function qCountdown(){
+ if(!qState)return"";
+ let s=Math.max(0,qState.reset_in-Math.floor((Date.now()-qFetchedAt)/1000));
+ const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
+ return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(sec).padStart(2,"0");
+}
+async function renderQuests(){
+ const area=document.getElementById("gameView");
+ area.innerHTML='<div class="q-shell" id="qRoot"><p class="q-info">Quests werden geladen …</p></div>';
+ if(qTick)clearInterval(qTick);
+ qTick=setInterval(()=>{const c=document.getElementById("qCount");if(!c){clearInterval(qTick);qTick=null;return}c.textContent=qCountdown()},1000);
+ qMsg="";
+ await questRefresh(false);
+ qRender();
+}
+function qRender(){
+ const root=document.getElementById("qRoot");if(!root||!qState)return;
+ const dis=qBusy?" disabled":"";
+ const cards=qState.quests.map(q=>{
+  const pct=Math.round(q.progress/q.target*100);
+  return '<div class="q-card'+(q.done?" done":"")+'"><div class="q-title">'+socEsc(q.title)+'</div><div class="q-meta"><span>'+(q.done?"✓ erledigt":q.progress.toLocaleString("de-DE")+" / "+q.target.toLocaleString("de-DE"))+'</span><span class="q-reward">◆ 1 Gem</span></div><div class="q-bar"><div style="width:'+pct+'%"></div></div></div>';
+ }).join("");
+ root.innerHTML=
+ '<div class="q-top"><div class="q-stat"><strong>◆ '+qState.gems+'</strong><span>GEMS</span></div><div class="q-stat"><strong>'+qState.spins+'</strong><span>SPINS</span></div><div class="q-stat"><strong id="qCount">'+qCountdown()+'</strong><span>BIS ZU DEN NEUEN QUESTS</span></div></div>'+
+ '<div class="q-grid"><div><h2 style="margin-bottom:12px">Deine Quests heute</h2>'+cards+
+  '<p class="q-info">Jeden Tag um 0:00 Uhr gibt es 3 neue Quests, nicht mehr. Der Fortschritt zählt nur für Runden von heute und wird vom Server aus deinen gespielten Runden berechnet. Für jede erledigte Quest gibt es 1 Gem. Gems kannst du ansparen.</p></div>'+
+ '<div class="content-panel"><h2 style="margin-bottom:8px">Glücksrad</h2><div class="q-wheel-wrap"><div class="q-pointer"><svg viewBox="0 0 26 36"><path d="M13 35 L3 17 A12 12 0 1 1 23 17 Z" fill="#e8365a"/><circle cx="13" cy="12" r="5" fill="#b3203f"/></svg></div><div class="q-rotor" id="qRotor" style="transform:rotate('+qWheelRot+'deg)">'+qWheelSvg()+'</div><div class="q-hub"></div></div>'+
+  '<button class="main-button" style="width:100%" id="qSpin"'+(qState.spins<1||qBusy?" disabled":"")+'>'+(qState.spins<1?"Kein Spin verfügbar":"Drehen (1 Spin)")+'</button>'+
+  '<div class="q-info" id="qMsg" style="margin-top:10px;min-height:38px;text-align:center">'+(qMsg||"")+'</div>'+
+  '<div class="q-shop"><button class="dark-button" id="qBuy1"'+(qState.gems<3||qBusy?" disabled":"")+'>1 Spin · ◆ 3 Gems</button><button class="gold-button" id="qBuy4"'+(qState.gems<10||qBusy?" disabled":"")+'>4 Spins · ◆ 10 Gems<br><small>statt 12 Gems</small></button></div>'+
+  '<div class="q-odds">'+Q_ODDS.map(o=>'<span><b>'+o[0]+'</b><i style="font-style:normal">'+o[1]+'</i></span>').join("")+'</div>'+
+  '<p class="q-info" style="margin-top:10px">Alle sechs Felder sind gleich groß, die Gewinnchancen stehen oben. Im Durchschnitt bringt ein Spin etwa 132 Chips.</p></div></div>';
+ document.getElementById("qSpin").onclick=qSpin;
+ document.getElementById("qBuy1").onclick=()=>qBuy(1);
+ document.getElementById("qBuy4").onclick=()=>qBuy(4);
+}
+async function qBuy(pack){
+ if(qBusy)return;qBusy=true;qRender();
+ try{
+  const {data,error}=await supabaseClient.rpc("quest_buy_spins",{p_pack:pack});
+  if(error)throw new Error(error.message);
+  qState.gems=data.gems;qState.spins=data.spins;qMsg=(pack===4?"4 Spins":"1 Spin")+" gekauft.";playSound("coin");qMiniUpdate();
+ }catch(e){qMsg=socEsc(String(e.message||e))}
+ qBusy=false;qRender();
+}
+async function qSpin(){
+ if(qBusy||!qState||qState.spins<1)return;
+ qBusy=true;qMsg="Das Rad dreht sich …";qRender();
+ try{
+  const {data,error}=await supabaseClient.rpc("quest_wheel_spin");
+  if(error)throw new Error(error.message);
+  const idx=Q_SEGS.findIndex(s=>s.p===data.prize);
+  const jitter=(Math.random()-0.5)*36;
+  const T=((-((idx+0.5)*60+jitter))%360+360)%360;
+  qWheelRot=Math.ceil(qWheelRot/360)*360+360*5+T;
+  const rotor=document.getElementById("qRotor");if(rotor)rotor.style.transform="rotate("+qWheelRot+"deg)";
+  await new Promise(r=>setTimeout(r,4800));
+  qState.spins=data.spins;qSetBalance(data.balance);
+  qMsg=data.prize>0?'<b style="color:#6ed78a">+'+data.prize.toLocaleString("de-DE")+' Chips gewonnen!</b>':'Diesmal leider eine Niete.';
+  if(data.prize>=500){celebrate();playSound("big")}else if(data.prize>0)playSound("win");else playSound("lose");
+  qMiniUpdate();
+ }catch(e){qMsg=socEsc(String(e.message||e))}
+ qBusy=false;qRender();
+}
 
 // ======================================
 // SESSION
