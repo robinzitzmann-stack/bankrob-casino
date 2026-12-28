@@ -1044,7 +1044,7 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
  <div class="gift-card">
   <h2>Chips verschenken</h2>
   <p>Schick einem Freund bis zu 1.000 virtuelle Chips, zum Beispiel wenn er gerade bei 0 ist.</p>
-  <label>Benutzername des Empfängers</label><input id="giftTo" maxlength="20" autocomplete="off">
+  <label>Empfänger</label><select id="giftTo"><option value="">Spieler wählen …</option></select>
   <label>Betrag (1–1.000)</label><input id="giftAmount" type="number" min="1" max="1000" value="50">
   <label>Kleine Nachricht (optional)</label><input id="giftText" maxlength="80" placeholder="Viel Glück!">
   <div class="gift-actions"><button class="dark-button" onclick="closeGift()">Abbrechen</button><button class="main-button" id="giftSend" onclick="sendGift()">Verschenken</button></div>
@@ -1823,6 +1823,7 @@ function renderStatistics(){
 // ======================================
 // BLACKJACK - SUPABASE / VIRTUELLES KONTO
 // ======================================
+let bjHoldBalance = false;
 let bjRoundId = null;
 let bjRound = null;
 let bjBusy = false;
@@ -1875,6 +1876,7 @@ function bjMessage(text){const el=document.getElementById("bjMessage");if(el)el.
 function bjRoundStorageKey(){return currentProfile?.id?`bankrob_bj_round_${currentProfile.id}`:null}
 function bjSaveRoundId(){const key=bjRoundStorageKey();if(!key)return;if(bjRoundId){sessionStorage.setItem(key,bjRoundId);sessionStorage.setItem(key+"_insurance",bjInsurancePending?"1":"0")}else{sessionStorage.removeItem(key);sessionStorage.removeItem(key+"_insurance")}}
 async function bjRefreshBalance(serverBalance=null){
+ if(bjHoldBalance&&serverBalance!==null&&serverBalance!==undefined)return Number(serverBalance);
  if(serverBalance!==null&&serverBalance!==undefined){
   if(currentProfile)currentProfile.balance=Number(serverBalance);
   const el=document.getElementById("balanceValue");if(el)el.textContent=money(serverBalance);
@@ -2041,6 +2043,7 @@ async function bjInsurance(amount){
 }
 async function bjFinishRound(){
  if(!bjRoundId)return;
+ bjHoldBalance=true;
  try{
   // Die Abrechnung erfolgt serverseitig. Danach wird das bereits feststehende
   // Ergebnis visuell Karte für Karte aufgedeckt.
@@ -2099,6 +2102,7 @@ async function bjFinishRound(){
    bjHistory=bjHistory.slice(0,8);
    bjRoundId=null;bjSaveRoundId();
    bjMessage("Runde beendet. Auszahlung: "+bjMoney(payout)+".");
+   bjHoldBalance=false;
    await bjRefreshBalance();
    bjRound=state;bjRender();
    if(currentProfile?.role==="admin")await loadTransactions();
@@ -2107,7 +2111,7 @@ async function bjFinishRound(){
   bjDealerAnimating=false;bjDealerNewCardIndex=-1;
   bjMessage("Abrechnung fehlgeschlagen: "+err.message);
   await bjRefreshBalance();await bjLoadRound(false);
- }
+ }finally{bjHoldBalance=false}
 }
 function bjSelectChip(amount){
  bjSelectedChip=Number(amount)||10;
@@ -3465,8 +3469,7 @@ function animateBalance(from,to,suffix){
  balEl.classList.remove("bal-up","bal-down");void balEl.offsetWidth;balEl.classList.add(delta>0?"bal-up":"bal-down");
  if(balFlashTimer)clearTimeout(balFlashTimer);balFlashTimer=setTimeout(()=>balEl.classList.remove("bal-up","bal-down"),dur+500);
  if(delta>0){
-  const big=delta>=Math.max(3000,8*lastBet);
-  playSound(big?"big":"win");if(big)celebrate();
+  if(delta>=Math.max(3000,8*lastBet))celebrate();
  }
  const step=now=>{
   const t=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-t,3),v=from+delta*e;
@@ -3475,7 +3478,33 @@ function animateBalance(from,to,suffix){
  };
  balRaf=requestAnimationFrame(step);
 }
-// rpc beobachten: letzten Einsatz merken (für "großer Gewinn") und Verlust-Ton
+// rpc beobachten: letzten Einsatz merken und den Gewinn-/Verlust-Ton erst NACH dem Ende der Runde abspielen
+function sndJudge(payout,bet,delay){
+ payout=Number(payout)||0;bet=Number(bet)||0;
+ if(!bet)return null;
+ if(payout<=0)return ["lose",delay];
+ if(payout>bet)return [payout>=Math.max(3000,8*bet)?"big":"win",delay];
+ return null;
+}
+function roundSound(name,args,d){
+ if(!d||typeof d!=="object"||Array.isArray(d))return null;
+ const inst={play_slots:2700,play_wheel:5300,limbo_play:1900,keno_play:1700,play_dice:1200};
+ if(name in inst)return sndJudge(d.payout,d.bet,inst[name]);
+ if(name==="play_roulette")return sndJudge(d.total_payout,d.total_bet,4800);
+ if(name==="play_plinko")return sndJudge(d.payout,d.bet,(Number(args&&args.p_rows)||12)*110+560);
+ if(name==="blackjack_finish_round"){
+  const n=Array.isArray(d.dealer_cards)?d.dealer_cards.length:2,delay=700+700*Math.max(0,n-2)+1300,tp=Number(d.total_payout)||0;
+  if(tp===0)return ["lose",delay];
+  const won=(d.hands||[]).some(x=>x.result==="win"||x.result==="blackjack");
+  return won?[tp>=Math.max(3000,8*lastBet)?"big":"win",delay]:null;
+ }
+ const multi={mines_reveal:150,mines_cashout:150,flip_start:1500,flip_next:1500,flip_cashout:150,hilo_guess:500,hilo_cashout:150,dragon_pick:150,dragon_cashout:150,pump_pump:700,pump_cashout:150,chicken_step:700,chicken_cashout:150};
+ if(name in multi){
+  if(d.status==="lost")return ["lose",multi[name]];
+  if(d.status==="won")return [(Number(d.multiplier)||0)>=8?"big":"win",multi[name]];
+ }
+ return null;
+}
 (function(){
  const orig=supabaseClient.rpc.bind(supabaseClient);
  supabaseClient.rpc=function(name,args){
@@ -3486,10 +3515,8 @@ function animateBalance(from,to,suffix){
   }
   return Promise.resolve(orig(name,args)).then(res=>{
    try{
-    const d=res&&res.data;
-    if(d&&typeof d==="object"&&!Array.isArray(d)){
-     if(d.status==="lost"||(typeof d.payout==="number"&&d.payout===0&&Number(d.bet)>0)||(d.win===false&&typeof d.payout==="number"))setTimeout(()=>playSound("lose"),250);
-    }
+    const s=res&&!res.error?roundSound(name,args,res.data):null;
+    if(s)setTimeout(()=>playSound(s[0]),s[1]);
    }catch(e){}
    return res;
   });
@@ -3544,11 +3571,18 @@ async function socialRefreshTicker(){
  }catch(e){console.warn("ticker_feed:",e.message||e)}
 }
 // ---------- Geschenke ----------
-function openGift(){
+async function openGift(){
  const m=document.getElementById("giftModal");if(!m)return;
  m.classList.remove("hidden");
- document.getElementById("giftMsgBox").textContent="";
- document.getElementById("giftTo").focus();
+ const out=document.getElementById("giftMsgBox");out.textContent="";
+ const sel=document.getElementById("giftTo"),cur=sel.value;
+ try{
+  const {data,error}=await supabaseClient.rpc("list_players");
+  if(error)throw error;
+  sel.innerHTML='<option value="">Spieler wählen …</option>'+(data||[]).map(p=>'<option value="'+socEsc(p.username)+'">'+socEsc(p.username)+'</option>').join("");
+  sel.value=cur;
+  if(!(data||[]).length)out.textContent="Es gibt noch keine anderen Spieler.";
+ }catch(e){out.textContent="Die Spielerliste konnte nicht geladen werden."}
 }
 function closeGift(){const m=document.getElementById("giftModal");if(m)m.classList.add("hidden")}
 async function sendGift(){
@@ -3561,7 +3595,7 @@ async function sendGift(){
   const {data,error}=await supabaseClient.rpc("gift_tokens",{p_to:to,p_amount:amount,p_message:msg});
   if(error)throw new Error(error.message);
   out.textContent="";closeGift();
-  document.getElementById("giftAmount").value="50";document.getElementById("giftText").value="";
+  document.getElementById("giftAmount").value="50";document.getElementById("giftText").value="";document.getElementById("giftTo").value="";
   toast('Du hast <b>'+socEsc(data.to)+'</b> '+Number(data.amount).toLocaleString("de-DE")+' Chips geschenkt.');
   playSound("coin");await refreshBalance();socialQueueStats();
  }catch(e){out.textContent=String(e.message||e)}
@@ -3674,8 +3708,7 @@ function qRender(){
   '<button class="main-button" style="width:100%" id="qSpin"'+(qState.spins<1||qBusy?" disabled":"")+'>'+(qState.spins<1?"Kein Spin verfügbar":"Drehen (1 Spin)")+'</button>'+
   '<div class="q-info" id="qMsg" style="margin-top:10px;min-height:38px;text-align:center">'+(qMsg||"")+'</div>'+
   '<div class="q-shop"><button class="dark-button" id="qBuy1"'+(qState.gems<3||qBusy?" disabled":"")+'>1 Spin · ◆ 3 Gems</button><button class="gold-button" id="qBuy4"'+(qState.gems<10||qBusy?" disabled":"")+'>4 Spins · ◆ 10 Gems<br><small>statt 12 Gems</small></button></div>'+
-  '<div class="q-odds">'+Q_ODDS.map(o=>'<span><b>'+o[0]+'</b><i style="font-style:normal">'+o[1]+'</i></span>').join("")+'</div>'+
-  '<p class="q-info" style="margin-top:10px">Alle sechs Felder sind gleich groß, die Gewinnchancen stehen oben. Im Durchschnitt bringt ein Spin etwa 132 Chips.</p></div></div>';
+  '</div></div>';
  document.getElementById("qSpin").onclick=qSpin;
  document.getElementById("qBuy1").onclick=()=>qBuy(1);
  document.getElementById("qBuy4").onclick=()=>qBuy(4);
