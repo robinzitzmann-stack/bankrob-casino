@@ -879,6 +879,31 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 .quest-mini{margin-top:8px;font:11px Arial;color:#cfe3d0;background:#12301c;border:1px solid #3d6a49;border-radius:8px;padding:7px 9px;cursor:pointer;text-align:left;width:100%}
 .quest-mini:hover{border-color:var(--gold)}
 @media(max-width:800px){.q-grid{grid-template-columns:1fr}}
+/* ADMIN-BILANZ */
+.ab-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+.ab-side{display:flex;flex-direction:column;gap:8px}
+.ab-card{background:var(--panel);border:1px solid var(--gold);border-radius:10px;padding:12px 14px}
+.ab-card small{display:block;font:11px Arial;color:var(--muted)}
+.ab-card strong{display:block;font:bold 26px Arial;margin-top:4px}
+.ab-month{display:flex;gap:6px;align-items:center;margin:8px 0 4px}
+.ab-month button{width:38px;height:34px;padding:0}
+.ab-month span{flex:1;text-align:center;font:bold 14px Arial;color:var(--text);background:#101a12;border:1px solid var(--border);border-radius:6px;padding:8px}
+.ab-list{display:flex;flex-direction:column;gap:6px;max-height:520px;overflow-y:auto}
+.ab-player{display:flex;justify-content:space-between;gap:8px;background:#17251a;border:1px solid #2f4234;border-radius:8px;padding:10px 12px;color:var(--text);font:14px Arial;text-align:left}
+.ab-player.sel{border-color:var(--gold);color:var(--goldlight)}
+.ab-player:hover{border-color:#6e784d}
+.ab-main h2{margin-bottom:4px}
+.ab-hint{font:12px Arial;color:var(--muted);margin-bottom:12px}
+.ab-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}
+.ab-kpi{background:#101a12;border:1px solid #2f4234;border-radius:8px;padding:10px 12px}
+.ab-kpi small{display:block;font:11px Arial;color:var(--muted);min-height:26px}
+.ab-kpi strong{display:block;font:bold 20px Arial;margin-top:2px;color:var(--text)}
+.ab-kpi em{display:block;font:11px Arial;color:var(--muted);font-style:normal;margin-top:2px}
+.ab-panel{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:14px}
+.ab-panel h3{margin-bottom:10px;font-size:16px}
+.ab-chart svg{width:100%;height:auto;display:block}
+.ab-note{font:11px/1.5 Arial;color:var(--muted);margin-top:8px}
+@media(max-width:850px){.ab-layout{grid-template-columns:1fr}.ab-list{max-height:260px}}
 </style>
 </head>
 
@@ -942,6 +967,7 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
    <button class="side-button" onclick="openAdminApp('debit')"><span class="side-icon">－</span> Spielgeld abziehen</button>
    <button class="side-button" onclick="openAdminApp('players')"><span class="side-icon">♙</span> Spielerübersicht</button>
    <button class="side-button" onclick="openAdminApp('transactions')"><span class="side-icon">▦</span> Transaktionen</button>
+   <button class="side-button" onclick="openAdminApp('stats')"><span class="side-icon">▥</span> Bilanz</button>
   </div>
   <div class="side-heading">INFORMATION</div>
   <button class="side-button" onclick="showInfo()"><span class="side-icon">ⓘ</span> Über BANKROB</button>
@@ -1260,7 +1286,8 @@ function openAdminApp(type){
   credit:["Spielgeld gutschreiben","Virtuelles Guthaben verwalten"],
   debit:["Spielgeld abziehen","Virtuelles Guthaben verwalten"],
   players:["Spielerverwaltung","Registrierte Konten"],
-  transactions:["Transaktionshistorie","Letzte Buchungen"]
+  transactions:["Transaktionshistorie","Letzte Buchungen"],
+  stats:["Bilanz","Gewinn und Verlust pro Spieler"]
  };
  setPage(titles[type][0],titles[type][1]);
  renderAdminApp(type);
@@ -1354,6 +1381,7 @@ async function loadTransactions(){
 }
 function renderAdminApp(type){
  const area=document.getElementById("adminView");
+ if(type==="stats"){renderAdminStats();return}
  const forms={
  vouchers:`
   <div class="content-panel"><h2>Gutscheine</h2>
@@ -3740,6 +3768,118 @@ async function qSpin(){
   qMiniUpdate();
  }catch(e){qMsg=socEsc(String(e.message||e))}
  qBusy=false;qRender();
+}
+
+// ======================================
+// ADMIN-BILANZ (nur für Admins sichtbar, die Zahlen liefert der Server)
+// ======================================
+const AB_NAMES={slots:"Slots",mines:"Mines",flip:"Flip",wheel:"Wheel",highlow:"High Low",dragon:"Dragon Tower",pump:"Pump",chicken:"Chicken Cross",limbo:"Limbo",keno:"Keno",roulette:"Roulette",dice:"Dice",plinko:"Plinko",blackjack:"Blackjack"};
+const AB_MONTHS=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+let abData=null, abSel=null, abDetail=null, abMonth=null;
+function abMoney(v,sign){const n=Number(v)||0;return (sign&&n>0?"+":n<0?"−":"")+Math.abs(Math.round(n)).toLocaleString("de-DE")+" Chips"}
+function abCls(v){return Number(v)>0?"positive":Number(v)<0?"negative":""}
+function abMonthLabel(s){const [y,m]=s.split("-").map(Number);return AB_MONTHS[m-1]+" "+y}
+function abShiftMonth(s,d){const [y,m]=s.split("-").map(Number),dt=new Date(y,m-1+d,1);return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-01"}
+function abDate(s){const [y,m,d]=s.split("-");return d+"."+m+"."+y}
+async function renderAdminStats(){
+ const area=document.getElementById("adminView");
+ area.innerHTML='<div class="ab-layout"><div class="ab-side" id="abSide"><p class="empty">Wird geladen …</p></div><div class="ab-main" id="abMain"></div></div>';
+ await abLoad(abMonth);
+}
+async function abLoad(month){
+ try{
+  const {data,error}=await supabaseClient.rpc("admin_bilanz_overview",month?{p_month:month}:{});
+  if(error)throw new Error(error.message);
+  abData=data;abMonth=data.month;
+  abRenderSide();
+  const known=abSel&&data.players.some(p=>p.user_id===abSel);
+  if(!known)abSel=data.players.length?data.players[0].user_id:null;
+  if(abSel)await abLoadDetail(abSel);else abRenderMain();
+ }catch(e){
+  const side=document.getElementById("abSide");if(side)side.innerHTML='<p class="message">Fehler: '+socEsc(String(e.message||e))+'</p>';
+ }
+}
+async function abLoadDetail(uid){
+ abSel=uid;abRenderSide();
+ const main=document.getElementById("abMain");if(main)main.innerHTML='<p class="empty">Wird geladen …</p>';
+ try{
+  const {data,error}=await supabaseClient.rpc("admin_bilanz_player",{p_user:uid});
+  if(error)throw new Error(error.message);
+  abDetail=data;abRenderMain();
+ }catch(e){if(main)main.innerHTML='<p class="message">Fehler: '+socEsc(String(e.message||e))+'</p>'}
+}
+function abRenderSide(){
+ const side=document.getElementById("abSide");if(!side||!abData)return;
+ const d=abData,now=new Date(),cur=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-01";
+ side.innerHTML=
+  '<div class="ab-card"><small>Bank gesamt seit Beginn (Spiele)</small><strong class="'+abCls(d.bank_total)+'">'+abMoney(d.bank_total,true)+'</strong></div>'+
+  '<div class="ab-card"><small>Bank im Monat</small><div class="ab-month"><button class="dark-button" id="abPrev">◀</button><span>'+abMonthLabel(d.month)+'</span><button class="dark-button" id="abNext"'+(d.month>=cur?" disabled":"")+'>▶</button></div><strong class="'+abCls(d.bank_month)+'">'+abMoney(d.bank_month,true)+'</strong></div>'+
+  '<div class="ab-card" style="border-color:var(--border)"><small>Runden gespielt · Glücksrad-Auszahlungen</small><strong style="font-size:17px">'+Number(d.rounds_total).toLocaleString("de-DE")+' · '+abMoney(-d.quest_total,true)+'</strong></div>'+
+  '<div class="side-heading" style="margin:10px 4px 2px">SPIELER (Ergebnis für den Spieler)</div>'+
+  '<div class="ab-list">'+d.players.map(p=>'<button class="ab-player'+(p.user_id===abSel?" sel":"")+'" data-u="'+p.user_id+'"><span>'+socEsc(p.username)+'</span><span class="'+abCls(p.net_total)+'">'+abMoney(p.net_total,true)+'</span></button>').join("")+'</div>';
+ document.getElementById("abPrev").onclick=()=>abLoad(abShiftMonth(d.month,-1));
+ const nx=document.getElementById("abNext");if(nx)nx.onclick=()=>abLoad(abShiftMonth(d.month,1));
+ side.querySelectorAll(".ab-player").forEach(b=>b.onclick=()=>abLoadDetail(b.dataset.u));
+}
+function abStreaks(days){
+ let bestW=0,bestL=0,curSign=0,curLen=0,w=0,l=0;
+ days.forEach(x=>{
+  const n=Number(x.net);
+  if(n>0){w++;l=0;bestW=Math.max(bestW,w)}else if(n<0){l++;w=0;bestL=Math.max(bestL,l)}else{w=0;l=0}
+ });
+ if(w>0){curSign=1;curLen=w}else if(l>0){curSign=-1;curLen=l}
+ return {bestW,bestL,curSign,curLen};
+}
+function abChart(days){
+ if(!days.length)return '<p class="empty">Noch keine Runden.</p>';
+ let sum=0;const pts=days.map(x=>{sum+=Number(x.net);return {v:sum,d:x.d,n:Number(x.net)}});
+ const W=800,H=260,L=60,R=20,T=16,B=34;
+ const vals=pts.map(p=>p.v).concat([0]),mn=Math.min(...vals),mx=Math.max(...vals),span=(mx-mn)||1;
+ const X=i=>pts.length===1?(L+W-R)/2:L+(W-L-R)*i/(pts.length-1),Y=v=>T+(H-T-B)*(1-(v-mn)/span);
+ let o='<svg viewBox="0 0 '+W+' '+H+'"><line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="#7f8c86" stroke-width="1.5"/>';
+ [mn,0,mx].filter((v,i,a)=>a.indexOf(v)===i).forEach(v=>{o+='<text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="#a9b5a7" font-family="Arial">'+Math.round(v).toLocaleString("de-DE")+'</text><line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#2a3a2e" stroke-width="1"/>'});
+ o+='<polyline fill="none" stroke="#e2b04a" stroke-width="2.5" points="'+pts.map((p,i)=>X(i).toFixed(1)+","+Y(p.v).toFixed(1)).join(" ")+'"/>';
+ pts.forEach((p,i)=>{o+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="4" fill="'+(p.n>=0?"#4cc17a":"#f26b6b")+'"><title>'+abDate(p.d)+': '+abMoney(p.n,true)+' (gesamt '+abMoney(p.v,true)+')</title></circle>'});
+ o+='<text x="'+L+'" y="'+(H-10)+'" font-size="11" fill="#a9b5a7" font-family="Arial">'+abDate(pts[0].d)+'</text><text x="'+(W-R)+'" y="'+(H-10)+'" text-anchor="end" font-size="11" fill="#a9b5a7" font-family="Arial">'+abDate(pts[pts.length-1].d)+'</text></svg>';
+ return o;
+}
+function abRenderMain(){
+ const main=document.getElementById("abMain");if(!main)return;
+ if(!abDetail||!abData){main.innerHTML='<p class="empty">Wähle links einen Spieler.</p>';return}
+ const row=abData.players.find(p=>p.user_id===abDetail.user_id)||{net_total:0,net_month:0,rounds:0};
+ const days=abDetail.days||[],st=abStreaks(days);
+ const best=days.length?days.reduce((a,b)=>Number(b.net)>Number(a.net)?b:a):null,worst=days.length?days.reduce((a,b)=>Number(b.net)<Number(a.net)?b:a):null;
+ const rounds=Number(row.rounds),net=Number(row.net_total);
+ const kpi=(t,v,cls,sub)=>'<div class="ab-kpi"><small>'+t+'</small><strong class="'+(cls||"")+'">'+v+'</strong>'+(sub?'<em>'+sub+'</em>':'')+'</div>';
+ const x=abDetail.extra||{};
+ const gameRows=(abDetail.games||[]).map(g=>{
+  const rate=g.wl_rounds>0?Math.round(g.wins/g.wl_rounds*100)+" %":"–";
+  return '<tr><td>'+(AB_NAMES[g.type]||g.type)+'</td><td>'+Number(g.rounds).toLocaleString("de-DE")+'</td><td class="'+abCls(g.net)+'">'+abMoney(g.net,true)+'</td><td>'+rate+'</td><td class="positive">'+(g.best>0?abMoney(g.best,true):"–")+'</td><td class="negative">'+(g.worst<0?abMoney(g.worst,true):"–")+'</td></tr>';
+ }).join("");
+ main.innerHTML=
+  '<h2>'+socEsc(abDetail.username)+'</h2><div class="ab-hint">Minus = Verlust des Spielers, Plus = Gewinn des Spielers · Kontostand '+abMoney(abDetail.balance)+'</div>'+
+  '<div class="ab-kpis">'+
+   kpi("Gesamt im Plus/Minus",abMoney(net,true),abCls(net))+
+   kpi("Monat: "+abMonthLabel(abData.month),abMoney(row.net_month,true),abCls(row.net_month))+
+   kpi("Bank verdient an ihm",abMoney(-net,true),abCls(-net))+
+   kpi("Runden gespielt",rounds.toLocaleString("de-DE"),"",days.length+" aktive Tage")+
+   kpi("Ø Ergebnis pro Runde",rounds?abMoney(net/rounds,true):"–",rounds?abCls(net):"")+
+   kpi("Ø Ergebnis pro aktivem Tag",days.length?abMoney(net/days.length,true):"–",days.length?abCls(net):"")+
+  '</div>'+
+  '<div class="ab-panel ab-chart"><h3>Verlauf (kumuliert, pro Spieltag)</h3>'+abChart(days)+'</div>'+
+  '<div class="ab-panel"><h3>Pro Spiel</h3><div class="table-wrapper"><table><thead><tr><th>Spiel</th><th>Runden</th><th>Ergebnis</th><th>Gewinnquote</th><th>Bester Gewinn</th><th>Größter Verlust</th></tr></thead><tbody>'+(gameRows||'<tr><td colspan="6" class="empty">Noch keine Spielrunden.</td></tr>')+'</tbody></table></div><div class="ab-note">Gewinnquote = Anteil der Runden mit Gewinn. Bei Blackjack gibt es sie nur für Runden seit der Umstellung auf eine Zeile pro Runde.</div></div>'+
+  '<div class="ab-panel"><h3>Rekorde &amp; Serien (nach Spieltagen)</h3><div class="ab-kpis">'+
+   kpi("Bester Tag",best?abMoney(best.net,true):"–","positive",best?abDate(best.d):"")+
+   kpi("Schlechtester Tag",worst&&Number(worst.net)<0?abMoney(worst.net,true):"–","negative",worst&&Number(worst.net)<0?abDate(worst.d):"")+
+   kpi("Längste Gewinnserie",st.bestW+" Tage","positive")+
+   kpi("Längste Verlustserie",st.bestL+" Tage","negative")+
+   kpi("Aktuelle Serie",st.curLen?st.curLen+(st.curSign>0?" Gewinntage":" Verlusttage")+" in Folge":"–",st.curSign>0?"positive":st.curSign<0?"negative":"")+
+  '</div><div class="ab-note">Eine Serie sind Spieltage in Folge nur mit Gewinn bzw. nur mit Verlust. Ein Tag mit 0 Ergebnis unterbricht die Serie.</div></div>'+
+  '<div class="ab-panel"><h3>Sonstige Buchungen</h3><div class="ab-kpis">'+
+   kpi("Glücksrad-Gewinne",abMoney(x.quest_prizes,true),abCls(x.quest_prizes))+
+   kpi("Verschenkt",abMoney(x.gift_sent))+kpi("Geschenke erhalten",abMoney(x.gift_received))+
+   kpi("Gutscheine &amp; Gutschriften",abMoney(x.deposits))+kpi("Abzüge durch Admin",abMoney(x.withdrawals))+
+  '</div></div>';
 }
 
 // ======================================
