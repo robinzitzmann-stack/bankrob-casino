@@ -2,7 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#111b13">
 <title>BANKROB CASINO</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -904,6 +905,36 @@ footer{text-align:center;color:#788471;font:11px Arial;padding:20px}
 .ab-chart svg{width:100%;height:auto;display:block}
 .ab-note{font:11px/1.5 Arial;color:var(--muted);margin-top:8px}
 @media(max-width:850px){.ab-layout{grid-template-columns:1fr}.ab-list{max-height:260px}}
+/* SMARTPHONE-LAYOUT */
+button{touch-action:manipulation}
+@media(max-width:650px){
+ html,body{max-width:100%;overflow-x:hidden}
+ input,select,textarea{font-size:16px!important}
+ header{height:56px;padding:0 10px}
+ .brand{font-size:17px;letter-spacing:2px}
+ .brand small{font-size:7px;letter-spacing:4px}
+ .header-right{gap:8px}.header-right span{display:none}
+ .header-right .dark-button{padding:8px 10px}
+ .ticker{top:56px;height:28px}
+ .sidebar{top:56px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+ #appShell{min-height:calc(100vh - 56px)}
+ .main-area{padding:12px 8px}
+ .topline{margin-bottom:12px}
+ .page-title{font-size:20px}.page-subtitle{font-size:11px}
+ .content-panel{padding:14px}
+ .app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .app-card{min-height:118px;padding:14px}
+ .app-symbol{font-size:28px;margin-bottom:8px}.app-card h3{font-size:16px}.app-card p{font-size:11px}
+ .dark-button,.gold-button,.main-button,.danger-button,.side-button{min-height:44px}
+ .sl-shell,.mn-shell,.fl-shell,.hl-shell,.dt-shell,.pp-shell,.ck-shell,.lb-shell,.kn-shell,.wl-shell,.pk-shell,.dice-shell,.plinko-shell,.bj-shell,.roulette-wrap{padding:8px;border-radius:10px}
+ .gift-card{padding:16px}
+ #authArea{margin:24px 10px;padding:20px}
+ footer{font-size:10px;padding:14px 8px}
+ .table-wrapper{-webkit-overflow-scrolling:touch}
+ .roulette-table{min-width:560px}
+ .r-pocket,.r-zero,.r-column{min-height:42px;font-size:12px}
+ .toast{font-size:12px}
+}
 </style>
 </head>
 
@@ -1228,6 +1259,7 @@ async function loadDashboard(session){
  document.getElementById("logoutButton").classList.remove("hidden");
  document.getElementById("balanceValue").textContent=money(profile.balance);
  socialInit();
+ mobileInit();
  document.getElementById("usernameDisplay").textContent="Angemeldet als "+profile.username;
  document.getElementById("adminSidebar").classList.toggle("hidden",profile.role!=="admin");
  showHome();
@@ -3881,6 +3913,17 @@ function abRenderMain(){
    kpi("Gutscheine &amp; Gutschriften",abMoney(x.deposits))+kpi("Abzüge durch Admin",abMoney(x.withdrawals))+
   '</div></div>';
 }
+
+// ======================================
+// SMARTPHONE: Menü startet eingeklappt und schließt sich nach der Auswahl
+// ======================================
+function isMobile(){return window.matchMedia("(max-width:650px)").matches}
+function mobileInit(){const sb=document.getElementById("sidebar");if(sb&&isMobile())sb.classList.add("collapsed")}
+(function(){
+ const sb=document.getElementById("sidebar"),main=document.querySelector(".main-area");
+ if(sb)sb.addEventListener("click",e=>{if(isMobile()&&e.target.closest(".side-button"))sb.classList.add("collapsed")});
+ if(main)main.addEventListener("click",()=>{if(isMobile()&&sb)sb.classList.add("collapsed")});
+})();
 
 // ======================================
 // SESSION
